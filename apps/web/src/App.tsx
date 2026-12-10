@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { fetchHealth } from './api';
 import { CardSearch } from './CardSearch';
+import { Collection } from './Collection';
 import { DataPanel } from './DataPanel';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
 import { EmptyState, Skeleton } from './ui';
@@ -149,6 +150,7 @@ export function App() {
           {!health && !error && <Skeleton lines={4} />}
 
           {health && section.id === 'cartas' && <CardSearch refreshKey={refreshKey} />}
+          {health && section.id === 'coleccion' && <Collection />}
           {health && section.id === 'datos' && <DataPanel onUpdated={onUpdated} />}
           {health && !section.ready && (
             <EmptyState title="En construcción">

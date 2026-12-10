@@ -29,7 +29,7 @@ export const SECTIONS: Section[] = [
     code: 'R1',
     label: 'Colección',
     description: 'Tus cartas, su valor total y la plusvalía.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'importar',
