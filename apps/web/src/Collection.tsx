@@ -47,10 +47,12 @@ function eurosToCents(value: string): number | null {
 function VirtualTable({
   items,
   onEdit,
+  onOpen,
   onDelete,
 }: {
   items: CollectionItem[];
   onEdit: (item: CollectionItem, quantity: number) => void;
+  onOpen: (item: CollectionItem) => void;
   onDelete: (item: CollectionItem) => void;
 }) {
   const [scrollTop, setScrollTop] = useState(0);
@@ -129,7 +131,10 @@ function VirtualTable({
               >
                 {signed(item.gainCardmarketCents) ?? '—'}
               </span>
-              <span role="cell">
+              <span role="cell" className="row-actions">
+                <button type="button" className="ghost" onClick={() => onOpen(item)}>
+                  Editar<span className="visually-hidden"> {item.name}</span>
+                </button>
                 <button type="button" className="ghost" onClick={() => onDelete(item)}>
                   Borrar<span className="visually-hidden"> {item.name}</span>
                 </button>
@@ -139,6 +144,108 @@ function VirtualTable({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Edición completa de una entrada en un diálogo nativo (Esc lo cierra y el foco vuelve solo). */
+function EditItem({
+  item,
+  onClose,
+  onSaved,
+}: {
+  item: CollectionItem;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const [quantity, setQuantity] = useState(item.quantity);
+  const [finish, setFinish] = useState<string>(item.finish);
+  const [condition, setCondition] = useState(item.condition);
+  const [language, setLanguage] = useState(item.language);
+  const [price, setPrice] = useState(
+    item.purchasePriceCents === null ? '' : String(item.purchasePriceCents / 100).replace('.', ','),
+  );
+  const [error, setError] = useState<string | null>(null);
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      await collectionApi.update(item.id, {
+        quantity,
+        finish: finish as CollectionItem['finish'],
+        condition,
+        language,
+        purchasePriceCents: eurosToCents(price),
+      });
+      onSaved();
+      onClose();
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
+
+  return (
+    <dialog
+      open
+      className="edit-dialog"
+      aria-labelledby="edit-title"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose();
+      }}
+    >
+      <form onSubmit={save}>
+        <h2 id="edit-title">
+          {item.name} · {item.setCode.toUpperCase()} {item.collectorNumber}
+        </h2>
+        <div className="form-grid">
+          <label className="field">
+            Cantidad
+            <input
+              type="number"
+              min={1}
+              value={quantity}
+              onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
+            />
+          </label>
+          <label className="field">
+            Acabado
+            <select value={finish} onChange={(e) => setFinish(e.target.value)}>
+              {Object.entries(FINISH_LABEL).map(([f, l]) => (
+                <option key={f} value={f}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            Estado
+            <select value={condition} onChange={(e) => setCondition(e.target.value)}>
+              {CONDITIONS.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            Idioma
+            <input value={language} onChange={(e) => setLanguage(e.target.value.toLowerCase())} />
+          </label>
+          <label className="field">
+            Precio de compra por unidad (€)
+            <input inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
+          </label>
+        </div>
+        {error && (
+          <p className="message error" role="alert">
+            {error}
+          </p>
+        )}
+        <div className="actions">
+          <button type="submit">Guardar</button>
+          <button type="button" className="ghost" onClick={onClose}>
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </dialog>
   );
 }
 
@@ -295,6 +402,7 @@ export function Collection() {
   const [data, setData] = useState<CollectionResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<'tabla' | 'cuadricula'>('tabla');
+  const [editing, setEditing] = useState<CollectionItem | null>(null);
   const [filters, setFilters] = useState({
     q: '',
     colors: '',
@@ -487,7 +595,12 @@ export function Collection() {
           <EmptyState title="Ninguna carta coincide con los filtros" />
         )}
         {data && data.items.length > 0 && view === 'tabla' && (
-          <VirtualTable items={data.items} onEdit={onEdit} onDelete={onDelete} />
+          <VirtualTable
+            items={data.items}
+            onEdit={onEdit}
+            onOpen={setEditing}
+            onDelete={onDelete}
+          />
         )}
         {data && data.items.length > 0 && view === 'cuadricula' && (
           <ul className="card-grid">
@@ -511,6 +624,7 @@ export function Collection() {
           <p className="muted">Se muestran las 300 primeras; usa los filtros para ver otras.</p>
         )}
       </section>
+      {editing && <EditItem item={editing} onClose={() => setEditing(null)} onSaved={load} />}
     </div>
   );
 }

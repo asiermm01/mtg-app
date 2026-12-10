@@ -772,7 +772,7 @@ button.ghost {
 
 .vrow {
   display: grid;
-  grid-template-columns: minmax(160px, 2fr) 90px 110px 70px 95px 95px 95px 80px;
+  grid-template-columns: minmax(160px, 2fr) 90px 110px 70px 95px 95px 95px 150px;
   gap: var(--space-2);
   align-items: center;
   padding: 0 var(--space-3);
@@ -860,4 +860,25 @@ button.ghost {
   flex-wrap: wrap;
   gap: var(--space-2);
   margin: var(--space-4) 0;
+}
+
+.row-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.edit-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 640px;
+  width: calc(100% - 32px);
+  height: fit-content;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.45);
+  z-index: 20;
 }
