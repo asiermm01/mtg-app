@@ -2,6 +2,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import type { AppConfig } from './config.js';
 import type { Db } from './db/connection.js';
 import { cardRoutes } from './routes/cards.js';
+import { collectionRoutes } from './routes/collection.js';
 import { healthRoutes } from './routes/health.js';
 import { priceRoutes } from './routes/prices.js';
 
@@ -16,5 +17,6 @@ export async function buildApp(deps: {
   await app.register(healthRoutes, { db: deps.db, config: deps.config, version: VERSION });
   await app.register(cardRoutes, { db: deps.db, config: deps.config });
   await app.register(priceRoutes, { db: deps.db, config: deps.config });
+  await app.register(collectionRoutes, { db: deps.db });
   return app;
 }
