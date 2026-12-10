@@ -53,14 +53,14 @@ flowchart LR
   API <--> R & F
 ```
 
-| Capa | Tecnología | Motivo |
-| --- | --- | --- |
-| Web | React + Vite + TypeScript, GSAP | Stack del usuario; animación controlada |
-| Servidor | Node.js 20+ + TypeScript + Fastify | Mismo lenguaje en todo el proyecto |
-| Base de datos | SQLite + Drizzle ORM | Sin servidor, un archivo, copias fáciles |
-| Validación y tipos | Zod en `packages/shared` | Un único contrato entre web y servidor |
-| IA | API de Claude solo desde el servidor | La clave nunca llega al navegador |
-| Tests | Vitest | Rápido y compatible con Vite |
+| Capa               | Tecnología                           | Motivo                                   |
+| ------------------ | ------------------------------------ | ---------------------------------------- |
+| Web                | React + Vite + TypeScript, GSAP      | Stack del usuario; animación controlada  |
+| Servidor           | Node.js 20+ + TypeScript + Fastify   | Mismo lenguaje en todo el proyecto       |
+| Base de datos      | SQLite + Drizzle ORM                 | Sin servidor, un archivo, copias fáciles |
+| Validación y tipos | Zod en `packages/shared`             | Un único contrato entre web y servidor   |
+| IA                 | API de Claude solo desde el servidor | La clave nunca llega al navegador        |
+| Tests              | Vitest                               | Rápido y compatible con Vite             |
 
 Estructura del repositorio (APP-02):
 
@@ -87,34 +87,34 @@ data/           descargas y base de datos (fuera de git)
 
 ### 4.1 Realidad
 
-| ID | Función | Qué hace | Tablas | Endpoints | Tarea |
-| --- | --- | --- | --- | --- | --- |
-| R1 | Colección | Ver, añadir, editar y filtrar cartas; valor total y plusvalía | `collection_items`, `cards`, `price_daily` | `GET/POST/PATCH/DELETE /api/collection` | APP-06 |
-| R2 | Importación CSV | ManaBox primero; también Delver Lens, Moxfield, Deckbox y genérico; vista previa y resolución de dudas | `import_batches`, `import_rows`, `collection_items` | `POST /api/imports`, `GET /api/imports/:id`, `POST /api/imports/:id/commit` | APP-07 |
-| R3 | Revisión de precios | Bajo demanda; crea un registro inmutable con el precio de colección, favoritos y proxies; compara con revisiones anteriores | `price_checks`, `price_check_items` | `POST /api/price-checks`, `GET /api/price-checks`, `GET /api/price-checks/:id/diff?vs=` | APP-08 |
-| R4 | Mayores variaciones | Subidas y bajadas en 7, 30 y 180 días; filtro colección o mercado; se resaltan las cartas cuyo cambio absoluto supera 1 € (D7); explicación con IA solo al pulsar el botón | `price_daily`, `explanations` | `GET /api/movers`, `POST /api/movers/:cardId/explain` | APP-09 |
-| R5 | Favoritos | Cartas marcadas, estén o no en la colección; alertas por % o precio objetivo | `favorites`, `alerts` | `GET/POST/DELETE /api/favorites` | APP-10 |
-| R6 | Proxies a comprar | Cartas que juego con proxy; precio objetivo; importar lista de mazo; pasar a colección al comprar | `proxy_wishlist`, `alerts` | `GET/POST/PATCH /api/proxies`, `POST /api/proxies/import`, `POST /api/proxies/:id/purchased` | APP-11 |
-| R7 | Tendencias de uso | Uso de cartas y arquetipos en el tiempo | `usage_series`, `archetype_series` | `GET /api/trends` | APP-12 |
-| R8 | Resúmenes | Semana, mes y medio año: variaciones, tendencias y recomendaciones a largo plazo. Las cifras se calculan solas y sin coste; el análisis redactado con IA solo se genera cuando lo pido (D3) | `summaries`, `predictions` | `GET /api/summaries`, `POST /api/summaries` | APP-13 |
+| ID  | Función             | Qué hace                                                                                                                                                                                    | Tablas                                              | Endpoints                                                                                    | Tarea  |
+| --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------ |
+| R1  | Colección           | Ver, añadir, editar y filtrar cartas; valor total y plusvalía                                                                                                                               | `collection_items`, `cards`, `price_daily`          | `GET/POST/PATCH/DELETE /api/collection`                                                      | APP-06 |
+| R2  | Importación CSV     | ManaBox primero; también Delver Lens, Moxfield, Deckbox y genérico; vista previa y resolución de dudas                                                                                      | `import_batches`, `import_rows`, `collection_items` | `POST /api/imports`, `GET /api/imports/:id`, `POST /api/imports/:id/commit`                  | APP-07 |
+| R3  | Revisión de precios | Bajo demanda; crea un registro inmutable con el precio de colección, favoritos y proxies; compara con revisiones anteriores                                                                 | `price_checks`, `price_check_items`                 | `POST /api/price-checks`, `GET /api/price-checks`, `GET /api/price-checks/:id/diff?vs=`      | APP-08 |
+| R4  | Mayores variaciones | Subidas y bajadas en 7, 30 y 180 días; filtro colección o mercado; se resaltan las cartas cuyo cambio absoluto supera 1 € (D7); explicación con IA solo al pulsar el botón                  | `price_daily`, `explanations`                       | `GET /api/movers`, `POST /api/movers/:cardId/explain`                                        | APP-09 |
+| R5  | Favoritos           | Cartas marcadas, estén o no en la colección; alertas por % o precio objetivo                                                                                                                | `favorites`, `alerts`                               | `GET/POST/DELETE /api/favorites`                                                             | APP-10 |
+| R6  | Proxies a comprar   | Cartas que juego con proxy; precio objetivo; importar lista de mazo; pasar a colección al comprar                                                                                           | `proxy_wishlist`, `alerts`                          | `GET/POST/PATCH /api/proxies`, `POST /api/proxies/import`, `POST /api/proxies/:id/purchased` | APP-11 |
+| R7  | Tendencias de uso   | Uso de cartas y arquetipos en el tiempo                                                                                                                                                     | `usage_series`, `archetype_series`                  | `GET /api/trends`                                                                            | APP-12 |
+| R8  | Resúmenes           | Semana, mes y medio año: variaciones, tendencias y recomendaciones a largo plazo. Las cifras se calculan solas y sin coste; el análisis redactado con IA solo se genera cuando lo pido (D3) | `summaries`, `predictions`                          | `GET /api/summaries`, `POST /api/summaries`                                                  | APP-13 |
 
 ### 4.2 Ficción
 
-| ID | Función | Qué hace | Tablas | Endpoints | Tarea |
-| --- | --- | --- | --- | --- | --- |
-| F1 | Simulaciones | Operaciones imaginarias; evaluación a 2, 6 y 12 semanas con comisiones; carta de control al azar | `simulated_trades`, `trade_notes`, `trade_evaluations` | `GET/POST /api/sim/trades`, `POST /api/sim/trades/:id/notes`, `GET /api/sim/performance` | APP-14 |
-| F2 | Especulación | Probabilidad de subida o bajada por encima de un umbral, con acierto histórico y línea base | `predictions`, `model_runs` | `GET /api/spec/predictions`, `POST /api/spec/run`, `GET /api/spec/backtest` | APP-15 |
-| F3 | Comparador de plataformas | Ingreso neto por plataforma para mis listas | `platforms`, `trade_lists`, `trade_list_items` | `GET/POST /api/lists`, `GET /api/lists/:id/compare`, `GET/PATCH /api/platforms` | APP-16 |
-| F4 | Chat y escenarios | Chat con herramientas sobre nichos; escenarios (spoiler, prohibición, reimpresión) que devuelven cartas afectadas con evidencia | `chat_threads`, `chat_messages`, `scenarios`, `predictions` | `POST /api/chat/:threadId` (streaming), `POST /api/scenarios` | APP-17 |
+| ID  | Función                   | Qué hace                                                                                                                        | Tablas                                                      | Endpoints                                                                                | Tarea  |
+| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------ |
+| F1  | Simulaciones              | Operaciones imaginarias; evaluación a 2, 6 y 12 semanas con comisiones; carta de control al azar                                | `simulated_trades`, `trade_notes`, `trade_evaluations`      | `GET/POST /api/sim/trades`, `POST /api/sim/trades/:id/notes`, `GET /api/sim/performance` | APP-14 |
+| F2  | Especulación              | Probabilidad de subida o bajada por encima de un umbral, con acierto histórico y línea base                                     | `predictions`, `model_runs`                                 | `GET /api/spec/predictions`, `POST /api/spec/run`, `GET /api/spec/backtest`              | APP-15 |
+| F3  | Comparador de plataformas | Ingreso neto por plataforma para mis listas                                                                                     | `platforms`, `trade_lists`, `trade_list_items`              | `GET/POST /api/lists`, `GET /api/lists/:id/compare`, `GET/PATCH /api/platforms`          | APP-16 |
+| F4  | Chat y escenarios         | Chat con herramientas sobre nichos; escenarios (spoiler, prohibición, reimpresión) que devuelven cartas afectadas con evidencia | `chat_threads`, `chat_messages`, `scenarios`, `predictions` | `POST /api/chat/:threadId` (streaming), `POST /api/scenarios`                            | APP-17 |
 
 ### 4.3 Transversal
 
-| Función | Tablas | Endpoints | Tarea |
-| --- | --- | --- | --- |
-| Catálogo de cartas y búsqueda | `cards` | `GET /api/cards/search?q=`, `GET /api/cards/:id` | APP-03 |
-| Precios y tipo de cambio | `price_sources`, `price_daily`, `fx_rates` | `GET /api/cards/:id/prices` | APP-04 |
-| Trabajos y copias | `job_runs` | `GET /api/jobs`, `POST /api/jobs/:name/run` | APP-18 |
-| Ajustes y gasto de IA | `settings`, `ai_usage` | `GET/PATCH /api/settings`, `GET /api/ai-usage` | APP-02, APP-09 |
+| Función                       | Tablas                                     | Endpoints                                        | Tarea          |
+| ----------------------------- | ------------------------------------------ | ------------------------------------------------ | -------------- |
+| Catálogo de cartas y búsqueda | `cards`                                    | `GET /api/cards/search?q=`, `GET /api/cards/:id` | APP-03         |
+| Precios y tipo de cambio      | `price_sources`, `price_daily`, `fx_rates` | `GET /api/cards/:id/prices`                      | APP-04         |
+| Trabajos y copias             | `job_runs`                                 | `GET /api/jobs`, `POST /api/jobs/:name/run`      | APP-18         |
+| Ajustes y gasto de IA         | `settings`, `ai_usage`                     | `GET/PATCH /api/settings`, `GET /api/ai-usage`   | APP-02, APP-09 |
 
 ## 5. Modelo de datos
 
@@ -151,15 +151,15 @@ Claves de diseño:
 
 ## 6. Fuentes de datos
 
-| Fuente | Qué aporta | Frecuencia | Uso previsto | Fiabilidad | Verificar en |
-| --- | --- | --- | --- | --- | --- |
-| Scryfall bulk data (Default Cards) | Catálogo, ids, imágenes, legalidades, Reserved List | Cada 12 h | Catálogo y búsqueda | [CONFIRMADO] | APP-03: límites y cabeceras obligatorias |
-| MTGJSON AllPricesToday | Cardmarket, TCGplayer, Card Kingdom (venta y recompra), Cardsphere | Diaria | Precios diarios | [CONFIRMADO] | APP-04: licencia y atribución |
-| MTGJSON AllPrices | Historial reciente de precios | Diaria | Arranque del historial | [PROBABLE] solo unos 90 días | APP-04 |
-| Guía de precios de Cardmarket | Tendencia y medias de 1, 7 y 30 días en EUR | Diaria | Precio de referencia en España | [CONFIRMADO] descarga pública para usuarios | APP-04: condiciones y formato |
-| Tipo de cambio del BCE | USD → EUR | Diaria | Conversión | [CONFIRMADO] | APP-04 |
-| EDHREC y webs de metajuego | Uso de cartas y arquetipos | — | Tendencias | [POSIBLE] sin API oficial | APP-12: investigación y aprobación |
-| CSV de ManaBox | Mi colección | Bajo demanda | Importación | [CONFIRMADO] | APP-07: columnas actuales del export |
+| Fuente                             | Qué aporta                                                         | Frecuencia   | Uso previsto                   | Fiabilidad                                  | Verificar en                             |
+| ---------------------------------- | ------------------------------------------------------------------ | ------------ | ------------------------------ | ------------------------------------------- | ---------------------------------------- |
+| Scryfall bulk data (Default Cards) | Catálogo, ids, imágenes, legalidades, Reserved List                | Cada 12 h    | Catálogo y búsqueda            | [CONFIRMADO]                                | APP-03: límites y cabeceras obligatorias |
+| MTGJSON AllPricesToday             | Cardmarket, TCGplayer, Card Kingdom (venta y recompra), Cardsphere | Diaria       | Precios diarios                | [CONFIRMADO]                                | APP-04: licencia y atribución            |
+| MTGJSON AllPrices                  | Historial reciente de precios                                      | Diaria       | Arranque del historial         | [PROBABLE] solo unos 90 días                | APP-04                                   |
+| Guía de precios de Cardmarket      | Tendencia y medias de 1, 7 y 30 días en EUR                        | Diaria       | Precio de referencia en España | [CONFIRMADO] descarga pública para usuarios | APP-04: condiciones y formato            |
+| Tipo de cambio del BCE             | USD → EUR                                                          | Diaria       | Conversión                     | [CONFIRMADO]                                | APP-04                                   |
+| EDHREC y webs de metajuego         | Uso de cartas y arquetipos                                         | —            | Tendencias                     | [POSIBLE] sin API oficial                   | APP-12: investigación y aprobación       |
+| CSV de ManaBox                     | Mi colección                                                       | Bajo demanda | Importación                    | [CONFIRMADO]                                | APP-07: columnas actuales del export     |
 
 No disponibles: API de Cardmarket (no acepta solicitudes nuevas), API de TCGplayer (cerrada a desarrolladores nuevos) y scraping de ambas.
 
@@ -175,14 +175,14 @@ No disponibles: API de Cardmarket (no acepta solicitudes nuevas), API de TCGplay
 
 ## 8. Trabajos programados (APP-18)
 
-| Trabajo | Frecuencia | Hace |
-| --- | --- | --- |
-| `catalog-sync` | Diaria | Actualiza `cards` desde Scryfall |
-| `prices-sync` | Diaria | Descarga MTGJSON y la guía de Cardmarket; tipo de cambio |
-| `evaluate-due` | Diaria | Evalúa operaciones simuladas y predicciones vencidas |
-| `alerts` | Tras `prices-sync` | Comprueba alertas de favoritos y proxies |
-| `summary-weekly` / `summary-monthly` | Semanal / mensual | Calcula las cifras de los resúmenes, sin IA |
-| `backup` | Diaria | Copia de SQLite con rotación 7 diarias y 4 semanales |
+| Trabajo                              | Frecuencia         | Hace                                                     |
+| ------------------------------------ | ------------------ | -------------------------------------------------------- |
+| `catalog-sync`                       | Diaria             | Actualiza `cards` desde Scryfall                         |
+| `prices-sync`                        | Diaria             | Descarga MTGJSON y la guía de Cardmarket; tipo de cambio |
+| `evaluate-due`                       | Diaria             | Evalúa operaciones simuladas y predicciones vencidas     |
+| `alerts`                             | Tras `prices-sync` | Comprueba alertas de favoritos y proxies                 |
+| `summary-weekly` / `summary-monthly` | Semanal / mensual  | Calcula las cifras de los resúmenes, sin IA              |
+| `backup`                             | Diaria             | Copia de SQLite con rotación 7 diarias y 4 semanales     |
 
 Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes una sola vez.
 
@@ -195,17 +195,18 @@ Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes 
 
 ## 10. Decisiones tomadas (10/12/2026)
 
-| # | Decisión | Resultado |
-| --- | --- | --- |
-| D1 | Precio de una carta | **Dos precios, siempre visibles**: (1) *Cardmarket*, la tendencia de la guía de Cardmarket, referencia para España; (2) *Media de plataformas*, media en EUR de las fuentes de venta disponibles. Valor de colección, revisiones y variaciones se calculan con los dos. Los cálculos de rentabilidad (simulador, comparador) usan el precio de cada plataforma concreta. La media se etiqueta como orientativa porque incluye precios de EE. UU. |
-| D2 | Historial | Acumular desde el primer día. El informe semestral y el backtesting estarán incompletos durante los primeros meses y la app lo indicará. Descarga diaria de precios cuanto antes (APP-04 y APP-18). |
-| D3 | Gasto en IA | **Mínimo**: ninguna llamada automática, programada ni en segundo plano; todas por orden directa, con coste estimado antes y modelo ligero por defecto. Límite mensual de 2 € (ajustable) que bloquea las llamadas al alcanzarse. |
-| D4 | Gestor de paquetes | npm workspaces. |
-| D5 | Cartas sin precio | Se excluyen del valor y se listan aparte. |
-| D6 | Proxies | Por carta (`oracle_id`), con edición preferida opcional. |
-| D7 | Resaltado de variaciones | Se resalta una carta cuando su cambio absoluto de precio por unidad supera 1 € (en cualquiera de los dos precios de D1), sea cual sea su porcentaje. Umbral ajustable en ajustes. |
+| #   | Decisión                 | Resultado                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| D1  | Precio de una carta      | **Dos precios, siempre visibles**: (1) _Cardmarket_, la tendencia de la guía de Cardmarket, referencia para España; (2) _Media de plataformas_, media en EUR de las fuentes de venta disponibles. Valor de colección, revisiones y variaciones se calculan con los dos. Los cálculos de rentabilidad (simulador, comparador) usan el precio de cada plataforma concreta. La media se etiqueta como orientativa porque incluye precios de EE. UU. |
+| D2  | Historial                | Acumular desde el primer día. El informe semestral y el backtesting estarán incompletos durante los primeros meses y la app lo indicará. Descarga diaria de precios cuanto antes (APP-04 y APP-18).                                                                                                                                                                                                                                              |
+| D3  | Gasto en IA              | **Mínimo**: ninguna llamada automática, programada ni en segundo plano; todas por orden directa, con coste estimado antes y modelo ligero por defecto. Límite mensual de 2 € (ajustable) que bloquea las llamadas al alcanzarse.                                                                                                                                                                                                                 |
+| D4  | Gestor de paquetes       | npm workspaces.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| D5  | Cartas sin precio        | Se excluyen del valor y se listan aparte.                                                                                                                                                                                                                                                                                                                                                                                                        |
+| D6  | Proxies                  | Por carta (`oracle_id`), con edición preferida opcional.                                                                                                                                                                                                                                                                                                                                                                                         |
+| D7  | Resaltado de variaciones | Se resalta una carta cuando su cambio absoluto de precio por unidad supera 1 € (en cualquiera de los dos precios de D1), sea cual sea su porcentaje. Umbral ajustable en ajustes.                                                                                                                                                                                                                                                                |
 
 ## 11. Registro de cambios
 
 - 0.1 (10/12/2026): primera versión (APP-01).
 - 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.
+- 0.3 (10/12/2026): APP-02. Migraciones en SQL (`apps/server/migrations`) con un ejecutor propio; los tipos de Drizzle se generan desde la base de datos (`npm run db:types -w @mtg/server`).

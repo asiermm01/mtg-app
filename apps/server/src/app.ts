@@ -1,0 +1,16 @@
+import Fastify, { type FastifyInstance } from 'fastify';
+import type { AppConfig } from './config.js';
+import type { Db } from './db/connection.js';
+import { healthRoutes } from './routes/health.js';
+
+export const VERSION = '0.1.0';
+
+export async function buildApp(deps: {
+  db: Db;
+  config: AppConfig;
+  logger?: boolean;
+}): Promise<FastifyInstance> {
+  const app = Fastify({ logger: deps.logger ?? false });
+  await app.register(healthRoutes, { db: deps.db, config: deps.config, version: VERSION });
+  return app;
+}

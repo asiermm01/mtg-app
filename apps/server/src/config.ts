@@ -1,0 +1,33 @@
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { config as loadEnv } from 'dotenv';
+
+// Raíz del repositorio: apps/server/src (o dist) -> ../../..
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+const envPath = resolve(repoRoot, '.env');
+if (existsSync(envPath)) {
+  loadEnv({ path: envPath, quiet: true });
+}
+
+export interface AppConfig {
+  port: number;
+  dataDir: string;
+  dbPath: string;
+  /** La clave se queda en el servidor; solo se expone si existe o no. */
+  anthropicApiKey: string | undefined;
+}
+
+export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
+  const dataDir = resolve(repoRoot, env.DATA_DIR ?? './data');
+  const port = Number(env.PORT ?? 3001);
+  if (!Number.isInteger(port) || port <= 0) {
+    throw new Error(`PORT no válido: ${env.PORT}`);
+  }
+  return {
+    port,
+    dataDir,
+    dbPath: resolve(dataDir, 'mtg.db'),
+    anthropicApiKey: env.ANTHROPIC_API_KEY?.trim() || undefined,
+  };
+}

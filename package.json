@@ -1,0 +1,28 @@
+{
+  "name": "mtg-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "App personal de Magic: The Gathering (Realidad y Ficción)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @mtg/shared && concurrently -n server,web -c blue,magenta \"npm run dev -w @mtg/server\" \"npm run dev -w @mtg/web\"",
+    "build": "npm run build -w @mtg/shared && npm run build -w @mtg/server && npm run build -w @mtg/web",
+    "test": "npm run build -w @mtg/shared && npm run test --workspaces --if-present",
+    "typecheck": "npm run build -w @mtg/shared && npm run typecheck --workspaces --if-present",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "db:migrate": "npm run migrate -w @mtg/server"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3"
+  }
+}
