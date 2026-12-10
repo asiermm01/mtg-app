@@ -1,7 +1,7 @@
 // Sincroniza el catálogo de Scryfall desde la terminal.
 //   npm run catalog:sync -w @mtg/server            descarga si hay versión nueva e importa
 //   npm run catalog:sync -w @mtg/server -- --force  fuerza la descarga
-//   npm run catalog:sync -w @mtg/server -- --file ruta.json   importa un archivo ya descargado
+//   npm run catalog:sync -w @mtg/server -- --file ruta.jsonl.gz   importa un archivo ya descargado (.json, .jsonl, con .gz opcional)
 import { loadConfig } from '../config.js';
 import { openDatabase } from '../db/connection.js';
 import { runMigrations } from '../db/migrate.js';

@@ -42,6 +42,24 @@ describe('importación', () => {
     other.close();
   });
 
+  it('importa igual el formato JSON Lines comprimido con gzip', async () => {
+    const { mkdtempSync, readFileSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { gzipSync } = await import('node:zlib');
+    const cards = JSON.parse(readFileSync(FIXTURE, 'utf8')) as unknown[];
+    const file = join(mkdtempSync(join(tmpdir(), 'mtg-')), 'cards.jsonl.gz');
+    writeFileSync(file, gzipSync(`${cards.map((c) => JSON.stringify(c)).join('\n')}\n`));
+
+    const other = openDatabase(':memory:');
+    runMigrations(other);
+    const stats = await importScryfallFile(other, file);
+    expect(stats.read).toBe(23);
+    expect(stats.imported).toBe(22);
+    expect(getCardBySetNumber(other, 'dst', '91')?.name).toBe('Æther Vial');
+    other.close();
+  });
+
   it('es idempotente y conserva el mtgjson_uuid al reimportar', async () => {
     const bolt = getCardBySetNumber(db, '2xm', '117');
     db.prepare('UPDATE cards SET mtgjson_uuid = ? WHERE id = ?').run('uuid-mtgjson', bolt?.id);
@@ -181,16 +199,18 @@ describe('sincronización con Scryfall', () => {
     const { tmpdir } = await import('node:os');
     const { join } = await import('node:path');
     const dataDir = mkdtempSync(join(tmpdir(), 'mtg-'));
-    const fixture = readFileSync(FIXTURE);
+    const { gzipSync } = await import('node:zlib');
+    const cards = JSON.parse(readFileSync(FIXTURE, 'utf8')) as unknown[];
+    const fixture = gzipSync(cards.map((c) => JSON.stringify(c)).join('\n'));
     const calls: string[] = [];
     const fakeFetch = (async (url: string | URL) => {
       calls.push(String(url));
       if (String(url).includes('api.scryfall.com/bulk-data')) {
         return Response.json({
           type: 'default_cards',
-          download_uri: 'https://data.scryfall.io/default-cards/test.json',
+          jsonl_download_uri: 'https://data.scryfall.io/default-cards/test.jsonl.gz',
           updated_at: '2026-12-10T10:00:00Z',
-          size: fixture.length,
+          compressed_size: fixture.length,
         });
       }
       return new Response(fixture);

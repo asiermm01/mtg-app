@@ -20,9 +20,22 @@ const MIN_HOURS_BETWEEN_SYNCS = 24;
 
 export interface BulkInfo {
   type: string;
-  download_uri: string;
+  /** Formato actual: JSON Lines (una carta por línea) comprimido con gzip. */
+  jsonl_download_uri?: string;
+  /** Formato antiguo: un array JSON sin comprimir. Scryfall ya no lo envía. */
+  download_uri?: string;
   updated_at: string;
-  size: number;
+  size?: number;
+  compressed_size?: number;
+}
+
+/** Elige la descarga disponible y el nombre de archivo local (la extensión indica el formato). */
+export function pickDownload(info: BulkInfo): { url: string; fileName: string } {
+  if (info.jsonl_download_uri) {
+    return { url: info.jsonl_download_uri, fileName: 'default-cards.jsonl.gz' };
+  }
+  if (info.download_uri) return { url: info.download_uri, fileName: 'default-cards.json' };
+  throw new Error('El índice de bulk data de Scryfall no incluye ninguna URL de descarga');
 }
 
 export interface SyncResult {
@@ -101,8 +114,9 @@ export async function syncCatalog(opts: {
 
     const dir = resolve(dataDir, 'scryfall');
     mkdirSync(dir, { recursive: true });
-    const file = resolve(dir, 'default-cards.json');
-    await downloadTo(info.download_uri, file, fetchImpl);
+    const { url, fileName } = pickDownload(info);
+    const file = resolve(dir, fileName);
+    await downloadTo(url, file, fetchImpl);
 
     const stats = await importScryfallFile(db, file, opts.onProgress);
     db.prepare(

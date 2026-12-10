@@ -1,4 +1,7 @@
 import { createReadStream } from 'node:fs';
+import { createInterface } from 'node:readline';
+import { pipeline, type Readable } from 'node:stream';
+import { createGunzip } from 'node:zlib';
 import { streamArray } from 'stream-json/streamers/stream-array.js';
 import type { Db } from '../db/connection.js';
 import { type CardKind, cardKind, mapCard, type ScryfallCard } from './mapCard.js';
@@ -55,7 +58,28 @@ interface NameEntry {
 }
 
 /**
- * Importa un archivo de bulk data de Scryfall (un array JSON) leyéndolo en streaming,
+ * Lee las cartas de un archivo de bulk data de Scryfall en streaming. El formato sale de la
+ * extensión: `.jsonl` (una carta por línea) o `.json` (un array), con `.gz` opcional.
+ */
+async function* readCards(filePath: string): AsyncGenerator<ScryfallCard> {
+  const raw = createReadStream(filePath);
+  // pipeline propaga los errores de lectura o de descompresión al último stream.
+  const source: Readable = /\.gz$/i.test(filePath) ? pipeline(raw, createGunzip(), () => {}) : raw;
+
+  if (/\.jsonl(\.gz)?$/i.test(filePath)) {
+    for await (const line of createInterface({ input: source, crlfDelay: Infinity })) {
+      const text = line.trim();
+      if (text) yield JSON.parse(text) as ScryfallCard;
+    }
+    return;
+  }
+
+  const items = source.pipe(streamArray.withParserAsStream());
+  for await (const item of items as AsyncIterable<{ value: ScryfallCard }>) yield item.value;
+}
+
+/**
+ * Importa un archivo de bulk data de Scryfall leyéndolo en streaming,
  * para no cargar en memoria cientos de MB.
  */
 export async function importScryfallFile(
@@ -78,10 +102,8 @@ export async function importScryfallFile(
   let imported = 0;
   let skipped = 0;
 
-  const stream = createReadStream(filePath).pipe(streamArray.withParserAsStream());
-  for await (const item of stream as AsyncIterable<{ value: ScryfallCard }>) {
+  for await (const card of readCards(filePath)) {
     read++;
-    const card = item.value;
     const row = mapCard(card, now);
     if (!row) {
       skipped++;
