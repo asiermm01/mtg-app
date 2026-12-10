@@ -1,6 +1,6 @@
 # App MTG: Realidad y Ficción — Especificación
 
-Versión 0.1 · APP-01 · 10 de diciembre de 2026 · Estado: pendiente de aprobación
+Versión 0.2 · APP-01 · 10 de diciembre de 2026 · Estado: aprobada
 
 Aplicación web personal, de uso local y un solo usuario, para gestionar una colección de Magic: The Gathering y analizar su mercado. Tiene dos grandes apartados:
 
@@ -81,7 +81,7 @@ data/           descargas y base de datos (fuera de git)
 5. **Todo lo predictivo se mide.** Recomendaciones, escenarios y especulaciones se guardan en `predictions` y se evalúan al vencer.
 6. **Tarifas de plataformas en datos, nunca en código**, con fuente y fecha de verificación.
 7. **Sin scraping** de Cardmarket ni TCGplayer. Cada fuente documenta sus condiciones de uso en la sección 6.
-8. **Gasto de IA controlado**: cada llamada se registra en `ai_usage`; límite mensual configurable.
+8. **IA solo por orden directa (D3)**: ninguna llamada a la API de Claude se hace de forma automática, programada ni en segundo plano. Solo se ejecuta cuando pulso un botón o envío un mensaje, y antes muestra el coste estimado. Cada llamada se registra en `ai_usage`; límite mensual configurable (2 € por defecto) y la app bloquea las llamadas al alcanzarlo.
 
 ## 4. Funciones
 
@@ -92,11 +92,11 @@ data/           descargas y base de datos (fuera de git)
 | R1 | Colección | Ver, añadir, editar y filtrar cartas; valor total y plusvalía | `collection_items`, `cards`, `price_daily` | `GET/POST/PATCH/DELETE /api/collection` | APP-06 |
 | R2 | Importación CSV | ManaBox primero; también Delver Lens, Moxfield, Deckbox y genérico; vista previa y resolución de dudas | `import_batches`, `import_rows`, `collection_items` | `POST /api/imports`, `GET /api/imports/:id`, `POST /api/imports/:id/commit` | APP-07 |
 | R3 | Revisión de precios | Bajo demanda; crea un registro inmutable con el precio de colección, favoritos y proxies; compara con revisiones anteriores | `price_checks`, `price_check_items` | `POST /api/price-checks`, `GET /api/price-checks`, `GET /api/price-checks/:id/diff?vs=` | APP-08 |
-| R4 | Mayores variaciones | Subidas y bajadas en 7, 30 y 180 días; filtro colección o mercado; precio mínimo; explicación con IA bajo demanda | `price_daily`, `explanations` | `GET /api/movers`, `POST /api/movers/:cardId/explain` | APP-09 |
+| R4 | Mayores variaciones | Subidas y bajadas en 7, 30 y 180 días; filtro colección o mercado; se resaltan las cartas cuyo cambio absoluto supera 1 € (D7); explicación con IA solo al pulsar el botón | `price_daily`, `explanations` | `GET /api/movers`, `POST /api/movers/:cardId/explain` | APP-09 |
 | R5 | Favoritos | Cartas marcadas, estén o no en la colección; alertas por % o precio objetivo | `favorites`, `alerts` | `GET/POST/DELETE /api/favorites` | APP-10 |
 | R6 | Proxies a comprar | Cartas que juego con proxy; precio objetivo; importar lista de mazo; pasar a colección al comprar | `proxy_wishlist`, `alerts` | `GET/POST/PATCH /api/proxies`, `POST /api/proxies/import`, `POST /api/proxies/:id/purchased` | APP-11 |
 | R7 | Tendencias de uso | Uso de cartas y arquetipos en el tiempo | `usage_series`, `archetype_series` | `GET /api/trends` | APP-12 |
-| R8 | Resúmenes | Semana, mes y medio año: variaciones, tendencias y recomendaciones a largo plazo | `summaries`, `predictions` | `GET /api/summaries`, `POST /api/summaries` | APP-13 |
+| R8 | Resúmenes | Semana, mes y medio año: variaciones, tendencias y recomendaciones a largo plazo. Las cifras se calculan solas y sin coste; el análisis redactado con IA solo se genera cuando lo pido (D3) | `summaries`, `predictions` | `GET /api/summaries`, `POST /api/summaries` | APP-13 |
 
 ### 4.2 Ficción
 
@@ -145,6 +145,7 @@ Claves de diseño:
 - **Identidad de carta**: `cards.id` es el id de Scryfall (una impresión concreta). `oracle_id` agrupa todas las impresiones de una misma carta. Se guardan también `mtgjson_uuid`, `cardmarket_id` y `tcgplayer_id` para cruzar fuentes.
 - **Acabado**: `finish` ∈ {`nonfoil`, `foil`, `etched`} en colección, precios y operaciones; el precio de una foil no es el de la normal.
 - **Estado**: escala de Cardmarket {`MT`, `NM`, `EX`, `GD`, `LP`, `PL`, `PO`}; APP-07 mapea las escalas de otras apps.
+- **Dos precios por carta (D1)**: tendencia de Cardmarket y media de plataformas en EUR, calculados a partir de `price_daily`.
 - **Precios de mercado** en `price_daily` (una fila por carta, acabado, fuente, fecha y tipo de precio). Las revisiones del usuario (`price_checks`) copian el precio usado en ese momento para ser inmutables aunque cambien los datos de mercado.
 - **Proxies** guardan `oracle_id` (la carta que necesito) y, opcionalmente, la edición preferida.
 
@@ -164,8 +165,10 @@ No disponibles: API de Cardmarket (no acepta solicitudes nuevas), API de TCGplay
 
 ## 7. IA
 
-- Llamadas solo desde el servidor, con la clave en `.env`.
-- Modelo configurable por función en `settings`. Recomendación inicial: modelo intermedio (Sonnet) para explicaciones, escenarios y chat; modelo ligero (Haiku) para redactar resúmenes a partir de datos ya calculados.
+- Llamadas solo desde el servidor, con la clave en `.env`. Sin clave, la app funciona entera salvo las funciones de IA.
+- **Solo por orden directa (D3)**: explicaciones (APP-09), análisis de resúmenes (APP-13), escenarios y chat (APP-17). Ningún trabajo programado llama a la IA.
+- Antes de cada llamada se muestra el coste estimado; al superar el límite mensual (2 € por defecto) las llamadas se bloquean hasta que lo suba.
+- Modelo por defecto: el más ligero (Haiku) en todas las funciones. Se puede elegir uno superior en cada petición concreta.
 - Herramientas disponibles para el modelo (APP-09, APP-17): consultar colección, historial de precios, predicciones y su acierto, uso de cartas (si APP-12 existe) y búsqueda en Scryfall.
 - Toda respuesta guarda: modelo, herramientas usadas, coste y fecha.
 - Formato de hipótesis: `{ afirmación, evidencia[], fiabilidad: confirmado|probable|posible }`.
@@ -178,7 +181,7 @@ No disponibles: API de Cardmarket (no acepta solicitudes nuevas), API de TCGplay
 | `prices-sync` | Diaria | Descarga MTGJSON y la guía de Cardmarket; tipo de cambio |
 | `evaluate-due` | Diaria | Evalúa operaciones simuladas y predicciones vencidas |
 | `alerts` | Tras `prices-sync` | Comprueba alertas de favoritos y proxies |
-| `summary-weekly` / `summary-monthly` | Semanal / mensual | Genera resúmenes |
+| `summary-weekly` / `summary-monthly` | Semanal / mensual | Calcula las cifras de los resúmenes, sin IA |
 | `backup` | Diaria | Copia de SQLite con rotación 7 diarias y 4 semanales |
 
 Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes una sola vez.
@@ -190,18 +193,19 @@ Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes 
 - Varios usuarios o cuentas.
 - Precios por idioma (las fuentes disponibles no los distinguen de forma fiable).
 
-## 10. Decisiones abiertas
+## 10. Decisiones tomadas (10/12/2026)
 
-| # | Decisión | Opciones | Recomendación |
-| --- | --- | --- | --- |
-| D1 | Qué es el «precio de mercado» de una carta | (a) Tendencia de Cardmarket; (b) media de todas las plataformas convertida a EUR | **(a)** como referencia, y mostrar las demás plataformas al lado. Una media con precios de EE. UU. no es lo que obtendrías vendiendo desde España. |
-| D2 | Historial para resúmenes de 6 meses y backtesting | (a) Empezar a acumular desde el primer día y aceptar que el informe semestral no estará completo hasta dentro de 6 meses; (b) buscar una fuente histórica de pago | **(a)**, y arrancar la descarga diaria cuanto antes (APP-04 y APP-18 son prioritarias por eso). [PROBABLE] MTGJSON solo da unos 90 días hacia atrás. |
-| D3 | Límite de gasto mensual en IA | Importe libre | **10 € al mes** al principio, con aviso al 80 %. |
-| D4 | Gestor de paquetes del monorepo | npm workspaces o pnpm | **npm workspaces**: menos herramientas que instalar. |
-| D5 | Valor de la colección con cartas sin precio | Excluirlas o valorarlas a 0 | **Excluirlas y listarlas aparte**, para no infravalorar sin avisar. |
-| D6 | Proxies por carta o por edición | Por `oracle_id` o por impresión concreta | **Por `oracle_id`**, con edición preferida opcional. |
-| D7 | Umbral por defecto para «mayores variaciones» | Precio mínimo | **1 €**, ajustable, para evitar ruido de cartas de céntimos. |
+| # | Decisión | Resultado |
+| --- | --- | --- |
+| D1 | Precio de una carta | **Dos precios, siempre visibles**: (1) *Cardmarket*, la tendencia de la guía de Cardmarket, referencia para España; (2) *Media de plataformas*, media en EUR de las fuentes de venta disponibles. Valor de colección, revisiones y variaciones se calculan con los dos. Los cálculos de rentabilidad (simulador, comparador) usan el precio de cada plataforma concreta. La media se etiqueta como orientativa porque incluye precios de EE. UU. |
+| D2 | Historial | Acumular desde el primer día. El informe semestral y el backtesting estarán incompletos durante los primeros meses y la app lo indicará. Descarga diaria de precios cuanto antes (APP-04 y APP-18). |
+| D3 | Gasto en IA | **Mínimo**: ninguna llamada automática, programada ni en segundo plano; todas por orden directa, con coste estimado antes y modelo ligero por defecto. Límite mensual de 2 € (ajustable) que bloquea las llamadas al alcanzarse. |
+| D4 | Gestor de paquetes | npm workspaces. |
+| D5 | Cartas sin precio | Se excluyen del valor y se listan aparte. |
+| D6 | Proxies | Por carta (`oracle_id`), con edición preferida opcional. |
+| D7 | Resaltado de variaciones | Se resalta una carta cuando su cambio absoluto de precio por unidad supera 1 € (en cualquiera de los dos precios de D1), sea cual sea su porcentaje. Umbral ajustable en ajustes. |
 
 ## 11. Registro de cambios
 
 - 0.1 (10/12/2026): primera versión (APP-01).
+- 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.

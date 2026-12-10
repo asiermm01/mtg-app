@@ -124,8 +124,9 @@ CREATE TABLE price_checks (
   scope             TEXT NOT NULL,     -- JSON: colección, favoritos, proxies
   data_date         TEXT NOT NULL,     -- fecha de los precios usados
   sources           TEXT NOT NULL,     -- JSON
-  total_value_cents INTEGER NOT NULL,
-  unpriced_count    INTEGER NOT NULL DEFAULT 0,
+  total_cardmarket_cents   INTEGER NOT NULL, -- D1: valor con la tendencia de Cardmarket
+  total_platform_avg_cents INTEGER NOT NULL, -- D1: valor con la media de plataformas
+  unpriced_count    INTEGER NOT NULL DEFAULT 0, -- D5: excluidas y listadas aparte
   note              TEXT
 );
 
@@ -136,7 +137,8 @@ CREATE TABLE price_check_items (
   in_collection_qty INTEGER NOT NULL DEFAULT 0,
   is_favorite       INTEGER NOT NULL DEFAULT 0,
   is_proxy          INTEGER NOT NULL DEFAULT 0,
-  market_price_cents INTEGER,          -- NULL si no hay precio (D5)
+  cardmarket_cents   INTEGER,          -- D1; NULL si no hay precio (D5)
+  platform_avg_cents INTEGER,          -- D1; media en EUR de las fuentes de venta
   per_source        TEXT NOT NULL,     -- JSON con el precio de cada fuente
   PRIMARY KEY (check_id, card_id, finish)
 );
