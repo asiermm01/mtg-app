@@ -89,10 +89,10 @@ data/           descargas y base de datos (fuera de git)
 
 | ID  | Función             | Qué hace                                                                                                                                                                                    | Tablas                                              | Endpoints                                                                                    | Tarea  |
 | --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------ |
-| R1  | Colección           | Ver, añadir, editar y filtrar cartas; valor total y plusvalía                                                                                                                               | `collection_items`, `cards`, `price_daily`          | `GET/POST/PATCH/DELETE /api/collection`                                                      | APP-06 |
+| R1  | Colección           | Ver, añadir, editar y filtrar cartas; valor total y plusvalía                                                                                                                               | `collection_items`, `cards`, `price_latest`         | `GET/POST/PATCH/DELETE /api/collection`                                                      | APP-06 |
 | R2  | Importación CSV     | ManaBox primero; también Delver Lens, Moxfield, Deckbox y genérico; vista previa y resolución de dudas                                                                                      | `import_batches`, `import_rows`, `collection_items` | `POST /api/imports`, `GET /api/imports/:id`, `POST /api/imports/:id/commit`                  | APP-07 |
 | R3  | Revisión de precios | Bajo demanda; crea un registro inmutable con el precio de colección, favoritos y proxies; compara con revisiones anteriores                                                                 | `price_checks`, `price_check_items`                 | `POST /api/price-checks`, `GET /api/price-checks`, `GET /api/price-checks/:id/diff?vs=`      | APP-08 |
-| R4  | Mayores variaciones | Subidas y bajadas en 7, 30 y 180 días; filtro colección o mercado; se resaltan las cartas cuyo cambio absoluto supera 1 € (D7); explicación con IA solo al pulsar el botón                  | `price_daily`, `explanations`                       | `GET /api/movers`, `POST /api/movers/:cardId/explain`                                        | APP-09 |
+| R4  | Mayores variaciones | Subidas y bajadas en 7, 30 y 180 días; filtro colección o mercado; se resaltan las cartas cuyo cambio absoluto supera 1 € (D7); explicación con IA solo al pulsar el botón                  | `price_history`, `explanations`                     | `GET /api/movers`, `POST /api/movers/:cardId/explain`                                        | APP-09 |
 | R5  | Favoritos           | Cartas marcadas, estén o no en la colección; alertas por % o precio objetivo                                                                                                                | `favorites`, `alerts`                               | `GET/POST/DELETE /api/favorites`                                                             | APP-10 |
 | R6  | Proxies a comprar   | Cartas que juego con proxy; precio objetivo; importar lista de mazo; pasar a colección al comprar                                                                                           | `proxy_wishlist`, `alerts`                          | `GET/POST/PATCH /api/proxies`, `POST /api/proxies/import`, `POST /api/proxies/:id/purchased` | APP-11 |
 | R7  | Tendencias de uso   | Uso de cartas y arquetipos en el tiempo                                                                                                                                                     | `usage_series`, `archetype_series`                  | `GET /api/trends`                                                                            | APP-12 |
@@ -112,18 +112,20 @@ data/           descargas y base de datos (fuera de git)
 | Función                       | Tablas                                     | Endpoints                                        | Tarea          |
 | ----------------------------- | ------------------------------------------ | ------------------------------------------------ | -------------- |
 | Catálogo de cartas y búsqueda | `cards`                                    | `GET /api/cards/search?q=`, `GET /api/cards/:id` | APP-03         |
-| Precios y tipo de cambio      | `price_sources`, `price_daily`, `fx_rates` | `GET /api/cards/:id/prices`                      | APP-04         |
+| Precios y tipo de cambio      | `price_sources`, `price_latest`, `price_history`, `fx_rates`, `mtgjson_map` | `GET /api/cards/:id/prices`                      | APP-04         |
 | Trabajos y copias             | `job_runs`                                 | `GET /api/jobs`, `POST /api/jobs/:name/run`      | APP-18         |
 | Ajustes y gasto de IA         | `settings`, `ai_usage`                     | `GET/PATCH /api/settings`, `GET /api/ai-usage`   | APP-02, APP-09 |
 
 ## 5. Modelo de datos
 
-El DDL completo está en [`docs/schema.sql`](docs/schema.sql). Resumen:
+El esquema inicial de APP-01 está en [`docs/schema.sql`](docs/schema.sql); el esquema vigente es la suma de las migraciones de `apps/server/migrations/`. Resumen:
 
 ```mermaid
 erDiagram
   cards ||--o{ collection_items : "en colección"
-  cards ||--o{ price_daily : "precios"
+  cards ||--o{ price_latest : "último precio por fuente"
+  cards ||--|| card_keys : "clave entera"
+  card_keys ||--o{ price_history : "historial D1"
   cards ||--o{ favorites : ""
   cards ||--o{ proxy_wishlist : "edición preferida"
   price_checks ||--o{ price_check_items : "contiene"
@@ -145,8 +147,8 @@ Claves de diseño:
 - **Identidad de carta**: `cards.id` es el id de Scryfall (una impresión concreta). `oracle_id` agrupa todas las impresiones de una misma carta. Se guardan también `mtgjson_uuid`, `cardmarket_id` y `tcgplayer_id` para cruzar fuentes.
 - **Acabado**: `finish` ∈ {`nonfoil`, `foil`, `etched`} en colección, precios y operaciones; el precio de una foil no es el de la normal.
 - **Estado**: escala de Cardmarket {`MT`, `NM`, `EX`, `GD`, `LP`, `PL`, `PO`}; APP-07 mapea las escalas de otras apps.
-- **Dos precios por carta (D1)**: tendencia de Cardmarket y media de plataformas en EUR, calculados a partir de `price_daily`.
-- **Precios de mercado** en `price_daily` (una fila por carta, acabado, fuente, fecha y tipo de precio). Las revisiones del usuario (`price_checks`) copian el precio usado en ese momento para ser inmutables aunque cambien los datos de mercado.
+- **Dos precios por carta (D1)**: tendencia de Cardmarket y media de plataformas en EUR, calculados a partir de `price_latest`.
+- **Precios de mercado** en `price_latest` (último día, por fuente y tipo) y `price_history` (historial diario de D1); ver D8. Las revisiones del usuario (`price_checks`) copian el precio usado en ese momento para ser inmutables aunque cambien los datos de mercado.
 - **Proxies** guardan `oracle_id` (la carta que necesito) y, opcionalmente, la edición preferida.
 
 ## 6. Fuentes de datos
@@ -175,6 +177,14 @@ Claves de diseño:
 - `card_names` guarda un nombre por `oracle_id`, normalizado (sin tildes, ligaduras expandidas, sin signos). La búsqueda usa un índice FTS5 de trigramas y puntúa por similitud, por lo que tolera erratas, nombres parciales y cartas de dos caras.
 - Las fichas de serie de arte y las fichas de token se penalizan para que no salgan antes que la carta real.
 - Rendimiento medido con 100.000 cartas (archivo de 408 MB): importación en 8 s con un pico de 259 MB de memoria; búsqueda media de 12 ms.
+
+### 6.3 Precios (APP-04)
+
+- **MTGJSON** publica sus datos con licencia MIT, que permite usarlos sin restricciones manteniendo el aviso de copyright. No menciona condiciones aparte para los precios.
+- **Guía de Cardmarket**: archivo JSON público (`downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_1.json`) que Cardmarket ofrece a sus usuarios. Se descarga una vez al día, se usa solo en local y no se redistribuye. Sus productos se cruzan con el catálogo mediante `cards.cardmarket_id` (de Scryfall).
+- **Sin conexión**: cada fuente se guarda en `data/prices/`. Si una descarga falla, se usa la última copia y se avisa; si falla la guía de Cardmarket, su precio de referencia se toma de MTGJSON.
+- **Orden de cálculo de D1**: referencia = tendencia de la guía de Cardmarket (o Cardmarket vía MTGJSON); media = media ponderada en EUR de Cardmarket, TCGplayer, Card Kingdom, Cardsphere y Mana Pool (pesos en `price_sources.weight`). Los precios de recompra y de MTGO no entran.
+- **Rendimiento medido** con 100.000 cartas: sincronización en 18 s con un pico de 580 MB de memoria; consulta de precios de una carta en 0,1 ms.
 
 No disponibles: API de Cardmarket (no acepta solicitudes nuevas), API de TCGplayer (cerrada a desarrolladores nuevos) y scraping de ambas.
 
@@ -224,5 +234,6 @@ Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes 
 
 - 0.1 (10/12/2026): primera versión (APP-01).
 - 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.
+- 0.5 (10/12/2026): APP-04. Precios de MTGJSON, guía de Cardmarket y BCE; `price_daily` se sustituye por `price_latest` y `price_history` (migración 0003, decisión D8).
 - 0.4 (10/12/2026): APP-03. Catálogo desde Scryfall, búsqueda tolerante a erratas y tablas `card_names`, `card_names_fts` y `sync_state` (migración 0002).
 - 0.3 (10/12/2026): APP-02. Migraciones en SQL (`apps/server/migrations`) con un ejecutor propio; los tipos de Drizzle se generan desde la base de datos (`npm run db:types -w @mtg/server`).

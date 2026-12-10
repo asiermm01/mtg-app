@@ -11,7 +11,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "db:types": "node scripts/pull-types.mjs",
-    "catalog:sync": "tsx src/catalog/cli.ts"
+    "catalog:sync": "tsx src/catalog/cli.ts",
+    "prices:sync": "tsx src/prices/cli.ts"
   },
   "dependencies": {
     "@mtg/shared": "0.1.0",

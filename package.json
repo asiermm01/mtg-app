@@ -19,7 +19,8 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "db:migrate": "npm run migrate -w @mtg/server",
-    "catalog:sync": "npm run catalog:sync -w @mtg/server --"
+    "catalog:sync": "npm run catalog:sync -w @mtg/server --",
+    "prices:sync": "npm run prices:sync -w @mtg/server --"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

@@ -1,19 +1,11 @@
-import { createWriteStream, existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { Readable } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
-import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import type { Db } from '../db/connection.js';
+import { downloadFile, HTTP_HEADERS } from '../net/http.js';
 import { type ImportStats, importScryfallFile } from './importer.js';
 
 // Scryfall pide entre 50 y 100 ms entre peticiones a api.scryfall.com y guardar en caché
 // los datos al menos 24 horas. Los archivos de *.scryfall.io no tienen ese límite.
-// Se envían User-Agent y Accept identificando la app.
-export const SCRYFALL_HEADERS = {
-  'User-Agent': 'mtg-app/0.1 (uso personal local; github.com/asiermm01/mtg-app)',
-  Accept: 'application/json;q=0.9,*/*;q=0.8',
-};
-
 const SOURCE = 'scryfall_default_cards';
 const BULK_INFO_URL = 'https://api.scryfall.com/bulk-data/default-cards';
 const MIN_HOURS_BETWEEN_SYNCS = 24;
@@ -38,25 +30,9 @@ interface SyncStateRow {
 }
 
 export async function fetchBulkInfo(fetchImpl: typeof fetch = fetch): Promise<BulkInfo> {
-  const res = await fetchImpl(BULK_INFO_URL, { headers: SCRYFALL_HEADERS });
+  const res = await fetchImpl(BULK_INFO_URL, { headers: HTTP_HEADERS });
   if (!res.ok) throw new Error(`Scryfall respondió ${res.status} al pedir el índice de bulk data`);
   return (await res.json()) as BulkInfo;
-}
-
-async function downloadTo(url: string, target: string, fetchImpl: typeof fetch): Promise<void> {
-  const res = await fetchImpl(url, { headers: SCRYFALL_HEADERS });
-  if (!res.ok || !res.body) throw new Error(`Descarga fallida (${res.status}): ${url}`);
-  const tmp = `${target}.part`;
-  try {
-    await pipeline(
-      Readable.fromWeb(res.body as unknown as WebReadableStream<Uint8Array>),
-      createWriteStream(tmp),
-    );
-    renameSync(tmp, target);
-  } catch (err) {
-    rmSync(tmp, { force: true });
-    throw err;
-  }
 }
 
 let running = false;
@@ -102,7 +78,7 @@ export async function syncCatalog(opts: {
     const dir = resolve(dataDir, 'scryfall');
     mkdirSync(dir, { recursive: true });
     const file = resolve(dir, 'default-cards.json');
-    await downloadTo(info.download_uri, file, fetchImpl);
+    await downloadFile(info.download_uri, file, fetchImpl);
 
     const stats = await importScryfallFile(db, file, opts.onProgress);
     db.prepare(

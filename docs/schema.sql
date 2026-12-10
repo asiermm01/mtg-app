@@ -2,6 +2,8 @@
 -- Dinero en céntimos enteros (*_cents). Comisiones en puntos básicos (*_bp, 100 = 1 %).
 -- Fechas en ISO 8601 (TEXT). Booleanos como INTEGER 0/1.
 -- APP-02 lo traduce a Drizzle ORM y genera la migración inicial.
+-- ATENCIÓN: es el esquema inicial. El vigente es la suma de apps/server/migrations/
+-- (por ejemplo, price_daily se sustituyó por price_latest y price_history en 0003).
 
 PRAGMA foreign_keys = ON;
 

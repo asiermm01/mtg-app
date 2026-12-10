@@ -66,9 +66,12 @@ export async function importScryfallFile(
   const started = Date.now();
   const now = new Date().toISOString();
   const upsert = db.prepare(UPSERT_SQL);
+  const addKey = db.prepare('INSERT OR IGNORE INTO card_keys (card_id) VALUES (?)');
   const writeBatch = db.transaction((rows: ReturnType<typeof mapCard>[]) => {
     for (const row of rows) {
-      if (row) upsert.run(row);
+      if (!row) continue;
+      upsert.run(row);
+      addKey.run(row.id);
     }
   });
 

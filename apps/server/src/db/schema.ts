@@ -1,5 +1,5 @@
 // Generado con scripts/pull-types.mjs. No editar a mano.
-import { sqliteTable, AnySQLiteColumn, check, text, index, integer, foreignKey, primaryKey, real } from "drizzle-orm/sqlite-core"
+import { sqliteTable, AnySQLiteColumn, check, text, index, integer, primaryKey, real, foreignKey, numeric, blob } from "drizzle-orm/sqlite-core"
   import { sql } from "drizzle-orm"
 
 export const migrations = sqliteTable("_migrations", {
@@ -51,20 +51,6 @@ export const priceSources = sqliteTable("price_sources", {
 	termsNotes: text("terms_notes"),
 },
 (table) => [
-]);
-
-export const priceDaily = sqliteTable("price_daily", {
-	cardId: text("card_id").notNull().references(() => cards.id),
-	finish: text().notNull(),
-	sourceId: text("source_id").notNull().references(() => priceSources.id),
-	date: text().notNull(),
-	priceType: text("price_type").notNull(),
-	amountCents: integer("amount_cents").notNull(),
-	currency: text().notNull(),
-},
-(table) => [
-	index("idx_price_daily_date").on(table.date),
-	primaryKey({ columns: [table.cardId, table.finish, table.sourceId, table.date, table.priceType], name: "price_daily_card_id_finish_source_id_date_price_type_pk"})
 ]);
 
 export const fxRates = sqliteTable("fx_rates", {
@@ -411,5 +397,102 @@ export const jobRuns = sqliteTable("job_runs", {
 },
 (table) => [
 	index("idx_job_runs_job").on(table.job, table.startedAt),
+]);
+
+export const cardNames = sqliteTable("card_names", {
+	oracleId: text("oracle_id").primaryKey(),
+	name: text().notNull(),
+	normName: text("norm_name").notNull(),
+	kind: text().notNull(),
+},
+(table) => [
+]);
+
+export const cardNamesFts = sqliteTable("card_names_fts", {
+	normName: numeric("norm_name"),
+	cardNamesFts: numeric("card_names_fts"),
+	rank: numeric(),
+},
+(table) => [
+]);
+
+export const cardNamesFtsData = sqliteTable("card_names_fts_data", {
+	id: integer().primaryKey(),
+	block: blob(),
+},
+(table) => [
+]);
+
+export const cardNamesFtsIdx = sqliteTable("card_names_fts_idx", {
+	segid: numeric().notNull(),
+	term: numeric().notNull(),
+	pgno: numeric(),
+},
+(table) => [
+	primaryKey({ columns: [table.segid, table.term], name: "card_names_fts_idx_segid_term_pk"})
+]);
+
+export const cardNamesFtsDocsize = sqliteTable("card_names_fts_docsize", {
+	id: integer().primaryKey(),
+	sz: blob(),
+},
+(table) => [
+]);
+
+export const cardNamesFtsConfig = sqliteTable("card_names_fts_config", {
+	k: numeric().primaryKey().notNull(),
+	v: numeric(),
+},
+(table) => [
+]);
+
+export const syncState = sqliteTable("sync_state", {
+	source: text().primaryKey(),
+	remoteUpdatedAt: text("remote_updated_at"),
+	localFile: text("local_file"),
+	importedAt: text("imported_at"),
+	detail: text(),
+},
+(table) => [
+]);
+
+export const cardKeys = sqliteTable("card_keys", {
+	key: integer().primaryKey(),
+	cardId: text("card_id").notNull().references(() => cards.id),
+},
+(table) => [
+]);
+
+export const mtgjsonMap = sqliteTable("mtgjson_map", {
+	uuid: text().primaryKey(),
+	cardId: text("card_id").notNull().references(() => cards.id),
+},
+(table) => [
+	index("idx_mtgjson_map_card").on(table.cardId),
+]);
+
+export const priceLatest = sqliteTable("price_latest", {
+	cardId: text("card_id").notNull().references(() => cards.id),
+	finish: text().notNull(),
+	sourceId: text("source_id").notNull().references(() => priceSources.id),
+	priceType: text("price_type").notNull(),
+	date: text().notNull(),
+	amountCents: integer("amount_cents").notNull(),
+	currency: text().notNull(),
+},
+(table) => [
+	primaryKey({ columns: [table.cardId, table.finish, table.sourceId, table.priceType], name: "price_latest_card_id_finish_source_id_price_type_pk"})
+]);
+
+export const priceHistory = sqliteTable("price_history", {
+	cardKey: integer("card_key").notNull().references(() => cardKeys.key),
+	finish: integer().notNull(),
+	day: integer().notNull(),
+	cardmarketCents: integer("cardmarket_cents"),
+	platformAvgCents: integer("platform_avg_cents"),
+},
+(table) => [
+	index("idx_price_history_day").on(table.day),
+	primaryKey({ columns: [table.cardKey, table.finish, table.day], name: "price_history_card_key_finish_day_pk"})
 ]);
 

@@ -1,38 +1,5 @@
 import { relations } from "drizzle-orm/relations";
-import { priceSources, priceDaily, cards, importBatches, collectionItems, importRows, priceCheckItems, priceChecks, favorites, proxyWishlist, aiUsage, explanations, summaries, scenarios, predictions, tradeListItems, tradeLists, simulatedTrades, platforms, tradeNotes, tradeEvaluations, chatMessages, chatThreads } from "./schema.js";
-
-export const priceDailyRelations = relations(priceDaily, ({one}) => ({
-	priceSource: one(priceSources, {
-		fields: [priceDaily.sourceId],
-		references: [priceSources.id]
-	}),
-	card: one(cards, {
-		fields: [priceDaily.cardId],
-		references: [cards.id]
-	}),
-}));
-
-export const priceSourcesRelations = relations(priceSources, ({many}) => ({
-	priceDailies: many(priceDaily),
-}));
-
-export const cardsRelations = relations(cards, ({many}) => ({
-	priceDailies: many(priceDaily),
-	collectionItems: many(collectionItems),
-	importRows: many(importRows),
-	priceCheckItems: many(priceCheckItems),
-	favorites: many(favorites),
-	proxyWishlists: many(proxyWishlist),
-	explanations: many(explanations),
-	predictions: many(predictions),
-	tradeListItems: many(tradeListItems),
-	simulatedTrades_controlCardId: many(simulatedTrades, {
-		relationName: "simulatedTrades_controlCardId_cards_id"
-	}),
-	simulatedTrades_cardId: many(simulatedTrades, {
-		relationName: "simulatedTrades_cardId_cards_id"
-	}),
-}));
+import { importBatches, collectionItems, cards, importRows, priceCheckItems, priceChecks, favorites, proxyWishlist, aiUsage, explanations, summaries, scenarios, predictions, tradeListItems, tradeLists, simulatedTrades, platforms, tradeNotes, tradeEvaluations, chatMessages, chatThreads, cardKeys, mtgjsonMap, priceSources, priceLatest, priceHistory } from "./schema.js";
 
 export const collectionItemsRelations = relations(collectionItems, ({one, many}) => ({
 	importBatch: one(importBatches, {
@@ -49,6 +16,26 @@ export const collectionItemsRelations = relations(collectionItems, ({one, many})
 export const importBatchesRelations = relations(importBatches, ({many}) => ({
 	collectionItems: many(collectionItems),
 	importRows: many(importRows),
+}));
+
+export const cardsRelations = relations(cards, ({many}) => ({
+	collectionItems: many(collectionItems),
+	importRows: many(importRows),
+	priceCheckItems: many(priceCheckItems),
+	favorites: many(favorites),
+	proxyWishlists: many(proxyWishlist),
+	explanations: many(explanations),
+	predictions: many(predictions),
+	tradeListItems: many(tradeListItems),
+	simulatedTrades_controlCardId: many(simulatedTrades, {
+		relationName: "simulatedTrades_controlCardId_cards_id"
+	}),
+	simulatedTrades_cardId: many(simulatedTrades, {
+		relationName: "simulatedTrades_cardId_cards_id"
+	}),
+	cardKeys: many(cardKeys),
+	mtgjsonMaps: many(mtgjsonMap),
+	priceLatests: many(priceLatest),
 }));
 
 export const importRowsRelations = relations(importRows, ({one}) => ({
@@ -199,4 +186,41 @@ export const chatMessagesRelations = relations(chatMessages, ({one}) => ({
 
 export const chatThreadsRelations = relations(chatThreads, ({many}) => ({
 	chatMessages: many(chatMessages),
+}));
+
+export const cardKeysRelations = relations(cardKeys, ({one, many}) => ({
+	card: one(cards, {
+		fields: [cardKeys.cardId],
+		references: [cards.id]
+	}),
+	priceHistories: many(priceHistory),
+}));
+
+export const mtgjsonMapRelations = relations(mtgjsonMap, ({one}) => ({
+	card: one(cards, {
+		fields: [mtgjsonMap.cardId],
+		references: [cards.id]
+	}),
+}));
+
+export const priceLatestRelations = relations(priceLatest, ({one}) => ({
+	priceSource: one(priceSources, {
+		fields: [priceLatest.sourceId],
+		references: [priceSources.id]
+	}),
+	card: one(cards, {
+		fields: [priceLatest.cardId],
+		references: [cards.id]
+	}),
+}));
+
+export const priceSourcesRelations = relations(priceSources, ({many}) => ({
+	priceLatests: many(priceLatest),
+}));
+
+export const priceHistoryRelations = relations(priceHistory, ({one}) => ({
+	cardKey: one(cardKeys, {
+		fields: [priceHistory.cardKey],
+		references: [cardKeys.key]
+	}),
 }));

@@ -3,6 +3,7 @@ import type { AppConfig } from './config.js';
 import type { Db } from './db/connection.js';
 import { cardRoutes } from './routes/cards.js';
 import { healthRoutes } from './routes/health.js';
+import { priceRoutes } from './routes/prices.js';
 
 export const VERSION = '0.1.0';
 
@@ -14,5 +15,6 @@ export async function buildApp(deps: {
   const app = Fastify({ logger: deps.logger ?? false });
   await app.register(healthRoutes, { db: deps.db, config: deps.config, version: VERSION });
   await app.register(cardRoutes, { db: deps.db, config: deps.config });
+  await app.register(priceRoutes, { db: deps.db, config: deps.config });
   return app;
 }

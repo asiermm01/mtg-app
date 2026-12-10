@@ -26,7 +26,10 @@ La primera vez, descarga el catálogo de cartas (unos minutos):
 
 ```bash
 npm run catalog:sync
+npm run prices:sync -- --backfill
 ```
+
+Después, `npm run prices:sync` una vez al día descarga los precios nuevos (más adelante se hará solo, en APP-18).
 
 ## Comandos
 
