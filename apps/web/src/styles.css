@@ -122,6 +122,15 @@ button:disabled {
   cursor: progress;
 }
 
+select {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -226,16 +235,6 @@ summary:focus-visible {
   font-size: 0.9rem;
   color: var(--muted);
   margin-bottom: 16px;
-}
-
-
-select {
-  font: inherit;
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
 }
 
 .finish {
