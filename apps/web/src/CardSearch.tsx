@@ -1,6 +1,7 @@
 import { formatMoney } from '@mtg/shared';
 import { useEffect, useState } from 'react';
 import { api, type CardRecord, type FinishPrices, type NameMatch } from './api';
+import { PriceChart } from './PriceChart';
 
 // Buscador provisional para ver cartas y sus precios. El diseño definitivo llega en APP-05.
 
@@ -33,33 +34,6 @@ function sortSources(sources: FinishPrices['sources']): FinishPrices['sources'] 
 
 function money(cents: number | null): string {
   return cents === null ? '—' : formatMoney(cents);
-}
-
-function Sparkline({ points }: { points: Array<number | null> }) {
-  const values = points.filter((p): p is number => p !== null);
-  if (values.length < 2) return null;
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const w = 220;
-  const h = 48;
-  const step = w / (points.length - 1);
-  const path = points
-    .map((p, i) =>
-      p === null ? null : `${i * step},${h - ((p - min) / (max - min || 1)) * (h - 4) - 2}`,
-    )
-    .filter(Boolean)
-    .map((xy, i) => `${i === 0 ? 'M' : 'L'}${xy}`)
-    .join(' ');
-  return (
-    <svg
-      className="sparkline"
-      viewBox={`0 0 ${w} ${h}`}
-      role="img"
-      aria-label="Evolución del precio de Cardmarket"
-    >
-      <path d={path} fill="none" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
 }
 
 export function CardSearch({ refreshKey }: { refreshKey: number }) {
@@ -181,12 +155,7 @@ export function CardSearch({ refreshKey }: { refreshKey: number }) {
                     <span className="hint">orientativa, incluye precios de EE. UU.</span>
                   </div>
                 </div>
-                {f.history.length >= 2 && (
-                  <div className="history">
-                    <span className="label">Cardmarket, últimos {f.history.length} días</span>
-                    <Sparkline points={f.history.map((h) => h.cardmarketCents)} />
-                  </div>
-                )}
+                <PriceChart points={f.history} />
                 <details>
                   <summary>Detalle por fuente</summary>
                   <table>

@@ -236,6 +236,7 @@ Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes 
 
 - 0.1 (10/12/2026): primera versión (APP-01).
 - 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.
+- 0.7 (10/12/2026): APP-05. Navegación Realidad / Ficción con todas las secciones (las pendientes muestran «En construcción»), sistema de diseño (`docs/design-system.md`), transiciones con GSAP y gráfico de precio.
 - 0.6 (10/12/2026): D8 revisada (solo cartas de 1 € o más), D9 (sin descargas automáticas), botones de actualización y buscador provisional en la web (migración 0004).
 - 0.5 (10/12/2026): APP-04. Precios de MTGJSON, guía de Cardmarket y BCE; `price_daily` se sustituye por `price_latest` y `price_history` (migración 0003, decisión D8).
 - 0.4 (10/12/2026): APP-03. Catálogo desde Scryfall, búsqueda tolerante a erratas y tablas `card_names`, `card_names_fts` y `sync_state` (migración 0002).

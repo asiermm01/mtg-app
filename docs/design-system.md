@@ -43,4 +43,3 @@ GSAP anima la entrada del contenido: 0,45 s al cambiar de apartado y 0,2 s entre
 ## Pendiente
 
 - Tabla de cartas virtualizada (llega con la colección, R1).
-- Gráfico de precio completo con ejes y tooltip (ahora hay una línea simple en la ficha de carta).
