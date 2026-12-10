@@ -36,8 +36,8 @@ describe('importación', () => {
     const other = openDatabase(':memory:');
     runMigrations(other);
     const stats = await importScryfallFile(other, FIXTURE);
-    expect(stats.read).toBe(23);
-    expect(stats.imported).toBe(22);
+    expect(stats.read).toBe(26);
+    expect(stats.imported).toBe(25);
     expect(stats.skipped).toBe(1);
     other.close();
   });
@@ -47,7 +47,7 @@ describe('importación', () => {
     db.prepare('UPDATE cards SET mtgjson_uuid = ? WHERE id = ?').run('uuid-mtgjson', bolt?.id);
     await importScryfallFile(db, FIXTURE);
     const count = db.prepare('SELECT count(*) AS n FROM cards').get() as { n: number };
-    expect(count.n).toBe(22);
+    expect(count.n).toBe(25);
     const row = db.prepare('SELECT mtgjson_uuid FROM cards WHERE id = ?').get(bolt?.id) as {
       mtgjson_uuid: string;
     };
@@ -85,7 +85,7 @@ describe('identificación de cartas', () => {
     ['stomp', 'Bonecrusher Giant // Stomp'],
     ['aether vial', 'Æther Vial'],
     ['lim dul vault', "Lim-Dûl's Vault"],
-    ['etali primal', 'Etali, Primal Conqueror // Etali, Primal Sickness'],
+    ['etali conqueror', 'Etali, Primal Conqueror // Etali, Primal Sickness'],
     ['goblin guide', 'Goblin Guide'],
     ['thoughtsieze', 'Thoughtseize'],
     ['counterspel', 'Counterspell'],
@@ -94,6 +94,19 @@ describe('identificación de cartas', () => {
 
   it.each(cases)('«%s» → %s', (query, expected) => {
     expect(top(query)).toBe(expected);
+  });
+
+  it('«etali» pone todas las cartas de Etali antes que Retaliate (caso real)', () => {
+    const names = searchCardNames(db, 'etali', 10).map((r) => r.name);
+    const retaliate = names.indexOf('Retaliate');
+    for (const etali of [
+      'Etali, Primal Conqueror // Etali, Primal Sickness',
+      "Etali's Favor",
+      'Etali, Primal Storm',
+    ]) {
+      expect(names.indexOf(etali)).toBeGreaterThanOrEqual(0);
+      if (retaliate >= 0) expect(names.indexOf(etali)).toBeLessThan(retaliate);
+    }
   });
 
   it('no confunde una carta con su versión de serie de arte', () => {
@@ -200,7 +213,7 @@ describe('sincronización con Scryfall', () => {
     runMigrations(local);
     const first = await syncCatalog({ db: local, dataDir, fetchImpl: fakeFetch });
     expect(first.status).toBe('imported');
-    expect(getCatalogStatus(local).cards).toBe(22);
+    expect(getCatalogStatus(local).cards).toBe(25);
 
     const second = await syncCatalog({ db: local, dataDir, fetchImpl: fakeFetch });
     expect(second.status).toBe('skipped_recent');

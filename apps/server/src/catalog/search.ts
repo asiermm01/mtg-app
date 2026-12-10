@@ -24,21 +24,44 @@ const KIND_PENALTY: Record<string, number> = {
   art_series: 1,
 };
 
+/** Parte de los trigramas de la consulta que aparecen en el nombre (0 a 1). */
+function coverage(query: string, name: string): number {
+  const tq = trigrams(query);
+  if (tq.length === 0) return 0;
+  const tn = new Set(trigrams(name));
+  return tq.filter((t) => tn.has(t)).length / tq.length;
+}
+
+/** true si cada palabra de la consulta es el comienzo de alguna palabra del nombre. */
+function wordsArePrefixes(query: string, name: string): boolean {
+  const nameWords = name.split(' ');
+  return query.split(' ').every((q) => nameWords.some((w) => w.startsWith(q)));
+}
+
+/**
+ * Puntúa una cara de carta frente a la consulta. Una coincidencia al principio de una palabra
+ * («etali» en «Etali's Favor») vale mucho más que dentro de otra («etali» en «Retaliate»).
+ */
+function scoreFace(query: string, face: string): number {
+  let s = 0.6 * coverage(query, face) + 0.4 * trigramSimilarity(query, face);
+  if (face === query) s += 1;
+  else if (face.startsWith(query)) s += 0.5;
+  else if (` ${face}`.includes(` ${query}`)) s += 0.35;
+  else if (face.includes(query)) s += 0.1;
+  if (face !== query && wordsArePrefixes(query, face)) s += 0.2;
+  return s;
+}
+
 /**
  * Puntúa un nombre frente a la consulta. Tiene en cuenta cada cara de las cartas dobles
- * ("Delver of Secrets // Insectile Aberration") y premia coincidencias exactas y de prefijo.
+ * ("Delver of Secrets // Insectile Aberration") y el nombre completo.
  */
 function scoreCandidate(query: string, candidate: Candidate): number {
   const faces = candidate.name.split(' // ').map(normalizeName);
-  let best = trigramSimilarity(query, candidate.norm_name);
+  let best = scoreFace(query, candidate.norm_name);
   for (const face of faces) {
-    let s = trigramSimilarity(query, face);
-    if (face === query) s += 1;
-    else if (face.startsWith(query)) s += 0.4;
-    else if (face.includes(query)) s += 0.2;
-    best = Math.max(best, s);
+    best = Math.max(best, scoreFace(query, face));
   }
-  if (candidate.norm_name === query) best += 1;
   return best - (KIND_PENALTY[candidate.kind] ?? 0);
 }
 

@@ -1,781 +1,1001 @@
 [
-  {
-    "object": "card",
-    "id": "8683125d-8d1a-5875-87d1-8b67acc98465",
+ {
+  "object": "card",
+  "id": "8683125d-8d1a-5875-87d1-8b67acc98465",
+  "name": "Lightning Bolt",
+  "lang": "en",
+  "set": "2xm",
+  "set_name": "Double Masters",
+  "collector_number": "117",
+  "rarity": "uncommon",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-08-07",
+  "cardmarket_id": 485065,
+  "tcgplayer_id": 895174,
+  "oracle_id": "50626852-7b4a-5ed0-ab44-2d7c57ae529a",
+  "type_line": "Instant",
+  "mana_cost": "{R}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg",
+   "small": "https://cards.scryfall.io/small/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "001c4839-afc0-55ef-b4b8-56ce9510dd9f",
+  "name": "Lightning Bolt",
+  "lang": "en",
+  "set": "m11",
+  "set_name": "Magic 2011",
+  "collector_number": "149",
+  "rarity": "common",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2010-07-16",
+  "cardmarket_id": 325824,
+  "tcgplayer_id": 782980,
+  "oracle_id": "50626852-7b4a-5ed0-ab44-2d7c57ae529a",
+  "type_line": "Instant",
+  "mana_cost": "{R}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/001c4839-afc0-55ef-b4b8-56ce9510dd9f.jpg",
+   "small": "https://cards.scryfall.io/small/front/001c4839-afc0-55ef-b4b8-56ce9510dd9f.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "c9cc00e9-bfc5-53a4-9b81-43d1f305d751",
+  "name": "Lightning Bolt // Lightning Bolt",
+  "lang": "en",
+  "set": "astx",
+  "set_name": "ASTX",
+  "collector_number": "4",
+  "rarity": "common",
+  "layout": "art_series",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2021-01-01",
+  "cardmarket_id": 880760,
+  "tcgplayer_id": 336234,
+  "oracle_id": "7123c303-f853-5621-8d92-259eeac66e73",
+  "card_faces": [
+   {
+    "object": "card_face",
     "name": "Lightning Bolt",
-    "lang": "en",
-    "set": "2xm",
-    "set_name": "Double Masters",
-    "collector_number": "117",
-    "rarity": "uncommon",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-08-07",
-    "cardmarket_id": 485065,
-    "tcgplayer_id": 895174,
-    "oracle_id": "50626852-7b4a-5ed0-ab44-2d7c57ae529a",
-    "type_line": "Instant",
-    "mana_cost": "{R}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg",
-      "small": "https://cards.scryfall.io/small/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "001c4839-afc0-55ef-b4b8-56ce9510dd9f",
-    "name": "Lightning Bolt",
-    "lang": "en",
-    "set": "m11",
-    "set_name": "Magic 2011",
-    "collector_number": "149",
-    "rarity": "common",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2010-07-16",
-    "cardmarket_id": 325824,
-    "tcgplayer_id": 782980,
-    "oracle_id": "50626852-7b4a-5ed0-ab44-2d7c57ae529a",
-    "type_line": "Instant",
-    "mana_cost": "{R}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/001c4839-afc0-55ef-b4b8-56ce9510dd9f.jpg",
-      "small": "https://cards.scryfall.io/small/front/001c4839-afc0-55ef-b4b8-56ce9510dd9f.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "c9cc00e9-bfc5-53a4-9b81-43d1f305d751",
-    "name": "Lightning Bolt // Lightning Bolt",
-    "lang": "en",
-    "set": "astx",
-    "set_name": "ASTX",
-    "collector_number": "4",
-    "rarity": "common",
-    "layout": "art_series",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2021-01-01",
-    "cardmarket_id": 880760,
-    "tcgplayer_id": 336234,
-    "oracle_id": "7123c303-f853-5621-8d92-259eeac66e73",
-    "card_faces": [
-      {
-        "object": "card_face",
-        "name": "Lightning Bolt",
-        "type_line": "Card",
-        "mana_cost": "",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg",
-          "small": "https://cards.scryfall.io/small/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg"
-        }
-      },
-      {
-        "object": "card_face",
-        "name": "Lightning Bolt",
-        "type_line": "Card",
-        "mana_cost": "",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg",
-          "small": "https://cards.scryfall.io/small/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg"
-        }
-      }
-    ]
-  },
-  {
-    "object": "card",
-    "id": "bc011934-1a0b-5327-a8b5-a04af87958ad",
-    "name": "Lightning Helix",
-    "lang": "en",
-    "set": "rav",
-    "set_name": "RAV",
-    "collector_number": "213",
-    "rarity": "common",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2005-10-07",
-    "cardmarket_id": 664074,
-    "tcgplayer_id": 175619,
-    "oracle_id": "90fa9e3b-ad76-59db-b1a8-159002ba1587",
-    "type_line": "Instant",
-    "mana_cost": "{R}{W}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/bc011934-1a0b-5327-a8b5-a04af87958ad.jpg",
-      "small": "https://cards.scryfall.io/small/front/bc011934-1a0b-5327-a8b5-a04af87958ad.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "9f2e8eed-cbf5-5418-9fe5-2140d2e18998",
-    "name": "Jace, the Mind Sculptor",
-    "lang": "en",
-    "set": "a25",
-    "set_name": "A25",
-    "collector_number": "62",
-    "rarity": "mythic",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 540229,
-    "tcgplayer_id": 840919,
-    "oracle_id": "6d7e386b-5224-54aa-9f9b-393cd729173d",
-    "type_line": "Legendary Planeswalker — Jace",
-    "mana_cost": "{2}{U}{U}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/9f2e8eed-cbf5-5418-9fe5-2140d2e18998.jpg",
-      "small": "https://cards.scryfall.io/small/front/9f2e8eed-cbf5-5418-9fe5-2140d2e18998.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "34d3092b-2961-5a31-9e74-6d588c09ffa9",
-    "name": "Delver of Secrets // Insectile Aberration",
-    "lang": "en",
-    "set": "isd",
-    "set_name": "ISD",
-    "collector_number": "51",
-    "rarity": "common",
-    "layout": "transform",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 201131,
-    "tcgplayer_id": 161793,
-    "oracle_id": "cbb600e5-8f27-5025-9321-3f841765fe6e",
-    "card_faces": [
-      {
-        "object": "card_face",
-        "name": "Delver of Secrets",
-        "type_line": "Creature — Human Wizard",
-        "mana_cost": "{U}",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/05162128-28bf-531c-b304-52a2f1395148.jpg",
-          "small": "https://cards.scryfall.io/small/front/05162128-28bf-531c-b304-52a2f1395148.jpg"
-        }
-      },
-      {
-        "object": "card_face",
-        "name": "Insectile Aberration",
-        "type_line": "Creature — Human Insect",
-        "mana_cost": "",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/ff12aa8e-240d-59a8-ad25-1056d2c6277f.jpg",
-          "small": "https://cards.scryfall.io/small/front/ff12aa8e-240d-59a8-ad25-1056d2c6277f.jpg"
-        }
-      }
-    ]
-  },
-  {
-    "object": "card",
-    "id": "43c9475e-5b55-5f70-ae0e-eb985d4aa212",
-    "name": "Fire // Ice",
-    "lang": "en",
-    "set": "dmr",
-    "set_name": "DMR",
-    "collector_number": "215",
-    "rarity": "uncommon",
-    "layout": "split",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 271252,
-    "tcgplayer_id": 118789,
-    "oracle_id": "c25959ae-49a0-593d-bdfc-53f7a283d48d",
-    "card_faces": [
-      {
-        "object": "card_face",
-        "name": "Fire",
-        "type_line": "Instant",
-        "mana_cost": "{1}{R}"
-      },
-      {
-        "object": "card_face",
-        "name": "Ice",
-        "type_line": "Instant",
-        "mana_cost": "{1}{U}"
-      }
-    ],
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/43c9475e-5b55-5f70-ae0e-eb985d4aa212.jpg",
-      "small": "https://cards.scryfall.io/small/front/43c9475e-5b55-5f70-ae0e-eb985d4aa212.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "86f5ff95-7f1d-5185-be12-41eb64871fb6",
-    "name": "Sword of Fire and Ice",
-    "lang": "en",
-    "set": "2xm",
-    "set_name": "2XM",
-    "collector_number": "303",
-    "rarity": "mythic",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 5984,
-    "tcgplayer_id": 877439,
-    "oracle_id": "aaec2796-babe-586d-8a6b-1f2d053c8338",
-    "type_line": "Artifact — Equipment",
-    "mana_cost": "{3}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/86f5ff95-7f1d-5185-be12-41eb64871fb6.jpg",
-      "small": "https://cards.scryfall.io/small/front/86f5ff95-7f1d-5185-be12-41eb64871fb6.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "810d7d92-16b7-5f06-9a3d-133250e51abd",
-    "name": "Bonecrusher Giant // Stomp",
-    "lang": "en",
-    "set": "eld",
-    "set_name": "ELD",
-    "collector_number": "115",
-    "rarity": "rare",
-    "layout": "adventure",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 161548,
-    "tcgplayer_id": 298020,
-    "oracle_id": "8e2ea665-2855-56ec-a4bc-8af0c46d2e95",
-    "card_faces": [
-      {
-        "object": "card_face",
-        "name": "Bonecrusher Giant",
-        "type_line": "Creature — Giant",
-        "mana_cost": "{2}{R}"
-      },
-      {
-        "object": "card_face",
-        "name": "Stomp",
-        "type_line": "Instant — Adventure",
-        "mana_cost": "{1}{R}"
-      }
-    ],
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/810d7d92-16b7-5f06-9a3d-133250e51abd.jpg",
-      "small": "https://cards.scryfall.io/small/front/810d7d92-16b7-5f06-9a3d-133250e51abd.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "7b03fde4-8a46-56f9-bf37-d17e8f9974f2",
-    "name": "Æther Vial",
-    "lang": "en",
-    "set": "dst",
-    "set_name": "DST",
-    "collector_number": "91",
-    "rarity": "uncommon",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 88888,
-    "tcgplayer_id": 361886,
-    "oracle_id": "43cf71aa-447c-5bd4-959c-c25815fed265",
-    "type_line": "Artifact",
-    "mana_cost": "{1}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/7b03fde4-8a46-56f9-bf37-d17e8f9974f2.jpg",
-      "small": "https://cards.scryfall.io/small/front/7b03fde4-8a46-56f9-bf37-d17e8f9974f2.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "40efc4e2-dbf9-5bd4-9541-f3635f64b653",
-    "name": "Lim-Dûl's Vault",
-    "lang": "en",
-    "set": "all",
-    "set_name": "ALL",
-    "collector_number": "123",
-    "rarity": "uncommon",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 659897,
-    "tcgplayer_id": 280287,
-    "oracle_id": "357af46b-16e0-5f8b-adf4-c707cfc2a765",
-    "type_line": "Instant",
-    "mana_cost": "{U}{B}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/40efc4e2-dbf9-5bd4-9541-f3635f64b653.jpg",
-      "small": "https://cards.scryfall.io/small/front/40efc4e2-dbf9-5bd4-9541-f3635f64b653.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "13e558a8-166d-5e0f-b021-eeb6a86a09f1",
-    "name": "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "lang": "en",
-    "set": "mom",
-    "set_name": "MOM",
-    "collector_number": "137",
-    "rarity": "rare",
-    "layout": "transform",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 705136,
-    "tcgplayer_id": 620224,
-    "oracle_id": "086abc60-0723-520c-bc88-27db1f408604",
-    "card_faces": [
-      {
-        "object": "card_face",
-        "name": "Etali, Primal Conqueror",
-        "type_line": "Legendary Creature — Elder Dinosaur",
-        "mana_cost": "{5}{R}{R}",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/f4dd3fc5-8a82-5153-81f1-3db32d939cfb.jpg",
-          "small": "https://cards.scryfall.io/small/front/f4dd3fc5-8a82-5153-81f1-3db32d939cfb.jpg"
-        }
-      },
-      {
-        "object": "card_face",
-        "name": "Etali, Primal Sickness",
-        "type_line": "Legendary Creature — Phyrexian Elder Dinosaur",
-        "mana_cost": "",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/3bbccf05-2d4f-5a90-b363-1c9a7a4de542.jpg",
-          "small": "https://cards.scryfall.io/small/front/3bbccf05-2d4f-5a90-b363-1c9a7a4de542.jpg"
-        }
-      }
-    ]
-  },
-  {
-    "object": "card",
-    "id": "96f3b7a2-3674-5504-8bc3-338aa1f5643c",
-    "name": "Goblin Guide",
-    "lang": "en",
-    "set": "zen",
-    "set_name": "ZEN",
-    "collector_number": "126",
-    "rarity": "rare",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 158309,
-    "tcgplayer_id": 444996,
-    "oracle_id": "6983e0da-13de-5433-af33-945999854357",
-    "type_line": "Creature — Goblin Scout",
-    "mana_cost": "{R}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/96f3b7a2-3674-5504-8bc3-338aa1f5643c.jpg",
-      "small": "https://cards.scryfall.io/small/front/96f3b7a2-3674-5504-8bc3-338aa1f5643c.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "58022d24-96d2-5642-bb28-56b2942681c6",
-    "name": "Goblin",
-    "lang": "en",
-    "set": "tm19",
-    "set_name": "TM19",
-    "collector_number": "9",
-    "rarity": "common",
-    "layout": "token",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 314135,
-    "tcgplayer_id": 430127,
-    "oracle_id": "c62e8be4-a285-5edf-b6c6-7c71a2e9f4e9",
-    "type_line": "Token Creature — Goblin",
+    "type_line": "Card",
     "mana_cost": "",
     "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/58022d24-96d2-5642-bb28-56b2942681c6.jpg",
-      "small": "https://cards.scryfall.io/small/front/58022d24-96d2-5642-bb28-56b2942681c6.jpg"
+     "normal": "https://cards.scryfall.io/normal/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg",
+     "small": "https://cards.scryfall.io/small/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg"
     }
+   },
+   {
+    "object": "card_face",
+    "name": "Lightning Bolt",
+    "type_line": "Card",
+    "mana_cost": "",
+    "image_uris": {
+     "normal": "https://cards.scryfall.io/normal/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg",
+     "small": "https://cards.scryfall.io/small/front/0c00bf17-b705-569c-92a0-af128ea8607a.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "object": "card",
+  "id": "bc011934-1a0b-5327-a8b5-a04af87958ad",
+  "name": "Lightning Helix",
+  "lang": "en",
+  "set": "rav",
+  "set_name": "RAV",
+  "collector_number": "213",
+  "rarity": "common",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
   },
-  {
-    "object": "card",
-    "id": "a39bd81e-a3ba-5132-b6c3-a93cbf1142f6",
-    "name": "Propaganda // Propaganda",
-    "lang": "en",
-    "set": "sld",
-    "set_name": "SLD",
-    "collector_number": "1520",
-    "rarity": "common",
-    "layout": "reversible_card",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 363866,
-    "tcgplayer_id": 419601,
-    "card_faces": [
-      {
-        "object": "card_face",
-        "name": "Propaganda",
-        "type_line": "Enchantment",
-        "mana_cost": "{2}{U}",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg",
-          "small": "https://cards.scryfall.io/small/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg"
-        },
-        "oracle_id": "2562efe9-bc1f-584c-a227-696894716d7b"
-      },
-      {
-        "object": "card_face",
-        "name": "Propaganda",
-        "type_line": "Enchantment",
-        "mana_cost": "{2}{U}",
-        "image_uris": {
-          "normal": "https://cards.scryfall.io/normal/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg",
-          "small": "https://cards.scryfall.io/small/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg"
-        },
-        "oracle_id": "2562efe9-bc1f-584c-a227-696894716d7b"
-      }
-    ]
+  "reserved": false,
+  "released_at": "2005-10-07",
+  "cardmarket_id": 664074,
+  "tcgplayer_id": 175619,
+  "oracle_id": "90fa9e3b-ad76-59db-b1a8-159002ba1587",
+  "type_line": "Instant",
+  "mana_cost": "{R}{W}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/bc011934-1a0b-5327-a8b5-a04af87958ad.jpg",
+   "small": "https://cards.scryfall.io/small/front/bc011934-1a0b-5327-a8b5-a04af87958ad.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "9f2e8eed-cbf5-5418-9fe5-2140d2e18998",
+  "name": "Jace, the Mind Sculptor",
+  "lang": "en",
+  "set": "a25",
+  "set_name": "A25",
+  "collector_number": "62",
+  "rarity": "mythic",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
   },
-  {
-    "object": "card",
-    "id": "b64febfc-2163-5085-bccf-ef99b96191e7",
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 540229,
+  "tcgplayer_id": 840919,
+  "oracle_id": "6d7e386b-5224-54aa-9f9b-393cd729173d",
+  "type_line": "Legendary Planeswalker — Jace",
+  "mana_cost": "{2}{U}{U}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/9f2e8eed-cbf5-5418-9fe5-2140d2e18998.jpg",
+   "small": "https://cards.scryfall.io/small/front/9f2e8eed-cbf5-5418-9fe5-2140d2e18998.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "34d3092b-2961-5a31-9e74-6d588c09ffa9",
+  "name": "Delver of Secrets // Insectile Aberration",
+  "lang": "en",
+  "set": "isd",
+  "set_name": "ISD",
+  "collector_number": "51",
+  "rarity": "common",
+  "layout": "transform",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 201131,
+  "tcgplayer_id": 161793,
+  "oracle_id": "cbb600e5-8f27-5025-9321-3f841765fe6e",
+  "card_faces": [
+   {
+    "object": "card_face",
+    "name": "Delver of Secrets",
+    "type_line": "Creature — Human Wizard",
+    "mana_cost": "{U}",
+    "image_uris": {
+     "normal": "https://cards.scryfall.io/normal/front/05162128-28bf-531c-b304-52a2f1395148.jpg",
+     "small": "https://cards.scryfall.io/small/front/05162128-28bf-531c-b304-52a2f1395148.jpg"
+    }
+   },
+   {
+    "object": "card_face",
+    "name": "Insectile Aberration",
+    "type_line": "Creature — Human Insect",
+    "mana_cost": "",
+    "image_uris": {
+     "normal": "https://cards.scryfall.io/normal/front/ff12aa8e-240d-59a8-ad25-1056d2c6277f.jpg",
+     "small": "https://cards.scryfall.io/small/front/ff12aa8e-240d-59a8-ad25-1056d2c6277f.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "object": "card",
+  "id": "43c9475e-5b55-5f70-ae0e-eb985d4aa212",
+  "name": "Fire // Ice",
+  "lang": "en",
+  "set": "dmr",
+  "set_name": "DMR",
+  "collector_number": "215",
+  "rarity": "uncommon",
+  "layout": "split",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 271252,
+  "tcgplayer_id": 118789,
+  "oracle_id": "c25959ae-49a0-593d-bdfc-53f7a283d48d",
+  "card_faces": [
+   {
+    "object": "card_face",
+    "name": "Fire",
+    "type_line": "Instant",
+    "mana_cost": "{1}{R}"
+   },
+   {
+    "object": "card_face",
+    "name": "Ice",
+    "type_line": "Instant",
+    "mana_cost": "{1}{U}"
+   }
+  ],
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/43c9475e-5b55-5f70-ae0e-eb985d4aa212.jpg",
+   "small": "https://cards.scryfall.io/small/front/43c9475e-5b55-5f70-ae0e-eb985d4aa212.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "86f5ff95-7f1d-5185-be12-41eb64871fb6",
+  "name": "Sword of Fire and Ice",
+  "lang": "en",
+  "set": "2xm",
+  "set_name": "2XM",
+  "collector_number": "303",
+  "rarity": "mythic",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 5984,
+  "tcgplayer_id": 877439,
+  "oracle_id": "aaec2796-babe-586d-8a6b-1f2d053c8338",
+  "type_line": "Artifact — Equipment",
+  "mana_cost": "{3}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/86f5ff95-7f1d-5185-be12-41eb64871fb6.jpg",
+   "small": "https://cards.scryfall.io/small/front/86f5ff95-7f1d-5185-be12-41eb64871fb6.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "810d7d92-16b7-5f06-9a3d-133250e51abd",
+  "name": "Bonecrusher Giant // Stomp",
+  "lang": "en",
+  "set": "eld",
+  "set_name": "ELD",
+  "collector_number": "115",
+  "rarity": "rare",
+  "layout": "adventure",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 161548,
+  "tcgplayer_id": 298020,
+  "oracle_id": "8e2ea665-2855-56ec-a4bc-8af0c46d2e95",
+  "card_faces": [
+   {
+    "object": "card_face",
+    "name": "Bonecrusher Giant",
+    "type_line": "Creature — Giant",
+    "mana_cost": "{2}{R}"
+   },
+   {
+    "object": "card_face",
+    "name": "Stomp",
+    "type_line": "Instant — Adventure",
+    "mana_cost": "{1}{R}"
+   }
+  ],
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/810d7d92-16b7-5f06-9a3d-133250e51abd.jpg",
+   "small": "https://cards.scryfall.io/small/front/810d7d92-16b7-5f06-9a3d-133250e51abd.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "7b03fde4-8a46-56f9-bf37-d17e8f9974f2",
+  "name": "Æther Vial",
+  "lang": "en",
+  "set": "dst",
+  "set_name": "DST",
+  "collector_number": "91",
+  "rarity": "uncommon",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 88888,
+  "tcgplayer_id": 361886,
+  "oracle_id": "43cf71aa-447c-5bd4-959c-c25815fed265",
+  "type_line": "Artifact",
+  "mana_cost": "{1}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/7b03fde4-8a46-56f9-bf37-d17e8f9974f2.jpg",
+   "small": "https://cards.scryfall.io/small/front/7b03fde4-8a46-56f9-bf37-d17e8f9974f2.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "40efc4e2-dbf9-5bd4-9541-f3635f64b653",
+  "name": "Lim-Dûl's Vault",
+  "lang": "en",
+  "set": "all",
+  "set_name": "ALL",
+  "collector_number": "123",
+  "rarity": "uncommon",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 659897,
+  "tcgplayer_id": 280287,
+  "oracle_id": "357af46b-16e0-5f8b-adf4-c707cfc2a765",
+  "type_line": "Instant",
+  "mana_cost": "{U}{B}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/40efc4e2-dbf9-5bd4-9541-f3635f64b653.jpg",
+   "small": "https://cards.scryfall.io/small/front/40efc4e2-dbf9-5bd4-9541-f3635f64b653.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "13e558a8-166d-5e0f-b021-eeb6a86a09f1",
+  "name": "Etali, Primal Conqueror // Etali, Primal Sickness",
+  "lang": "en",
+  "set": "mom",
+  "set_name": "MOM",
+  "collector_number": "137",
+  "rarity": "rare",
+  "layout": "transform",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 705136,
+  "tcgplayer_id": 620224,
+  "oracle_id": "086abc60-0723-520c-bc88-27db1f408604",
+  "card_faces": [
+   {
+    "object": "card_face",
+    "name": "Etali, Primal Conqueror",
+    "type_line": "Legendary Creature — Elder Dinosaur",
+    "mana_cost": "{5}{R}{R}",
+    "image_uris": {
+     "normal": "https://cards.scryfall.io/normal/front/f4dd3fc5-8a82-5153-81f1-3db32d939cfb.jpg",
+     "small": "https://cards.scryfall.io/small/front/f4dd3fc5-8a82-5153-81f1-3db32d939cfb.jpg"
+    }
+   },
+   {
+    "object": "card_face",
+    "name": "Etali, Primal Sickness",
+    "type_line": "Legendary Creature — Phyrexian Elder Dinosaur",
+    "mana_cost": "",
+    "image_uris": {
+     "normal": "https://cards.scryfall.io/normal/front/3bbccf05-2d4f-5a90-b363-1c9a7a4de542.jpg",
+     "small": "https://cards.scryfall.io/small/front/3bbccf05-2d4f-5a90-b363-1c9a7a4de542.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "object": "card",
+  "id": "96f3b7a2-3674-5504-8bc3-338aa1f5643c",
+  "name": "Goblin Guide",
+  "lang": "en",
+  "set": "zen",
+  "set_name": "ZEN",
+  "collector_number": "126",
+  "rarity": "rare",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 158309,
+  "tcgplayer_id": 444996,
+  "oracle_id": "6983e0da-13de-5433-af33-945999854357",
+  "type_line": "Creature — Goblin Scout",
+  "mana_cost": "{R}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/96f3b7a2-3674-5504-8bc3-338aa1f5643c.jpg",
+   "small": "https://cards.scryfall.io/small/front/96f3b7a2-3674-5504-8bc3-338aa1f5643c.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "58022d24-96d2-5642-bb28-56b2942681c6",
+  "name": "Goblin",
+  "lang": "en",
+  "set": "tm19",
+  "set_name": "TM19",
+  "collector_number": "9",
+  "rarity": "common",
+  "layout": "token",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 314135,
+  "tcgplayer_id": 430127,
+  "oracle_id": "c62e8be4-a285-5edf-b6c6-7c71a2e9f4e9",
+  "type_line": "Token Creature — Goblin",
+  "mana_cost": "",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/58022d24-96d2-5642-bb28-56b2942681c6.jpg",
+   "small": "https://cards.scryfall.io/small/front/58022d24-96d2-5642-bb28-56b2942681c6.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "a39bd81e-a3ba-5132-b6c3-a93cbf1142f6",
+  "name": "Propaganda // Propaganda",
+  "lang": "en",
+  "set": "sld",
+  "set_name": "SLD",
+  "collector_number": "1520",
+  "rarity": "common",
+  "layout": "reversible_card",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 363866,
+  "tcgplayer_id": 419601,
+  "card_faces": [
+   {
+    "object": "card_face",
     "name": "Propaganda",
-    "lang": "en",
-    "set": "tmp",
-    "set_name": "TMP",
-    "collector_number": "80",
-    "rarity": "common",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "1997-10-14",
-    "cardmarket_id": 390428,
-    "tcgplayer_id": 799039,
-    "oracle_id": "2562efe9-bc1f-584c-a227-696894716d7b",
     "type_line": "Enchantment",
     "mana_cost": "{2}{U}",
     "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/b64febfc-2163-5085-bccf-ef99b96191e7.jpg",
-      "small": "https://cards.scryfall.io/small/front/b64febfc-2163-5085-bccf-ef99b96191e7.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "ef379695-a887-5e0d-91ca-6e084ea1cbaa",
-    "name": "Sol Ring",
-    "lang": "en",
-    "set": "c21",
-    "set_name": "C21",
-    "collector_number": "263",
-    "rarity": "uncommon",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
+     "normal": "https://cards.scryfall.io/normal/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg",
+     "small": "https://cards.scryfall.io/small/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg"
     },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 632158,
-    "tcgplayer_id": 306543,
-    "oracle_id": "979cb9ed-6617-581a-866b-53476b01c1d0",
-    "type_line": "Artifact",
-    "mana_cost": "{1}",
+    "oracle_id": "2562efe9-bc1f-584c-a227-696894716d7b"
+   },
+   {
+    "object": "card_face",
+    "name": "Propaganda",
+    "type_line": "Enchantment",
+    "mana_cost": "{2}{U}",
     "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/ef379695-a887-5e0d-91ca-6e084ea1cbaa.jpg",
-      "small": "https://cards.scryfall.io/small/front/ef379695-a887-5e0d-91ca-6e084ea1cbaa.jpg"
-    }
+     "normal": "https://cards.scryfall.io/normal/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg",
+     "small": "https://cards.scryfall.io/small/front/0f364aa8-fb71-53fc-b1db-225263ff9714.jpg"
+    },
+    "oracle_id": "2562efe9-bc1f-584c-a227-696894716d7b"
+   }
+  ]
+ },
+ {
+  "object": "card",
+  "id": "b64febfc-2163-5085-bccf-ef99b96191e7",
+  "name": "Propaganda",
+  "lang": "en",
+  "set": "tmp",
+  "set_name": "TMP",
+  "collector_number": "80",
+  "rarity": "common",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
   },
-  {
-    "object": "card",
-    "id": "55e55b92-827f-5431-8cfc-01d3c2f28dee",
-    "name": "Liliana, Dreadhorde General",
-    "lang": "ja",
-    "set": "war",
-    "set_name": "WAR",
-    "collector_number": "97★",
-    "rarity": "mythic",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 253381,
-    "tcgplayer_id": 723264,
-    "oracle_id": "355cd936-ef3e-5007-ad0a-21ac7b7fa32d",
-    "type_line": "Legendary Planeswalker — Liliana",
-    "mana_cost": "{4}{B}{B}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/55e55b92-827f-5431-8cfc-01d3c2f28dee.jpg",
-      "small": "https://cards.scryfall.io/small/front/55e55b92-827f-5431-8cfc-01d3c2f28dee.jpg"
-    },
-    "printed_name": "群集の親分、リリアナ"
-  },
-  {
-    "object": "card",
-    "id": "6800e5c3-e660-5657-a4d0-9fa3742b5997",
-    "name": "Brainstorm",
-    "lang": "en",
-    "set": "pdom",
-    "set_name": "PDOM",
-    "collector_number": "91p",
-    "rarity": "common",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 427817,
-    "tcgplayer_id": 82394,
-    "oracle_id": "e0e95da7-4579-5fe6-8a60-6314beaf9088",
-    "type_line": "Instant",
-    "mana_cost": "{U}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/6800e5c3-e660-5657-a4d0-9fa3742b5997.jpg",
-      "small": "https://cards.scryfall.io/small/front/6800e5c3-e660-5657-a4d0-9fa3742b5997.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "3a36841d-54c0-5e37-84f6-234487327554",
-    "name": "Counterspell",
-    "lang": "en",
-    "set": "mh2",
-    "set_name": "MH2",
-    "collector_number": "267",
-    "rarity": "common",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 19900,
-    "tcgplayer_id": 505748,
-    "oracle_id": "2dc9e718-5870-5997-820a-8242af6182cd",
-    "type_line": "Instant",
-    "mana_cost": "{U}{U}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/3a36841d-54c0-5e37-84f6-234487327554.jpg",
-      "small": "https://cards.scryfall.io/small/front/3a36841d-54c0-5e37-84f6-234487327554.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "6758dd31-4f7c-55d2-920b-64e0f0b1476c",
-    "name": "Thoughtseize",
-    "lang": "en",
-    "set": "2xm",
-    "set_name": "2XM",
-    "collector_number": "107",
-    "rarity": "rare",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 801267,
-    "tcgplayer_id": 401230,
-    "oracle_id": "124ac4d6-8275-5a12-8dd3-96d3be8fb302",
-    "type_line": "Sorcery",
-    "mana_cost": "{B}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/6758dd31-4f7c-55d2-920b-64e0f0b1476c.jpg",
-      "small": "https://cards.scryfall.io/small/front/6758dd31-4f7c-55d2-920b-64e0f0b1476c.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "4c6c303c-a338-53f6-94a0-101968c5ea9d",
-    "name": "Island",
-    "lang": "en",
-    "set": "neo",
-    "set_name": "NEO",
-    "collector_number": "294",
-    "rarity": "common",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 267184,
-    "tcgplayer_id": 774664,
-    "oracle_id": "d1188fc6-f2c6-5d0d-b651-1cadc1977cf6",
-    "type_line": "Basic Land — Island",
-    "mana_cost": "",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/4c6c303c-a338-53f6-94a0-101968c5ea9d.jpg",
-      "small": "https://cards.scryfall.io/small/front/4c6c303c-a338-53f6-94a0-101968c5ea9d.jpg"
-    }
-  },
-  {
-    "object": "card",
-    "id": "57307f45-3130-56d2-8668-76233bf1008f",
-    "name": "Carta rota",
-    "lang": "en",
-    "set": "xxx",
-    "set_name": "XXX",
-    "collector_number": "1",
-    "rarity": "common",
-    "layout": "normal",
-    "color_identity": ["R"],
-    "finishes": ["nonfoil", "foil"],
-    "legalities": {
-      "commander": "legal",
-      "modern": "legal",
-      "legacy": "legal",
-      "vintage": "legal"
-    },
-    "reserved": false,
-    "released_at": "2020-01-01",
-    "cardmarket_id": 504895,
-    "tcgplayer_id": 860992,
-    "type_line": "Instant",
-    "mana_cost": "{R}",
-    "image_uris": {
-      "normal": "https://cards.scryfall.io/normal/front/57307f45-3130-56d2-8668-76233bf1008f.jpg",
-      "small": "https://cards.scryfall.io/small/front/57307f45-3130-56d2-8668-76233bf1008f.jpg"
-    }
+  "reserved": false,
+  "released_at": "1997-10-14",
+  "cardmarket_id": 390428,
+  "tcgplayer_id": 799039,
+  "oracle_id": "2562efe9-bc1f-584c-a227-696894716d7b",
+  "type_line": "Enchantment",
+  "mana_cost": "{2}{U}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/b64febfc-2163-5085-bccf-ef99b96191e7.jpg",
+   "small": "https://cards.scryfall.io/small/front/b64febfc-2163-5085-bccf-ef99b96191e7.jpg"
   }
+ },
+ {
+  "object": "card",
+  "id": "ef379695-a887-5e0d-91ca-6e084ea1cbaa",
+  "name": "Sol Ring",
+  "lang": "en",
+  "set": "c21",
+  "set_name": "C21",
+  "collector_number": "263",
+  "rarity": "uncommon",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 632158,
+  "tcgplayer_id": 306543,
+  "oracle_id": "979cb9ed-6617-581a-866b-53476b01c1d0",
+  "type_line": "Artifact",
+  "mana_cost": "{1}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/ef379695-a887-5e0d-91ca-6e084ea1cbaa.jpg",
+   "small": "https://cards.scryfall.io/small/front/ef379695-a887-5e0d-91ca-6e084ea1cbaa.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "55e55b92-827f-5431-8cfc-01d3c2f28dee",
+  "name": "Liliana, Dreadhorde General",
+  "lang": "ja",
+  "set": "war",
+  "set_name": "WAR",
+  "collector_number": "97★",
+  "rarity": "mythic",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 253381,
+  "tcgplayer_id": 723264,
+  "oracle_id": "355cd936-ef3e-5007-ad0a-21ac7b7fa32d",
+  "type_line": "Legendary Planeswalker — Liliana",
+  "mana_cost": "{4}{B}{B}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/55e55b92-827f-5431-8cfc-01d3c2f28dee.jpg",
+   "small": "https://cards.scryfall.io/small/front/55e55b92-827f-5431-8cfc-01d3c2f28dee.jpg"
+  },
+  "printed_name": "群集の親分、リリアナ"
+ },
+ {
+  "object": "card",
+  "id": "6800e5c3-e660-5657-a4d0-9fa3742b5997",
+  "name": "Brainstorm",
+  "lang": "en",
+  "set": "pdom",
+  "set_name": "PDOM",
+  "collector_number": "91p",
+  "rarity": "common",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 427817,
+  "tcgplayer_id": 82394,
+  "oracle_id": "e0e95da7-4579-5fe6-8a60-6314beaf9088",
+  "type_line": "Instant",
+  "mana_cost": "{U}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/6800e5c3-e660-5657-a4d0-9fa3742b5997.jpg",
+   "small": "https://cards.scryfall.io/small/front/6800e5c3-e660-5657-a4d0-9fa3742b5997.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "3a36841d-54c0-5e37-84f6-234487327554",
+  "name": "Counterspell",
+  "lang": "en",
+  "set": "mh2",
+  "set_name": "MH2",
+  "collector_number": "267",
+  "rarity": "common",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 19900,
+  "tcgplayer_id": 505748,
+  "oracle_id": "2dc9e718-5870-5997-820a-8242af6182cd",
+  "type_line": "Instant",
+  "mana_cost": "{U}{U}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/3a36841d-54c0-5e37-84f6-234487327554.jpg",
+   "small": "https://cards.scryfall.io/small/front/3a36841d-54c0-5e37-84f6-234487327554.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "6758dd31-4f7c-55d2-920b-64e0f0b1476c",
+  "name": "Thoughtseize",
+  "lang": "en",
+  "set": "2xm",
+  "set_name": "2XM",
+  "collector_number": "107",
+  "rarity": "rare",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 801267,
+  "tcgplayer_id": 401230,
+  "oracle_id": "124ac4d6-8275-5a12-8dd3-96d3be8fb302",
+  "type_line": "Sorcery",
+  "mana_cost": "{B}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/6758dd31-4f7c-55d2-920b-64e0f0b1476c.jpg",
+   "small": "https://cards.scryfall.io/small/front/6758dd31-4f7c-55d2-920b-64e0f0b1476c.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "4c6c303c-a338-53f6-94a0-101968c5ea9d",
+  "name": "Island",
+  "lang": "en",
+  "set": "neo",
+  "set_name": "NEO",
+  "collector_number": "294",
+  "rarity": "common",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 267184,
+  "tcgplayer_id": 774664,
+  "oracle_id": "d1188fc6-f2c6-5d0d-b651-1cadc1977cf6",
+  "type_line": "Basic Land — Island",
+  "mana_cost": "",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/4c6c303c-a338-53f6-94a0-101968c5ea9d.jpg",
+   "small": "https://cards.scryfall.io/small/front/4c6c303c-a338-53f6-94a0-101968c5ea9d.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "75124135-33f1-59f5-a6f2-afe596e98470",
+  "name": "Retaliate",
+  "lang": "en",
+  "set": "m19",
+  "set_name": "M19",
+  "collector_number": "38",
+  "rarity": "uncommon",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2023-04-21",
+  "cardmarket_id": 485065,
+  "tcgplayer_id": 895174,
+  "oracle_id": "ba189589-5558-5f79-bc4a-aeaa7624cc60",
+  "type_line": "Instant",
+  "mana_cost": "{R}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg",
+   "small": "https://cards.scryfall.io/small/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "ff501e62-91f1-540f-9b24-d33706cd45e9",
+  "name": "Etali's Favor",
+  "lang": "en",
+  "set": "mom",
+  "set_name": "MOM",
+  "collector_number": "136",
+  "rarity": "uncommon",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2023-04-21",
+  "cardmarket_id": 485065,
+  "tcgplayer_id": 895174,
+  "oracle_id": "1f3f270b-ee41-530b-be7a-756991c97829",
+  "type_line": "Instant",
+  "mana_cost": "{R}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg",
+   "small": "https://cards.scryfall.io/small/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "bd1773c4-8c95-5865-9fd7-fce295407872",
+  "name": "Etali, Primal Storm",
+  "lang": "en",
+  "set": "aer",
+  "set_name": "AER",
+  "collector_number": "100",
+  "rarity": "uncommon",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2023-04-21",
+  "cardmarket_id": 485065,
+  "tcgplayer_id": 895174,
+  "oracle_id": "36f92ec0-13cb-508e-8fea-16649e70da5a",
+  "type_line": "Instant",
+  "mana_cost": "{R}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg",
+   "small": "https://cards.scryfall.io/small/front/8683125d-8d1a-5875-87d1-8b67acc98465.jpg"
+  }
+ },
+ {
+  "object": "card",
+  "id": "57307f45-3130-56d2-8668-76233bf1008f",
+  "name": "Carta rota",
+  "lang": "en",
+  "set": "xxx",
+  "set_name": "XXX",
+  "collector_number": "1",
+  "rarity": "common",
+  "layout": "normal",
+  "color_identity": [
+   "R"
+  ],
+  "finishes": [
+   "nonfoil",
+   "foil"
+  ],
+  "legalities": {
+   "commander": "legal",
+   "modern": "legal",
+   "legacy": "legal",
+   "vintage": "legal"
+  },
+  "reserved": false,
+  "released_at": "2020-01-01",
+  "cardmarket_id": 504895,
+  "tcgplayer_id": 860992,
+  "type_line": "Instant",
+  "mana_cost": "{R}",
+  "image_uris": {
+   "normal": "https://cards.scryfall.io/normal/front/57307f45-3130-56d2-8668-76233bf1008f.jpg",
+   "small": "https://cards.scryfall.io/small/front/57307f45-3130-56d2-8668-76233bf1008f.jpg"
+  }
+ }
 ]
