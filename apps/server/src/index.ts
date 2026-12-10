@@ -12,6 +12,11 @@ if (applied.length > 0) {
 }
 seedSettings(db);
 
+const { n: cardCount } = db.prepare('SELECT count(*) AS n FROM cards').get() as { n: number };
+if (cardCount === 0) {
+  console.log('El catálogo de cartas está vacío. Descárgalo con: npm run catalog:sync');
+}
+
 const app = await buildApp({ db, config, logger: true });
 
 // Solo escucha en localhost: la app es de uso local (SPEC.md, sección 1).

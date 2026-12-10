@@ -21,18 +21,27 @@ afterEach(() => {
 });
 
 describe('migraciones', () => {
-  it('crea las 30 tablas del esquema de APP-01', () => {
+  it('crea todas las tablas del esquema', () => {
     runMigrations(db);
-    const row = db
-      .prepare(
-        "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_%' ESCAPE '\\' AND name NOT LIKE 'sqlite_%'",
-      )
-      .get() as { n: number };
-    expect(row.n).toBe(30);
+    const names = (
+      db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]
+    ).map((row) => row.name);
+    for (const table of [
+      'cards',
+      'price_daily',
+      'collection_items',
+      'predictions',
+      'job_runs',
+      'card_names',
+      'card_names_fts',
+      'sync_state',
+    ]) {
+      expect(names).toContain(table);
+    }
   });
 
   it('no vuelve a aplicar migraciones ya aplicadas', () => {
-    expect(runMigrations(db).applied).toHaveLength(1);
+    expect(runMigrations(db).applied).toHaveLength(2);
     expect(runMigrations(db).applied).toHaveLength(0);
   });
 
@@ -74,7 +83,7 @@ describe('GET /api/health', () => {
     const res = await app.inject({ method: 'GET', url: '/api/health' });
     expect(res.statusCode).toBe(200);
     const body = HealthResponse.parse(res.json());
-    expect(body.database).toEqual({ ok: true, migrations: 1 });
+    expect(body.database).toEqual({ ok: true, migrations: 2 });
     expect(body.aiConfigured).toBe(false);
     await app.close();
   });

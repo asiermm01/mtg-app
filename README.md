@@ -22,17 +22,23 @@ npm run dev
 
 Al arrancar, el servidor crea la base de datos en `data/mtg.db` y aplica las migraciones pendientes.
 
+La primera vez, descarga el catálogo de cartas (unos minutos):
+
+```bash
+npm run catalog:sync
+```
+
 ## Comandos
 
-| Comando | Qué hace |
-| --- | --- |
-| `npm run dev` | Arranca servidor y web con recarga automática |
-| `npm test` | Ejecuta todos los tests |
-| `npm run typecheck` | Comprueba los tipos de TypeScript |
-| `npm run lint` | Revisa formato y errores con Biome |
-| `npm run format` | Corrige el formato automáticamente |
-| `npm run build` | Compila todo para producción |
-| `npm run db:migrate` | Aplica las migraciones pendientes |
+| Comando              | Qué hace                                      |
+| -------------------- | --------------------------------------------- |
+| `npm run dev`        | Arranca servidor y web con recarga automática |
+| `npm test`           | Ejecuta todos los tests                       |
+| `npm run typecheck`  | Comprueba los tipos de TypeScript             |
+| `npm run lint`       | Revisa formato y errores con Biome            |
+| `npm run format`     | Corrige el formato automáticamente            |
+| `npm run build`      | Compila todo para producción                  |
+| `npm run db:migrate` | Aplica las migraciones pendientes             |
 
 ## Estructura
 

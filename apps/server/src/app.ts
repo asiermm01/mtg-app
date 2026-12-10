@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { AppConfig } from './config.js';
 import type { Db } from './db/connection.js';
+import { cardRoutes } from './routes/cards.js';
 import { healthRoutes } from './routes/health.js';
 
 export const VERSION = '0.1.0';
@@ -12,5 +13,6 @@ export async function buildApp(deps: {
 }): Promise<FastifyInstance> {
   const app = Fastify({ logger: deps.logger ?? false });
   await app.register(healthRoutes, { db: deps.db, config: deps.config, version: VERSION });
+  await app.register(cardRoutes, { db: deps.db, config: deps.config });
   return app;
 }

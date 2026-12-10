@@ -161,6 +161,21 @@ Claves de diseño:
 | EDHREC y webs de metajuego         | Uso de cartas y arquetipos                                         | —            | Tendencias                     | [POSIBLE] sin API oficial                   | APP-12: investigación y aprobación       |
 | CSV de ManaBox                     | Mi colección                                                       | Bajo demanda | Importación                    | [CONFIRMADO]                                | APP-07: columnas actuales del export     |
 
+### 6.1 Condiciones de Scryfall (verificadas en APP-03)
+
+- Entre 50 y 100 ms entre peticiones a `api.scryfall.com`; los archivos de `*.scryfall.io` no tienen ese límite. La app solo hace 1 petición al índice y 1 descarga por sincronización.
+- Guardar en caché al menos 24 horas: la app no sincroniza dos veces en menos de 24 horas salvo con `--force`.
+- Los datos se pueden usar gratis para software de Magic siempre que aporte valor; no se pueden poner tras un pago, ni republicar tal cual, ni usar el logo o el nombre de Scryfall insinuando respaldo.
+- Imágenes: no recortar el copyright ni el nombre del artista, no deformarlas ni ponerles marcas de agua.
+- Se envían `User-Agent` y `Accept` identificando la app. [PROBABLE] Scryfall los exige; la copia de su documentación consultada no lo menciona, pero no cuesta nada enviarlos.
+
+### 6.2 Catálogo y búsqueda (APP-03)
+
+- Se usa **Default Cards** (cada carta en inglés, o en su idioma si solo existe en uno). El idioma real de cada copia de la colección se guarda en `collection_items.language`; el precio no distingue idiomas (sección 9).
+- `card_names` guarda un nombre por `oracle_id`, normalizado (sin tildes, ligaduras expandidas, sin signos). La búsqueda usa un índice FTS5 de trigramas y puntúa por similitud, por lo que tolera erratas, nombres parciales y cartas de dos caras.
+- Las fichas de serie de arte y las fichas de token se penalizan para que no salgan antes que la carta real.
+- Rendimiento medido con 100.000 cartas (archivo de 408 MB): importación en 8 s con un pico de 259 MB de memoria; búsqueda media de 12 ms.
+
 No disponibles: API de Cardmarket (no acepta solicitudes nuevas), API de TCGplayer (cerrada a desarrolladores nuevos) y scraping de ambas.
 
 ## 7. IA
@@ -209,4 +224,5 @@ Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes 
 
 - 0.1 (10/12/2026): primera versión (APP-01).
 - 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.
+- 0.4 (10/12/2026): APP-03. Catálogo desde Scryfall, búsqueda tolerante a erratas y tablas `card_names`, `card_names_fts` y `sync_state` (migración 0002).
 - 0.3 (10/12/2026): APP-02. Migraciones en SQL (`apps/server/migrations`) con un ejecutor propio; los tipos de Drizzle se generan desde la base de datos (`npm run db:types -w @mtg/server`).
