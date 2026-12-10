@@ -1,6 +1,11 @@
 import type { FastifyInstance } from 'fastify';
 import { getCard, getCardBySetNumber, getPrintings, searchCardNames } from '../catalog/search.js';
-import { getCatalogStatus, isCatalogSyncRunning, syncCatalog } from '../catalog/sync.js';
+import {
+  getCatalogStatus,
+  isCatalogSyncRunning,
+  recordCatalogResult,
+  syncCatalog,
+} from '../catalog/sync.js';
 import type { AppConfig } from '../config.js';
 import type { Db } from '../db/connection.js';
 
@@ -44,9 +49,12 @@ export async function cardRoutes(
     if (isCatalogSyncRunning()) {
       return reply.code(409).send({ error: 'Ya hay una sincronización en curso' });
     }
-    syncCatalog({ db, dataDir: config.dataDir, force: req.query.force === 'true' }).catch((err) =>
-      app.log.error(err, 'Error al sincronizar el catálogo'),
-    );
+    syncCatalog({ db, dataDir: config.dataDir, force: req.query.force === 'true' })
+      .then(recordCatalogResult)
+      .catch((err) => {
+        recordCatalogResult(err as Error);
+        app.log.error(err, 'Error al sincronizar el catálogo');
+      });
     return reply.code(202).send({ started: true });
   });
 }

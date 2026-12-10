@@ -36,9 +36,23 @@ export async function fetchBulkInfo(fetchImpl: typeof fetch = fetch): Promise<Bu
 }
 
 let running = false;
+let lastResult: { at: string; status: SyncResult['status'] | 'error'; message?: string } | null =
+  null;
 
 export function isCatalogSyncRunning(): boolean {
   return running;
+}
+
+/** Resultado de la última sincronización lanzada en esta sesión del servidor. */
+export function lastCatalogSync() {
+  return lastResult;
+}
+
+export function recordCatalogResult(result: SyncResult | Error): void {
+  lastResult =
+    result instanceof Error
+      ? { at: new Date().toISOString(), status: 'error', message: result.message }
+      : { at: new Date().toISOString(), status: result.status };
 }
 
 /**
@@ -105,6 +119,7 @@ export function getCatalogStatus(db: Db) {
     .get() as { cards: number; names: number };
   return {
     running,
+    last: lastResult,
     cards: counts.cards,
     names: counts.names,
     remoteUpdatedAt: state?.remote_updated_at ?? null,

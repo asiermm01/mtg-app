@@ -18,36 +18,43 @@ import {
   MTGJSON_IDENTIFIERS_URL,
   MTGJSON_TODAY_URL,
 } from './mtgjson.js';
-import { recordHistoryFromLatest } from './store.js';
+import { type DayResult, finalizeDay } from './store.js';
 
 const SOURCE = 'prices';
-const MIN_HOURS_BETWEEN_SYNCS = 20;
 const IDENTIFIERS_MAX_AGE_HOURS = 7 * 24;
 
 export interface PriceSyncReport {
-  status: 'done' | 'skipped_recent';
+  status: 'done';
   asOfDate?: string;
   fx?: { rates: number; fromCache: boolean };
   identifiers?: { rows: number; mapped: number; fromCache: boolean } | 'reused';
   cardmarket?: (GuideImport & { fromCache: boolean }) | null;
   mtgjson?: (MtgjsonImport & { fromCache: boolean }) | null;
   backfill?: BackfillImport;
-  historyRows?: number;
+  /** Cartas y acabados guardados o descartados por el umbral de precio (D8). */
+  day?: DayResult;
   /** Fuentes que fallaron o se usaron desde la copia guardada. */
   warnings: string[];
   ms?: number;
 }
 
 let running = false;
+let lastError: { at: string; message: string } | null = null;
 
 export function isPriceSyncRunning(): boolean {
   return running;
+}
+
+/** Último error de una sincronización lanzada desde la app (se borra al completar otra). */
+export function lastPriceSyncError() {
+  return lastError;
 }
 
 /**
  * Sincroniza precios: tipos de cambio del BCE, correspondencia de MTGJSON, guía de Cardmarket
  * y precios de MTGJSON del día. Después guarda el historial del día (decisiones D1, D2 y D8).
  * Si una fuente falla se sigue con las demás y se usa su última copia guardada si existe.
+ * Solo se ejecuta cuando el usuario lo pide (decisión D9): no hay descargas automáticas.
  */
 export async function syncPrices(opts: {
   db: Db;
@@ -61,6 +68,7 @@ export async function syncPrices(opts: {
   running = true;
   const started = Date.now();
   const { db, dataDir, force = false, backfill = false, fetchImpl = fetch } = opts;
+  // force: vuelve a descargar también los identificadores de MTGJSON aunque sean recientes.
   const log = opts.log ?? (() => {});
   const warnings: string[] = [];
   const dir = resolve(dataDir, 'prices');
@@ -69,14 +77,6 @@ export async function syncPrices(opts: {
     const { n: cards } = db.prepare('SELECT count(*) AS n FROM cards').get() as { n: number };
     if (cards === 0) {
       throw new Error('El catálogo está vacío. Ejecuta antes: npm run catalog:sync');
-    }
-
-    const state = db.prepare('SELECT imported_at FROM sync_state WHERE source = ?').get(SOURCE) as
-      | { imported_at: string | null }
-      | undefined;
-    if (!force && !backfill && state?.imported_at) {
-      const hours = (Date.now() - Date.parse(state.imported_at)) / 3_600_000;
-      if (hours < MIN_HOURS_BETWEEN_SYNCS) return { status: 'skipped_recent', warnings };
     }
 
     const report: PriceSyncReport = { status: 'done', warnings };
@@ -176,8 +176,8 @@ export async function syncPrices(opts: {
     if (dates.length > 0) {
       const asOfDate = dates.sort().at(-1) as string;
       report.asOfDate = asOfDate;
-      log(`Guardando el historial del ${asOfDate}…`);
-      report.historyRows = recordHistoryFromLatest(db, asOfDate);
+      log(`Guardando los precios del ${asOfDate} de las cartas que superan el mínimo…`);
+      report.day = finalizeDay(db, asOfDate);
     } else {
       warnings.push('No hay precios nuevos de ninguna fuente');
     }
@@ -189,7 +189,11 @@ export async function syncPrices(opts: {
        ON CONFLICT(source) DO UPDATE SET remote_updated_at = excluded.remote_updated_at,
          local_file = excluded.local_file, imported_at = excluded.imported_at, detail = excluded.detail`,
     ).run(SOURCE, report.asOfDate ?? null, dir, new Date().toISOString(), JSON.stringify(report));
+    lastError = null;
     return report;
+  } catch (err) {
+    lastError = { at: new Date().toISOString(), message: (err as Error).message };
+    throw err;
   } finally {
     running = false;
   }

@@ -1,11 +1,15 @@
 import type { HealthResponse } from '@mtg/shared';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { fetchHealth } from './api';
+import { CardSearch } from './CardSearch';
+import { DataPanel } from './DataPanel';
 
-// Pantalla provisional de APP-02. El diseño real llega en APP-05.
+// Pantalla provisional: actualización de datos y buscador de cartas con precios.
+// El diseño de Realidad y Ficción llega en APP-05.
 export function App() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     fetchHealth()
@@ -13,25 +17,35 @@ export function App() {
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }, []);
 
+  const onUpdated = useCallback(() => setRefreshKey((k) => k + 1), []);
+
   return (
     <main className="shell">
-      <h1>MTG · Realidad y Ficción</h1>
-      <div className="sections">
-        <section>
-          <h2>Realidad</h2>
-          <p>Colección, precios, variaciones, favoritos, proxies y resúmenes.</p>
-        </section>
-        <section>
-          <h2>Ficción</h2>
-          <p>Simulaciones, especulación, comparador de plataformas y chat.</p>
-        </section>
-      </div>
+      <header>
+        <h1>MTG · Realidad y Ficción</h1>
+        <p className="muted">Versión provisional. El diseño definitivo llega en APP-05.</p>
+      </header>
+
+      {error && (
+        <p className="message error">
+          El servidor no responde ({error}). Comprueba que <code>npm run dev</code> sigue en marcha.
+        </p>
+      )}
+
+      {health && (
+        <>
+          <DataPanel onUpdated={onUpdated} />
+          <CardSearch refreshKey={refreshKey} />
+        </>
+      )}
+
       <footer aria-live="polite">
-        {error && <p className="status error">Servidor no disponible: {error}</p>}
         {health && (
           <p className="status">
             Servidor v{health.version} · base de datos{' '}
-            {health.database.ok ? `lista (${health.database.migrations} migración)` : 'con errores'}{' '}
+            {health.database.ok
+              ? `lista (${health.database.migrations} migraciones)`
+              : 'con errores'}{' '}
             · IA {health.aiConfigured ? 'configurada' : 'sin configurar'}
           </p>
         )}

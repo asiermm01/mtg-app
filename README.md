@@ -22,14 +22,12 @@ npm run dev
 
 Al arrancar, el servidor crea la base de datos en `data/mtg.db` y aplica las migraciones pendientes.
 
-La primera vez, descarga el catálogo de cartas (unos minutos):
+`npm run dev` abre la app en el navegador. En el apartado **Datos**:
 
-```bash
-npm run catalog:sync
-npm run prices:sync -- --backfill
-```
+1. Pulsa **Actualizar catálogo** la primera vez (descarga unos 500 MB y tarda unos minutos).
+2. Pulsa **Actualizar precios**. La primera vez, marca «Cargar también los últimos 90 días».
 
-Después, `npm run prices:sync` una vez al día descarga los precios nuevos (más adelante se hará solo, en APP-18).
+Nada se descarga solo: los datos se actualizan cuando pulsas los botones (decisión D9). Solo se guardan precios de cartas de 1 € o más, salvo las de tu colección, favoritos y proxies (D8). También puedes actualizar desde la terminal con `npm run catalog:sync` y `npm run prices:sync -- --backfill`.
 
 ## Comandos
 

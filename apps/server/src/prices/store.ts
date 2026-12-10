@@ -94,28 +94,42 @@ export function historyContext(db: Db): HistoryContext {
   return {
     weights: loadWeights(db),
     tracked: trackedCardIds(db),
-    minCents: readSetting(db, 'historyMinCents', 25),
+    minCents: readSetting(db, 'priceMinCents', 100),
     keyOf: cardKeyResolver(db),
   };
 }
 
-/** Decide si una fila de historial merece guardarse (decisión D8). */
-export function shouldKeepHistory(
+/**
+ * Decide si se guardan los precios de una carta y acabado (decisión D8).
+ * Se guardan si el precio de Cardmarket llega al mínimo (1 € por defecto); si no hay precio
+ * de Cardmarket, se usa la media de plataformas. Las cartas que sigo se guardan siempre.
+ */
+export function shouldKeepPrices(
   ctx: HistoryContext,
   cardId: string,
   cardmarketCents: number | null,
   platformAvgCents: number | null,
 ): boolean {
-  if (cardmarketCents === null && platformAvgCents === null) return false;
+  const reference = cardmarketCents ?? platformAvgCents;
+  if (reference === null) return false;
   if (ctx.tracked.has(cardId)) return true;
-  return Math.max(cardmarketCents ?? 0, platformAvgCents ?? 0) >= ctx.minCents;
+  return reference >= ctx.minCents;
+}
+
+export interface DayResult {
+  /** Filas de historial guardadas. */
+  historyRows: number;
+  /** Combinaciones carta-acabado que superan el umbral. */
+  kept: number;
+  /** Combinaciones carta-acabado descartadas por debajo del umbral. */
+  dropped: number;
 }
 
 /**
- * Calcula los dos precios de D1 de cada carta y acabado a partir de price_latest
- * y los guarda en price_history con la fecha indicada (sobrescribe ese día).
+ * Cierra el día: calcula los dos precios de D1 de cada carta y acabado a partir de price_latest,
+ * guarda el historial de las que superan el umbral y borra de price_latest las que no.
  */
-export function recordHistoryFromLatest(db: Db, asOfDate: string): number {
+export function finalizeDay(db: Db, asOfDate: string): DayResult {
   const ctx = historyContext(db);
   const usdPerEur = usdPerEurOn(db, asOfDate);
   const day = dayNumber(asOfDate);
@@ -125,6 +139,7 @@ export function recordHistoryFromLatest(db: Db, asOfDate: string): number {
      ON CONFLICT(card_key, finish, day) DO UPDATE SET
        cardmarket_cents = excluded.cardmarket_cents, platform_avg_cents = excluded.platform_avg_cents`,
   );
+  const remove = db.prepare('DELETE FROM price_latest WHERE card_id = ? AND finish = ?');
   const rows = db
     .prepare(
       `SELECT card_id, finish, source_id, price_type, amount_cents, currency
@@ -139,13 +154,8 @@ export function recordHistoryFromLatest(db: Db, asOfDate: string): number {
     currency: string;
   }>;
 
-  let written = 0;
-  let pending: Array<[string, number, number, number | null, number | null]> = [];
-  const flush = db.transaction((batch: typeof pending) => {
-    for (const [cardId, finish, d, cm, avg] of batch)
-      upsert.run(ctx.keyOf(cardId), finish, d, cm, avg);
-  });
-
+  const keep: Array<[string, number, number | null, number | null]> = [];
+  const drop: Array<[string, Finish]> = [];
   let currentKey = '';
   let currentCard = '';
   let currentFinish: Finish = 'nonfoil';
@@ -153,15 +163,10 @@ export function recordHistoryFromLatest(db: Db, asOfDate: string): number {
   const closeGroup = () => {
     if (group.length === 0) return;
     const d1 = computeD1(group, usdPerEur, ctx.weights);
-    if (shouldKeepHistory(ctx, currentCard, d1.cardmarketCents, d1.platformAvgCents)) {
-      pending.push([
-        currentCard,
-        FINISH_CODE[currentFinish],
-        day,
-        d1.cardmarketCents,
-        d1.platformAvgCents,
-      ]);
-      written++;
+    if (shouldKeepPrices(ctx, currentCard, d1.cardmarketCents, d1.platformAvgCents)) {
+      keep.push([currentCard, FINISH_CODE[currentFinish], d1.cardmarketCents, d1.platformAvgCents]);
+    } else {
+      drop.push([currentCard, currentFinish]);
     }
     group = [];
   };
@@ -184,9 +189,15 @@ export function recordHistoryFromLatest(db: Db, asOfDate: string): number {
   }
   closeGroup();
 
-  for (let i = 0; i < pending.length; i += 5000) {
-    flush(pending.slice(i, i + 5000));
-  }
-  pending = [];
-  return written;
+  const writeKeep = db.transaction((batch: typeof keep) => {
+    for (const [cardId, finish, cm, avg] of batch)
+      upsert.run(ctx.keyOf(cardId), finish, day, cm, avg);
+  });
+  const writeDrop = db.transaction((batch: typeof drop) => {
+    for (const [cardId, finish] of batch) remove.run(cardId, finish);
+  });
+  for (let i = 0; i < keep.length; i += 5000) writeKeep(keep.slice(i, i + 5000));
+  for (let i = 0; i < drop.length; i += 5000) writeDrop(drop.slice(i, i + 5000));
+
+  return { historyRows: keep.length, kept: keep.length, dropped: drop.length };
 }

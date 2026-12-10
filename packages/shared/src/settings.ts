@@ -9,8 +9,8 @@ export const DEFAULT_SETTINGS = {
   aiOnlyOnDirectOrder: true,
   /** D7: se resalta una carta si su cambio absoluto por unidad supera este importe, en céntimos. */
   highlightAbsChangeCents: 100,
-  /** D8: precio mínimo (céntimos) para guardar historial de cartas que no sigo. */
-  historyMinCents: 25,
+  /** D8: solo se guardan precios de cartas cuyo precio de Cardmarket llegue a este mínimo (céntimos). */
+  priceMinCents: 100,
   /** D1: precio de referencia y precio orientativo que se muestran siempre juntos. */
   priceViews: ['cardmarket', 'platform_avg'] as const,
 } as const;

@@ -15,6 +15,7 @@ import { computeD1 } from '../src/prices/compute.js';
 import { parseEcbXml } from '../src/prices/fx.js';
 import { parseCsvLine } from '../src/prices/mtgjson.js';
 import { getCardPrices, getPriceStatus, unpricedReport } from '../src/prices/query.js';
+import { shouldKeepPrices } from '../src/prices/store.js';
 import { syncPrices } from '../src/prices/sync.js';
 
 const FIXTURE = fileURLToPath(new URL('./fixtures/scryfall-sample.json', import.meta.url));
@@ -229,17 +230,29 @@ describe('sincronización de precios', () => {
     expect(sources.n).toBe(0);
   });
 
-  it('D8: no guarda historial de cartas baratas salvo que las siga', async () => {
-    await syncPrices({ db, dataDir, fetchImpl: fakeFetch() });
-    expect(getCardPrices(db, ids.island?.id ?? '').finishes[0]?.history).toEqual([]);
+  it('D8: no guarda precios de cartas por debajo de 1 € salvo que las siga', async () => {
+    const report = await syncPrices({ db, dataDir, fetchImpl: fakeFetch() });
+    expect(report.day?.dropped).toBe(1); // Island normal, 0,05 €
+    expect(getCardPrices(db, ids.island?.id ?? '').finishes).toEqual([]);
 
     db.prepare(
       "INSERT INTO collection_items (card_id, quantity, finish, created_at, updated_at) VALUES (?, 4, 'nonfoil', 'x', 'x')",
     ).run(ids.island?.id);
-    await syncPrices({ db, dataDir, fetchImpl: fakeFetch(), force: true });
-    expect(getCardPrices(db, ids.island?.id ?? '').finishes[0]?.history).toEqual([
+    await syncPrices({ db, dataDir, fetchImpl: fakeFetch() });
+    const island = getCardPrices(db, ids.island?.id ?? '').finishes[0];
+    expect(island?.cardmarketCents).toBe(5);
+    expect(island?.history).toEqual([
       { date: '2026-12-10', cardmarketCents: 5, platformAvgCents: 5 },
     ]);
+  });
+
+  it('D8: decide con el precio de Cardmarket y, si no hay, con la media', () => {
+    const ctx = { weights: {}, tracked: new Set(['seguida']), minCents: 100, keyOf: () => 0 };
+    expect(shouldKeepPrices(ctx, 'x', 50, 150)).toBe(false);
+    expect(shouldKeepPrices(ctx, 'x', 100, 20)).toBe(true);
+    expect(shouldKeepPrices(ctx, 'x', null, 150)).toBe(true);
+    expect(shouldKeepPrices(ctx, 'x', null, null)).toBe(false);
+    expect(shouldKeepPrices(ctx, 'seguida', 5, 5)).toBe(true);
   });
 
   it('carga el historial inicial sin sobrescribir el día actual', async () => {
@@ -263,7 +276,7 @@ describe('sincronización de precios', () => {
 
   it('sin conexión usa la última copia guardada', async () => {
     await syncPrices({ db, dataDir, fetchImpl: fakeFetch() });
-    const report = await syncPrices({ db, dataDir, fetchImpl: fakeFetch(true), force: true });
+    const report = await syncPrices({ db, dataDir, fetchImpl: fakeFetch(true) });
     expect(report.status).toBe('done');
     expect(report.cardmarket?.fromCache).toBe(true);
     expect(report.mtgjson?.fromCache).toBe(true);
@@ -271,10 +284,11 @@ describe('sincronización de precios', () => {
     expect(getCardPrices(db, ids.bolt?.id ?? '').finishes[0]?.cardmarketCents).toBe(180);
   });
 
-  it('no repite si se sincronizó hace poco', async () => {
+  it('D9: descarga siempre que se pide, sin saltarse peticiones recientes', async () => {
     await syncPrices({ db, dataDir, fetchImpl: fakeFetch() });
     const again = await syncPrices({ db, dataDir, fetchImpl: fakeFetch() });
-    expect(again.status).toBe('skipped_recent');
+    expect(again.status).toBe('done');
+    expect(again.cardmarket?.fromCache).toBe(false);
   });
 
   it('se niega a sincronizar sin catálogo', async () => {

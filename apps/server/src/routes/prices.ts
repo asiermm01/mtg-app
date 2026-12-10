@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { AppConfig } from '../config.js';
 import type { Db } from '../db/connection.js';
 import { getCardPrices, getPriceStatus, unpricedReport } from '../prices/query.js';
-import { isPriceSyncRunning, syncPrices } from '../prices/sync.js';
+import { isPriceSyncRunning, lastPriceSyncError, syncPrices } from '../prices/sync.js';
 
 export async function priceRoutes(
   app: FastifyInstance,
@@ -22,6 +22,7 @@ export async function priceRoutes(
 
   app.get('/api/prices/status', async () => ({
     running: isPriceSyncRunning(),
+    lastError: lastPriceSyncError(),
     ...getPriceStatus(db),
   }));
 

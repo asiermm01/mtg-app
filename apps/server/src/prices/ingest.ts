@@ -8,7 +8,7 @@ import {
   type LatestRow,
   latestWriter,
   replaceLatestForSources,
-  shouldKeepHistory,
+  shouldKeepPrices,
 } from './store.js';
 
 /** uuid de MTGJSON → ids de cartas del catálogo. */
@@ -179,7 +179,7 @@ export async function backfillHistory(db: Db, filePath: string): Promise<Backfil
     for (const [key, list] of groups) {
       const [finish, date] = key.split('|') as [Finish, string];
       const d1 = computeD1(list, fxFor(date), ctx.weights);
-      if (!shouldKeepHistory(ctx, cardId, d1.cardmarketCents, d1.platformAvgCents)) continue;
+      if (!shouldKeepPrices(ctx, cardId, d1.cardmarketCents, d1.platformAvgCents)) continue;
       batch.push([
         cardId,
         FINISH_CODE[finish],

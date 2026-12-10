@@ -109,12 +109,12 @@ data/           descargas y base de datos (fuera de git)
 
 ### 4.3 Transversal
 
-| Función                       | Tablas                                     | Endpoints                                        | Tarea          |
-| ----------------------------- | ------------------------------------------ | ------------------------------------------------ | -------------- |
-| Catálogo de cartas y búsqueda | `cards`                                    | `GET /api/cards/search?q=`, `GET /api/cards/:id` | APP-03         |
+| Función                       | Tablas                                                                      | Endpoints                                        | Tarea          |
+| ----------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------ | -------------- |
+| Catálogo de cartas y búsqueda | `cards`                                                                     | `GET /api/cards/search?q=`, `GET /api/cards/:id` | APP-03         |
 | Precios y tipo de cambio      | `price_sources`, `price_latest`, `price_history`, `fx_rates`, `mtgjson_map` | `GET /api/cards/:id/prices`                      | APP-04         |
-| Trabajos y copias             | `job_runs`                                 | `GET /api/jobs`, `POST /api/jobs/:name/run`      | APP-18         |
-| Ajustes y gasto de IA         | `settings`, `ai_usage`                     | `GET/PATCH /api/settings`, `GET /api/ai-usage`   | APP-02, APP-09 |
+| Trabajos y copias             | `job_runs`                                                                  | `GET /api/jobs`, `POST /api/jobs/:name/run`      | APP-18         |
+| Ajustes y gasto de IA         | `settings`, `ai_usage`                                                      | `GET/PATCH /api/settings`, `GET /api/ai-usage`   | APP-02, APP-09 |
 
 ## 5. Modelo de datos
 
@@ -200,14 +200,14 @@ No disponibles: API de Cardmarket (no acepta solicitudes nuevas), API de TCGplay
 
 ## 8. Trabajos programados (APP-18)
 
-| Trabajo                              | Frecuencia         | Hace                                                     |
-| ------------------------------------ | ------------------ | -------------------------------------------------------- |
-| `catalog-sync`                       | Diaria             | Actualiza `cards` desde Scryfall                         |
-| `prices-sync`                        | Diaria             | Descarga MTGJSON y la guía de Cardmarket; tipo de cambio |
-| `evaluate-due`                       | Diaria             | Evalúa operaciones simuladas y predicciones vencidas     |
-| `alerts`                             | Tras `prices-sync` | Comprueba alertas de favoritos y proxies                 |
-| `summary-weekly` / `summary-monthly` | Semanal / mensual  | Calcula las cifras de los resúmenes, sin IA              |
-| `backup`                             | Diaria             | Copia de SQLite con rotación 7 diarias y 4 semanales     |
+| Trabajo                              | Frecuencia                         | Hace                                                     |
+| ------------------------------------ | ---------------------------------- | -------------------------------------------------------- |
+| `catalog-sync`                       | Solo bajo demanda (D9)             | Actualiza `cards` desde Scryfall                         |
+| `prices-sync`                        | Solo bajo demanda (D9)             | Descarga MTGJSON y la guía de Cardmarket; tipo de cambio |
+| `evaluate-due`                       | Diaria                             | Evalúa operaciones simuladas y predicciones vencidas     |
+| `alerts`                             | Tras cada actualización de precios | Comprueba alertas de favoritos y proxies                 |
+| `summary-weekly` / `summary-monthly` | Semanal / mensual                  | Calcula las cifras de los resúmenes, sin IA              |
+| `backup`                             | Diaria                             | Copia de SQLite con rotación 7 diarias y 4 semanales     |
 
 Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes una sola vez.
 
@@ -223,17 +223,20 @@ Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes 
 | #   | Decisión                 | Resultado                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | D1  | Precio de una carta      | **Dos precios, siempre visibles**: (1) _Cardmarket_, la tendencia de la guía de Cardmarket, referencia para España; (2) _Media de plataformas_, media en EUR de las fuentes de venta disponibles. Valor de colección, revisiones y variaciones se calculan con los dos. Los cálculos de rentabilidad (simulador, comparador) usan el precio de cada plataforma concreta. La media se etiqueta como orientativa porque incluye precios de EE. UU. |
-| D2  | Historial                | Acumular desde el primer día. El informe semestral y el backtesting estarán incompletos durante los primeros meses y la app lo indicará. Descarga diaria de precios cuanto antes (APP-04 y APP-18).                                                                                                                                                                                                                                              |
+| D2  | Historial                | Acumular desde el primer día. El informe semestral y el backtesting estarán incompletos durante los primeros meses y la app lo indicará. El historial crece con cada actualización que pido (ver D9).                                                                                                                                                                                                                                            |
 | D3  | Gasto en IA              | **Mínimo**: ninguna llamada automática, programada ni en segundo plano; todas por orden directa, con coste estimado antes y modelo ligero por defecto. Límite mensual de 2 € (ajustable) que bloquea las llamadas al alcanzarse.                                                                                                                                                                                                                 |
 | D4  | Gestor de paquetes       | npm workspaces.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | D5  | Cartas sin precio        | Se excluyen del valor y se listan aparte.                                                                                                                                                                                                                                                                                                                                                                                                        |
 | D6  | Proxies                  | Por carta (`oracle_id`), con edición preferida opcional.                                                                                                                                                                                                                                                                                                                                                                                         |
 | D7  | Resaltado de variaciones | Se resalta una carta cuando su cambio absoluto de precio por unidad supera 1 € (en cualquiera de los dos precios de D1), sea cual sea su porcentaje. Umbral ajustable en ajustes.                                                                                                                                                                                                                                                                |
+| D8  | Precios guardados        | Solo se guardan precios de cartas (por edición y acabado) cuyo precio de Cardmarket sea de 1 € o más; si no hay precio de Cardmarket, se usa la media de plataformas. Las cartas de mi colección, favoritos y proxies se guardan siempre. `price_latest` guarda el detalle del último día por fuente; `price_history`, los dos precios de D1 por día. Umbral ajustable (`priceMinCents`).                                                        |
+| D9  | Descargas                | **Ninguna descarga automática.** Catálogo y precios se actualizan solo cuando pulso «Actualizar» en la app o ejecuto el comando. El catálogo mantiene la norma de Scryfall de no descargarse más de una vez cada 24 horas. Los cálculos locales sin descargas ni IA sí pueden ser automáticos.                                                                                                                                                   |
 
 ## 11. Registro de cambios
 
 - 0.1 (10/12/2026): primera versión (APP-01).
 - 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.
+- 0.6 (10/12/2026): D8 revisada (solo cartas de 1 € o más), D9 (sin descargas automáticas), botones de actualización y buscador provisional en la web (migración 0004).
 - 0.5 (10/12/2026): APP-04. Precios de MTGJSON, guía de Cardmarket y BCE; `price_daily` se sustituye por `price_latest` y `price_history` (migración 0003, decisión D8).
 - 0.4 (10/12/2026): APP-03. Catálogo desde Scryfall, búsqueda tolerante a erratas y tablas `card_names`, `card_names_fts` y `sync_state` (migración 0002).
 - 0.3 (10/12/2026): APP-02. Migraciones en SQL (`apps/server/migrations`) con un ejecutor propio; los tipos de Drizzle se generan desde la base de datos (`npm run db:types -w @mtg/server`).
