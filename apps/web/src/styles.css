@@ -854,3 +854,10 @@ button.ghost {
     min-width: 860px;
   }
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}

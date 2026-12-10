@@ -36,8 +36,8 @@ export const SECTIONS: Section[] = [
     mode: 'realidad',
     code: 'R2',
     label: 'Importar CSV',
-    description: 'Importa tu colección desde ManaBox y otras apps.',
-    ready: false,
+    description: 'Importa tu colección desde ManaBox, con vista previa antes de confirmar.',
+    ready: true,
   },
   {
     id: 'revision',
