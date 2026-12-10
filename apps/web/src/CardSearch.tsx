@@ -111,8 +111,7 @@ export function CardSearch({ refreshKey }: { refreshKey: number }) {
   const image = printing?.imageUris?.front?.normal;
 
   return (
-    <section className="panel" aria-labelledby="search-title">
-      <h2 id="search-title">Buscar cartas</h2>
+    <section className="panel" aria-label="Buscador de cartas">
       <input
         className="search-input"
         type="search"

@@ -69,8 +69,7 @@ export function DataPanel({ onUpdated }: { onUpdated: () => void }) {
   const warnings = prices?.lastReport?.warnings ?? [];
 
   return (
-    <section className="panel" aria-labelledby="data-title">
-      <h2 id="data-title">Datos</h2>
+    <section className="panel" aria-label="Actualización de datos">
       <p className="muted">
         Nada se descarga solo: los datos se actualizan cuando pulsas el botón.
       </p>

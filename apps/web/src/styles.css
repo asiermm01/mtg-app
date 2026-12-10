@@ -1,15 +1,34 @@
-/* Estilos provisionales. El sistema de diseño llega en APP-05. */
+/*
+ * Sistema de diseño (APP-05). Documentado en docs/design-system.md.
+ * Realidad: sobria y centrada en datos; sigue el tema claro u oscuro del sistema.
+ * Ficción: experimental, siempre oscura, con acento violeta y títulos con serifa.
+ */
 :root {
   color-scheme: light dark;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius: 8px;
+  --radius-small: 6px;
   --bg: #f6f5f2;
   --surface: #ffffff;
+  --surface-2: #efede8;
   --text: #1d1c1a;
-  --muted: #6b6862;
+  --muted: #615e58;
   --border: #dedad3;
   --accent: #8a4b14;
   --accent-text: #ffffff;
+  --up: #1d6b3a;
+  --down: #b3261e;
   --error: #b3261e;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   background: var(--bg);
   color: var(--text);
@@ -19,23 +38,44 @@
   :root {
     --bg: #161513;
     --surface: #211f1c;
+    --surface-2: #2a2824;
     --text: #ece9e3;
-    --muted: #a29e96;
+    --muted: #a8a49c;
     --border: #3a3732;
     --accent: #e0a15c;
     --accent-text: #1b1206;
+    --up: #7fd39a;
+    --down: #ff8a80;
     --error: #ff8a80;
   }
 }
 
-body {
-  margin: 0;
+:root[data-mode="ficcion"] {
+  color-scheme: dark;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --bg: #12101a;
+  --surface: #1c1928;
+  --surface-2: #262138;
+  --text: #efeaf7;
+  --muted: #aea7c2;
+  --border: #352f4a;
+  --accent: #c7a2ff;
+  --accent-text: #170d2a;
+  --up: #7fe0c2;
+  --down: #ff9eb0;
+  --error: #ff9eb0;
 }
 
-.shell {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 40px 24px 64px;
+body {
+  margin: 0;
+  background: var(--bg);
+  transition: background-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }
 
 h1 {
@@ -56,6 +96,256 @@ h3 {
 h4 {
   margin: 0 0 8px;
   font-size: 0.95rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -48px;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-small);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.mode-switch {
+  display: flex;
+  gap: var(--space-1);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: var(--space-1);
+}
+
+.mode-tab {
+  padding: 6px var(--space-4);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.mode-tab[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.server-dot {
+  margin-left: auto;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot.ok {
+  background: var(--up);
+}
+
+.dot.error {
+  background: var(--error);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  padding: var(--space-5) var(--space-3);
+  border-right: 1px solid var(--border);
+  min-height: calc(100vh - 60px);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.nav-link:hover {
+  background: var(--surface-2);
+}
+
+.nav-link[aria-current="page"] {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+.nav-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-width: 2ch;
+}
+
+.nav-soon {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.content {
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  min-width: 0;
+}
+
+.page-header h1 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  margin: 0 0 var(--space-1);
+}
+
+.page-header h1:focus {
+  outline: none;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.empty-state {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state h3 {
+  color: var(--text);
+}
+
+.metric {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.metric-label,
+.metric-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-change.up {
+  color: var(--up);
+}
+
+.metric-change.down {
+  color: var(--down);
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.skeleton-line:nth-child(odd) {
+  width: 70%;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-2);
+    overflow-x: auto;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .nav-link {
+    white-space: nowrap;
+  }
+
+  .nav-soon {
+    display: none;
+  }
+
+  .content {
+    padding: var(--space-5) var(--space-4);
+  }
 }
 
 .muted,
@@ -293,6 +583,7 @@ th {
 }
 
 .status {
+  display: block;
   margin-top: 32px;
   font-size: 0.85rem;
   color: var(--muted);
