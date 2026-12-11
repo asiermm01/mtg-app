@@ -8,6 +8,7 @@ import { DataPanel } from './DataPanel';
 import { Favorites } from './Favorites';
 import { ImportCsv } from './ImportCsv';
 import { Movers } from './Movers';
+import { Platforms } from './Platforms';
 import { Proxies } from './Proxies';
 import { Reviews } from './Reviews';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
@@ -180,6 +181,7 @@ export function App() {
           {health && section.id === 'proxies' && <Proxies />}
           {health && section.id === 'tendencias' && <Trends />}
           {health && section.id === 'resumenes' && <Summaries />}
+          {health && section.id === 'comparador' && <Platforms />}
           {health && section.id === 'datos' && <DataPanel onUpdated={onUpdated} />}
           {health && !section.ready && (
             <EmptyState title="En construcción">

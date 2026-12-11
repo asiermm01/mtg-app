@@ -1181,3 +1181,34 @@ button.small {
 .narrative {
   white-space: pre-line;
 }
+
+.fees summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.fee-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.fee-row legend {
+  font-weight: 600;
+  padding: 0 var(--space-1);
+}
+
+.best {
+  margin: var(--space-3) 0;
+}
+
+td.best-cell {
+  background: var(--surface-2);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+table.compare tfoot th,
+table.compare tfoot td {
+  border-top: 2px solid var(--border);
+}

@@ -118,7 +118,7 @@ export const SECTIONS: Section[] = [
     code: 'F3',
     label: 'Comparador de plataformas',
     description: 'Ingreso neto por plataforma para tus listas.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'chat',
