@@ -11,6 +11,7 @@ import { moverRoutes } from './routes/movers.js';
 import { priceRoutes } from './routes/prices.js';
 import { proxyRoutes } from './routes/proxies.js';
 import { reviewRoutes } from './routes/reviews.js';
+import { usageRoutes } from './routes/usage.js';
 
 export const VERSION = '0.1.0';
 
@@ -31,6 +32,7 @@ export async function buildApp(deps: {
   await app.register(moverRoutes, { db: deps.db });
   await app.register(favoriteRoutes, { db: deps.db });
   await app.register(proxyRoutes, { db: deps.db });
+  await app.register(usageRoutes, { db: deps.db });
   await app.register(aiRoutes, { db: deps.db, config: deps.config, fetchImpl: deps.fetchImpl });
   return app;
 }

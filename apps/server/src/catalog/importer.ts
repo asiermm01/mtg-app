@@ -1,6 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { streamArray } from 'stream-json/streamers/stream-array.js';
 import type { Db } from '../db/connection.js';
+import { recordEdhrecRanks } from '../usage/service.js';
 import { type CardKind, cardKind, mapCard, type ScryfallCard } from './mapCard.js';
 import { normalizeName } from './normalize.js';
 
@@ -76,6 +77,8 @@ export async function importScryfallFile(
   });
 
   const names = new Map<string, NameEntry>();
+  // APP-12: rango EDHREC por carta (el mejor de sus ediciones) para las tendencias de uso.
+  const ranks = new Map<string, number>();
   let batch: ReturnType<typeof mapCard>[] = [];
   let read = 0;
   let imported = 0;
@@ -92,6 +95,11 @@ export async function importScryfallFile(
     }
     batch.push(row);
     imported++;
+    const rank = (card as { edhrec_rank?: unknown }).edhrec_rank;
+    if (typeof rank === 'number' && rank > 0) {
+      const prev = ranks.get(row.oracle_id);
+      if (prev === undefined || rank < prev) ranks.set(detach(row.oracle_id), rank);
+    }
 
     // Para el buscador, un nombre por oracle_id; se prefiere la versión en inglés.
     const current = names.get(row.oracle_id);
@@ -115,6 +123,7 @@ export async function importScryfallFile(
   if (batch.length > 0) writeBatch(batch);
 
   rebuildNameIndex(db, names);
+  recordEdhrecRanks(db, ranks, now.slice(0, 10));
 
   return { read, imported, skipped, names: names.size, ms: Date.now() - started };
 }
