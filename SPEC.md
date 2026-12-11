@@ -224,13 +224,13 @@ Frecuencia: el rango de Scryfall se guarda cada vez que pulso «Actualizar catá
 
 Planificador propio en el servidor (`apps/server/src/jobs/scheduler.ts`): al arrancar (a los 5 segundos) y después cada hora ejecuta los trabajos cuya última ejecución tenga más antigüedad que su frecuencia. Si el ordenador estuvo apagado, cada trabajo pendiente se ejecuta una sola vez al volver. Un trabajo no se ejecuta dos veces en paralelo; las ejecuciones que quedaron a medias por un cierre se marcan como error al arrancar. Cada ejecución queda en `job_runs` con inicio, fin, duración y resultado, y se ven en Realidad › Datos. Ningún trabajo descarga datos (D9) ni llama a la IA (D3).
 
-| Trabajo | Frecuencia | Hace |
-| --- | --- | --- |
-| Actualizar catálogo y precios | Solo bajo demanda (D9) | Botones de Realidad › Datos |
-| `backup` | Cada 24 h | Copia en caliente de SQLite en `data/backups/mtg-AAAA-MM-DD.db`; rotación: 7 más recientes y la más reciente de cada una de las 4 semanas anteriores |
-| `evaluate` | Cada 24 h | Evalúa operaciones simuladas (APP-14) y resuelve predicciones vencidas (APP-13 y APP-15) |
-| `summaries` | Cada 24 h | Crea las cifras semanal y mensual que falten (APP-13), sin IA |
-| `alerts` | Cada 6 h | Comprueba las alertas de favoritos y proxies |
+| Trabajo                       | Frecuencia             | Hace                                                                                                                                                 |
+| ----------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actualizar catálogo y precios | Solo bajo demanda (D9) | Botones de Realidad › Datos                                                                                                                          |
+| `backup`                      | Cada 24 h              | Copia en caliente de SQLite en `data/backups/mtg-AAAA-MM-DD.db`; rotación: 7 más recientes y la más reciente de cada una de las 4 semanas anteriores |
+| `evaluate`                    | Cada 24 h              | Evalúa operaciones simuladas (APP-14) y resuelve predicciones vencidas (APP-13 y APP-15)                                                             |
+| `summaries`                   | Cada 24 h              | Crea las cifras semanal y mensual que falten (APP-13), sin IA                                                                                        |
+| `alerts`                      | Cada 6 h               | Comprueba las alertas de favoritos y proxies                                                                                                         |
 
 **Restauración**: con el servidor parado, `npm run db:restore` lista las copias y `npm run db:restore -- mtg-AAAA-MM-DD.db` la restaura. Antes verifica la copia (`PRAGMA integrity_check`) y guarda la base actual como `mtg.db.antes-de-restaurar`.
 
