@@ -8,6 +8,7 @@ import { favoriteRoutes } from './routes/favorites.js';
 import { healthRoutes } from './routes/health.js';
 import { importRoutes } from './routes/import.js';
 import { moverRoutes } from './routes/movers.js';
+import { platformRoutes } from './routes/platforms.js';
 import { priceRoutes } from './routes/prices.js';
 import { proxyRoutes } from './routes/proxies.js';
 import { reviewRoutes } from './routes/reviews.js';
@@ -34,6 +35,7 @@ export async function buildApp(deps: {
   await app.register(favoriteRoutes, { db: deps.db });
   await app.register(proxyRoutes, { db: deps.db });
   await app.register(usageRoutes, { db: deps.db });
+  await app.register(platformRoutes, { db: deps.db });
   await app.register(summaryRoutes, {
     db: deps.db,
     config: deps.config,
