@@ -5,6 +5,7 @@ import { cardRoutes } from './routes/cards.js';
 import { collectionRoutes } from './routes/collection.js';
 import { healthRoutes } from './routes/health.js';
 import { importRoutes } from './routes/import.js';
+import { moverRoutes } from './routes/movers.js';
 import { priceRoutes } from './routes/prices.js';
 import { reviewRoutes } from './routes/reviews.js';
 
@@ -22,5 +23,6 @@ export async function buildApp(deps: {
   await app.register(collectionRoutes, { db: deps.db });
   await app.register(importRoutes, { db: deps.db });
   await app.register(reviewRoutes, { db: deps.db });
+  await app.register(moverRoutes, { db: deps.db });
   return app;
 }
