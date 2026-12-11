@@ -92,7 +92,7 @@ describe('importación manual', () => {
     expect(
       db.prepare("SELECT share FROM archetype_series WHERE archetype = 'Boros Energy'").get(),
     ).toEqual({ share: 0.125 });
-    importArchetypeShares(db, 'Boros Energy\t15%\nAmulet Titan\t0,08', {
+    importArchetypeShares(db, 'Boros Energy\t15%\nAmulet Titan;7,5', {
       format: 'modern',
       date: '2026-11-01',
     });

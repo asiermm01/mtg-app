@@ -114,7 +114,7 @@ export function risingCommanderCards(
 export class UsageImportError extends Error {}
 
 function splitCsv(line: string): string[] {
-  const sep = line.includes(';') && !line.includes(',') ? ';' : line.includes('\t') ? '\t' : ',';
+  const sep = line.includes('\t') ? '\t' : line.includes(';') ? ';' : ',';
   return line.split(sep).map((c) => c.trim().replace(/^"|"$/g, ''));
 }
 

@@ -86,7 +86,7 @@ export const SECTIONS: Section[] = [
     code: 'R8',
     label: 'Resúmenes',
     description: 'Semana, mes y medio año: variaciones y tendencias.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'datos',
