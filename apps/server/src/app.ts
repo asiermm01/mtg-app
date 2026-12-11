@@ -13,6 +13,7 @@ import { priceRoutes } from './routes/prices.js';
 import { proxyRoutes } from './routes/proxies.js';
 import { reviewRoutes } from './routes/reviews.js';
 import { simulationRoutes } from './routes/simulations.js';
+import { speculationRoutes } from './routes/speculation.js';
 import { summaryRoutes } from './routes/summaries.js';
 import { usageRoutes } from './routes/usage.js';
 
@@ -38,6 +39,7 @@ export async function buildApp(deps: {
   await app.register(usageRoutes, { db: deps.db });
   await app.register(platformRoutes, { db: deps.db });
   await app.register(simulationRoutes, { db: deps.db });
+  await app.register(speculationRoutes, { db: deps.db });
   await app.register(summaryRoutes, {
     db: deps.db,
     config: deps.config,
