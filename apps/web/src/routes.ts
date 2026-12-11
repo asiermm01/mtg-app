@@ -44,8 +44,9 @@ export const SECTIONS: Section[] = [
     mode: 'realidad',
     code: 'R3',
     label: 'Revisión de precios',
-    description: 'Registra el precio de tu colección, favoritos y proxies cuando lo pidas.',
-    ready: false,
+    description:
+      'Guarda el precio de tu colección, favoritos y proxies cuando lo pidas y compara revisiones.',
+    ready: true,
   },
   {
     id: 'variaciones',

@@ -12,7 +12,7 @@ export interface PricePoint {
 
 const W = 560;
 const H = 200;
-const PAD = { top: 12, right: 12, bottom: 24, left: 56 };
+const PAD_BASE = { top: 12, right: 12, bottom: 24 };
 
 function shortDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('es-ES', {
@@ -25,7 +25,7 @@ function money(cents: number | null): string {
   return cents === null ? '—' : formatMoney(cents);
 }
 
-export function PriceChart({ points }: { points: PricePoint[] }) {
+export function PriceChart({ points, caption }: { points: PricePoint[]; caption?: string }) {
   const [active, setActive] = useState<number | null>(null);
   const titleId = useId();
   if (points.length < 2) return null;
@@ -40,6 +40,10 @@ export function PriceChart({ points }: { points: PricePoint[] }) {
   const min = Math.max(0, rawMin - span * 0.1);
   const max = rawMax + span * 0.1;
 
+  const ticks = [max, (max + min) / 2, min];
+  // El margen izquierdo crece con la etiqueta más larga (p. ej. «10.371,60 €»).
+  const longest = Math.max(...ticks.map((t) => formatMoney(Math.round(t)).length));
+  const PAD = { ...PAD_BASE, left: Math.max(56, longest * 7 + 12) };
   const innerW = W - PAD.left - PAD.right;
   const innerH = H - PAD.top - PAD.bottom;
   const x = (i: number) => PAD.left + (i / (points.length - 1)) * innerW;
@@ -59,8 +63,6 @@ export function PriceChart({ points }: { points: PricePoint[] }) {
     });
     return d.trim();
   };
-
-  const ticks = [max, (max + min) / 2, min];
 
   const onPointer = (e: PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -82,7 +84,7 @@ export function PriceChart({ points }: { points: PricePoint[] }) {
   const point = active === null ? null : (points[active] ?? null);
   const readout = point
     ? `${shortDate(point.date)}: Cardmarket ${money(point.cardmarketCents)}, media ${money(point.platformAvgCents)}`
-    : `Últimos ${points.length} días`;
+    : (caption ?? `Últimos ${points.length} días`);
 
   return (
     <figure className="price-chart">
@@ -162,8 +164,9 @@ export function PriceChart({ points }: { points: PricePoint[] }) {
             </tr>
           </thead>
           <tbody>
-            {points.map((p) => (
-              <tr key={p.date}>
+            {points.map((p, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: puede haber dos puntos con la misma fecha
+              <tr key={i}>
                 <td>{shortDate(p.date)}</td>
                 <td>{money(p.cardmarketCents)}</td>
                 <td>{money(p.platformAvgCents)}</td>

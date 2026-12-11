@@ -882,3 +882,63 @@ button.ghost {
   box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.45);
   z-index: 20;
 }
+
+.note-field {
+  flex: 1 1 240px;
+}
+
+.actions {
+  align-items: end;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.button-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table.changes {
+  font-size: 0.88rem;
+  min-width: 760px;
+}
+
+table.changes th.num,
+table.changes td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.highlighted {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.card-history {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-4);
+}

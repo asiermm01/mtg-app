@@ -6,6 +6,7 @@ import { CardSearch } from './CardSearch';
 import { Collection } from './Collection';
 import { DataPanel } from './DataPanel';
 import { ImportCsv } from './ImportCsv';
+import { Reviews } from './Reviews';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
 import { EmptyState, Skeleton } from './ui';
 
@@ -153,6 +154,7 @@ export function App() {
           {health && section.id === 'cartas' && <CardSearch refreshKey={refreshKey} />}
           {health && section.id === 'coleccion' && <Collection />}
           {health && section.id === 'importar' && <ImportCsv />}
+          {health && section.id === 'revision' && <Reviews />}
           {health && section.id === 'datos' && <DataPanel onUpdated={onUpdated} />}
           {health && !section.ready && (
             <EmptyState title="En construcción">
