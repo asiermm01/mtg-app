@@ -8,6 +8,7 @@ import { DataPanel } from './DataPanel';
 import { Favorites } from './Favorites';
 import { ImportCsv } from './ImportCsv';
 import { Movers } from './Movers';
+import { Proxies } from './Proxies';
 import { Reviews } from './Reviews';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
 import { EmptyState, Skeleton } from './ui';
@@ -114,7 +115,7 @@ export function App() {
         </nav>
         {alertCount > 0 && (
           <a className="alert-badge" href={hrefFor('realidad', 'favoritos')}>
-            {alertCount} {alertCount === 1 ? 'alerta' : 'alertas'}
+            {alertCount} {alertCount === 1 ? 'alerta de precio' : 'alertas de precio'}
           </a>
         )}
         <span
@@ -174,6 +175,7 @@ export function App() {
           {health && section.id === 'revision' && <Reviews />}
           {health && section.id === 'variaciones' && <Movers />}
           {health && section.id === 'favoritos' && <Favorites />}
+          {health && section.id === 'proxies' && <Proxies />}
           {health && section.id === 'datos' && <DataPanel onUpdated={onUpdated} />}
           {health && !section.ready && (
             <EmptyState title="En construcción">

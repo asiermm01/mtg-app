@@ -70,7 +70,7 @@ export const SECTIONS: Section[] = [
     code: 'R6',
     label: 'Proxies a comprar',
     description: 'Cartas que juegas con proxy y su precio objetivo.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'tendencias',
