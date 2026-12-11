@@ -942,3 +942,79 @@ tr.highlighted {
   border-top: 1px solid var(--border);
   padding-top: var(--space-4);
 }
+
+.segmented {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.segmented legend {
+  width: 100%;
+  margin-bottom: var(--space-1);
+}
+
+.mover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: var(--space-5);
+}
+
+.mover-col {
+  overflow-x: auto;
+}
+
+.mover-col table.changes {
+  min-width: 0;
+}
+
+.explain-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.explanation {
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+.hypotheses {
+  padding-left: var(--space-5);
+}
+
+.hypotheses > li {
+  margin-bottom: var(--space-2);
+}
+
+.reliability {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.reliability.confirmado {
+  color: var(--up);
+  border-color: var(--up);
+}
+
+.reliability.probable {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.reliability.posible {
+  color: var(--muted);
+}
+
+.no-explanation {
+  font-weight: 600;
+}

@@ -54,7 +54,7 @@ export const SECTIONS: Section[] = [
     code: 'R4',
     label: 'Mayores variaciones',
     description: 'Subidas y bajadas en 7, 30 y 180 días.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'favoritos',
