@@ -102,7 +102,7 @@ export const SECTIONS: Section[] = [
     code: 'F1',
     label: 'Simulaciones',
     description: 'Operaciones imaginarias evaluadas a 2, 6 y 12 semanas con comisiones.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'especulacion',
