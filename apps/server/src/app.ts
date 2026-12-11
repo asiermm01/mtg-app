@@ -4,6 +4,7 @@ import type { Db } from './db/connection.js';
 import { aiRoutes } from './routes/ai.js';
 import { cardRoutes } from './routes/cards.js';
 import { collectionRoutes } from './routes/collection.js';
+import { favoriteRoutes } from './routes/favorites.js';
 import { healthRoutes } from './routes/health.js';
 import { importRoutes } from './routes/import.js';
 import { moverRoutes } from './routes/movers.js';
@@ -27,6 +28,7 @@ export async function buildApp(deps: {
   await app.register(importRoutes, { db: deps.db });
   await app.register(reviewRoutes, { db: deps.db });
   await app.register(moverRoutes, { db: deps.db });
+  await app.register(favoriteRoutes, { db: deps.db });
   await app.register(aiRoutes, { db: deps.db, config: deps.config, fetchImpl: deps.fetchImpl });
   return app;
 }
