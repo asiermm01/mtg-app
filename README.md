@@ -27,6 +27,8 @@ Al arrancar, el servidor crea la base de datos en `data/mtg.db` y aplica las mig
 1. Pulsa **Actualizar catálogo** la primera vez (descarga unos 500 MB y tarda unos minutos).
 2. Pulsa **Actualizar precios**. La primera vez, marca «Cargar también los últimos 90 días».
 
+Copias de seguridad: el servidor hace una al día en `data/backups` (7 diarias y 4 semanales). Para restaurar, para el servidor y ejecuta `npm run db:restore -- mtg-AAAA-MM-DD.db` (sin nombre, lista las copias).
+
 Nada se descarga solo: los datos se actualizan cuando pulsas los botones (decisión D9). Solo se guardan precios de cartas de 1 € o más, salvo las de tu colección, favoritos y proxies (D8). También puedes actualizar desde la terminal con `npm run catalog:sync` y `npm run prices:sync -- --backfill`.
 
 ## Comandos

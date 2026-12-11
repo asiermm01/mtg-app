@@ -7,6 +7,7 @@ import { collectionRoutes } from './routes/collection.js';
 import { favoriteRoutes } from './routes/favorites.js';
 import { healthRoutes } from './routes/health.js';
 import { importRoutes } from './routes/import.js';
+import { jobRoutes } from './routes/jobs.js';
 import { moverRoutes } from './routes/movers.js';
 import { platformRoutes } from './routes/platforms.js';
 import { priceRoutes } from './routes/prices.js';
@@ -40,6 +41,7 @@ export async function buildApp(deps: {
   await app.register(platformRoutes, { db: deps.db });
   await app.register(simulationRoutes, { db: deps.db });
   await app.register(speculationRoutes, { db: deps.db });
+  await app.register(jobRoutes, { db: deps.db, config: deps.config });
   await app.register(summaryRoutes, {
     db: deps.db,
     config: deps.config,

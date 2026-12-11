@@ -7,6 +7,7 @@ import { Collection } from './Collection';
 import { DataPanel } from './DataPanel';
 import { Favorites } from './Favorites';
 import { ImportCsv } from './ImportCsv';
+import { JobsPanel } from './JobsPanel';
 import { Movers } from './Movers';
 import { Platforms } from './Platforms';
 import { Proxies } from './Proxies';
@@ -186,7 +187,12 @@ export function App() {
           {health && section.id === 'comparador' && <Platforms />}
           {health && section.id === 'simulaciones' && <Simulations />}
           {health && section.id === 'especulacion' && <Speculation />}
-          {health && section.id === 'datos' && <DataPanel onUpdated={onUpdated} />}
+          {health && section.id === 'datos' && (
+            <>
+              <DataPanel onUpdated={onUpdated} />
+              <JobsPanel />
+            </>
+          )}
           {health && !section.ready && (
             <EmptyState title="En construcción">
               Esta sección llega en una próxima tarea. Mientras tanto puedes buscar cartas y

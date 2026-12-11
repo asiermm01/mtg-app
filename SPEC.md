@@ -202,7 +202,6 @@ Investigación del 11/12/2026. Regla: nada se extrae de una fuente sin permiso d
 
 Frecuencia: el rango de Scryfall se guarda cada vez que pulso «Actualizar catálogo» (como mucho una vez al día por la norma de 24 horas). Los datos manuales, cuando los pego. Si alguna fuente publica una API con permiso, se añadiría como nueva fila de esta tabla.
 
-
 ### 6.5 Especulación: método y backtesting (APP-15)
 
 - **Modelo** (`logit-v1`): dos regresiones logísticas (sube o baja más del umbral, 10 % por defecto) por horizonte (2, 6 y 12 semanas), con descenso de gradiente y regularización L2 sobre variables estandarizadas. Variables en el día t, calculadas solo con datos hasta t: momento a 7 y 30 días (log del cambio), volatilidad de 30 días, log del precio, popularidad en Commander (rango EDHREC de APP-12), si tiene rango, lista reservada y años desde la última impresión. Los spoilers y el calendario de lanzamientos no entran en el modelo: no sabemos en qué fecha se conocieron, y usarlos filtraría datos del futuro en el backtesting.
@@ -223,16 +222,19 @@ Frecuencia: el rango de Scryfall se guarda cada vez que pulso «Actualizar catá
 
 ## 8. Trabajos programados (APP-18)
 
-| Trabajo                              | Frecuencia                         | Hace                                                     |
-| ------------------------------------ | ---------------------------------- | -------------------------------------------------------- |
-| `catalog-sync`                       | Solo bajo demanda (D9)             | Actualiza `cards` desde Scryfall                         |
-| `prices-sync`                        | Solo bajo demanda (D9)             | Descarga MTGJSON y la guía de Cardmarket; tipo de cambio |
-| `evaluate-due`                       | Diaria                             | Evalúa operaciones simuladas y predicciones vencidas     |
-| `alerts`                             | Tras cada actualización de precios | Comprueba alertas de favoritos y proxies                 |
-| `summary-weekly` / `summary-monthly` | Semanal / mensual                  | Calcula las cifras de los resúmenes, sin IA              |
-| `backup`                             | Diaria                             | Copia de SQLite con rotación 7 diarias y 4 semanales     |
+Planificador propio en el servidor (`apps/server/src/jobs/scheduler.ts`): al arrancar (a los 5 segundos) y después cada hora ejecuta los trabajos cuya última ejecución tenga más antigüedad que su frecuencia. Si el ordenador estuvo apagado, cada trabajo pendiente se ejecuta una sola vez al volver. Un trabajo no se ejecuta dos veces en paralelo; las ejecuciones que quedaron a medias por un cierre se marcan como error al arrancar. Cada ejecución queda en `job_runs` con inicio, fin, duración y resultado, y se ven en Realidad › Datos. Ningún trabajo descarga datos (D9) ni llama a la IA (D3).
 
-Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes una sola vez.
+| Trabajo | Frecuencia | Hace |
+| --- | --- | --- |
+| Actualizar catálogo y precios | Solo bajo demanda (D9) | Botones de Realidad › Datos |
+| `backup` | Cada 24 h | Copia en caliente de SQLite en `data/backups/mtg-AAAA-MM-DD.db`; rotación: 7 más recientes y la más reciente de cada una de las 4 semanas anteriores |
+| `evaluate` | Cada 24 h | Evalúa operaciones simuladas (APP-14) y resuelve predicciones vencidas (APP-13 y APP-15) |
+| `summaries` | Cada 24 h | Crea las cifras semanal y mensual que falten (APP-13), sin IA |
+| `alerts` | Cada 6 h | Comprueba las alertas de favoritos y proxies |
+
+**Restauración**: con el servidor parado, `npm run db:restore` lista las copias y `npm run db:restore -- mtg-AAAA-MM-DD.db` la restaura. Antes verifica la copia (`PRAGMA integrity_check`) y guarda la base actual como `mtg.db.antes-de-restaurar`.
+
+**Prueba de restauración (11/12/2026)**: sobre una copia de la base de pruebas, se hizo una copia de seguridad (la colección sumaba 805 cartas), se alteró la base (803.196 cartas) y se restauró con `npm run db:restore`. Resultado: 805 cartas e `integrity_check = ok`. Los tests automáticos repiten la prueba en cada ejecución.
 
 ## 9. Fuera de alcance en la fase 1
 
@@ -259,6 +261,7 @@ Si el ordenador estuvo apagado, al arrancar se ejecutan los trabajos pendientes 
 
 - 0.1 (10/12/2026): primera versión (APP-01).
 - 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.
+- 1.9 (11/12/2026): APP-18. Planificador local, copias con rotación, restauración probada y panel de trabajos (sección 8). `GET /api/jobs` y `POST /api/jobs/:id/run`.
 - 1.8 (11/12/2026): APP-15. Especulación (F2): sección 6.5. `POST /api/speculation/backtest` (cálculo local bajo demanda), `GET /api/speculation` (último backtesting por horizonte, predicciones guardadas y acierto por origen; resuelve las vencidas), `GET /api/speculation/card/:cardId` y `POST /api/speculation/predictions`.
 - 1.7 (11/12/2026): APP-14. Simulaciones (F1): `POST /api/simulations` registra una compra o venta imaginaria inmutable (triggers de la migración 0007; solo se anota con `POST /api/simulations/:id/notes`) y elige al azar una carta de control con precio entre el 80 % y el 120 % del de la operación. Al abrir la sección (`GET /api/simulations`) se evalúan los horizontes vencidos (2, 6 y 12 semanas) con el precio guardado de esa fecha (hasta 4 días antes), descontando las tarifas de la plataforma (APP-16). Compra: neto de vender ahora − lo pagado. Venta: neto cobrado − neto de vender ahora. El control se escala al mismo importe. Panel: neto total y por estrategia, acierto y porcentaje de veces que se bate al control.
 - 1.6 (11/12/2026): APP-16. Comparador de plataformas (F3): las tarifas viven en `platforms` (migración 0006 con fuente y fecha de verificación del 11/12/2026: Cardmarket particular 5 % con tope de 100 € por artículo; eBay España particular 0 % según eBay, pendiente de confirmar; TCGplayer 10,75 % + 2,5 % + 0,30 $, no práctica desde España; Card Kingdom recompra sin comisión pero envío DDP a EE. UU., no práctica; venta local al 80 % del precio de Cardmarket). Todo es editable desde la app (`PATCH /api/platforms/:id`) y se avisa a los 90 días sin verificar. Ingreso neto = precio esperado − comisión por artículo (con tope) − cobro del pago − tarifa fija − envío − impuestos. Listas en `trade_lists`; `GET /api/trade-lists/:id/compare` da la mejor plataforma por carta y para la lista completa (un pedido).
