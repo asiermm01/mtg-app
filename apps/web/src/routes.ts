@@ -92,8 +92,9 @@ export const SECTIONS: Section[] = [
     id: 'datos',
     mode: 'realidad',
     code: null,
-    label: 'Datos',
-    description: 'Actualiza el catálogo y los precios cuando quieras.',
+    label: 'Datos y ajustes',
+    description:
+      'Actualiza el catálogo y los precios cuando quieras; trabajos automáticos, copias y ajustes.',
     ready: true,
   },
   {

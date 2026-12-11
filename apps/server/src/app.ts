@@ -14,6 +14,7 @@ import { platformRoutes } from './routes/platforms.js';
 import { priceRoutes } from './routes/prices.js';
 import { proxyRoutes } from './routes/proxies.js';
 import { reviewRoutes } from './routes/reviews.js';
+import { settingsRoutes } from './routes/settings.js';
 import { simulationRoutes } from './routes/simulations.js';
 import { speculationRoutes } from './routes/speculation.js';
 import { summaryRoutes } from './routes/summaries.js';
@@ -43,6 +44,7 @@ export async function buildApp(deps: {
   await app.register(simulationRoutes, { db: deps.db });
   await app.register(speculationRoutes, { db: deps.db });
   await app.register(jobRoutes, { db: deps.db, config: deps.config });
+  await app.register(settingsRoutes, { db: deps.db });
   await app.register(chatRoutes, { db: deps.db, config: deps.config, fetchImpl: deps.fetchImpl });
   await app.register(summaryRoutes, {
     db: deps.db,

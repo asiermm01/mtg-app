@@ -110,3 +110,62 @@ describe('cliente de Drizzle', () => {
     expect(rows.map((row) => row.key)).toContain('aiMonthlyLimitCents');
   });
 });
+
+describe('ajustes', () => {
+  it('lee y cambia solo los ajustes permitidos, con validación', async () => {
+    const { mkdtempSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { openDatabase } = await import('../src/db/connection.js');
+    const { runMigrations } = await import('../src/db/migrate.js');
+    const { seedSettings } = await import('../src/db/seed.js');
+    const { buildApp } = await import('../src/app.js');
+    const { loadConfig } = await import('../src/config.js');
+    const { getBudget } = await import('../src/ai/budget.js');
+    const db = openDatabase(join(mkdtempSync(join(tmpdir(), 'mtg-set-')), 'mtg.db'));
+    runMigrations(db);
+    seedSettings(db);
+    const app = await buildApp({ db, config: { ...loadConfig({}), anthropicApiKey: undefined } });
+    expect((await app.inject({ url: '/api/settings' })).json()).toMatchObject({
+      settings: { aiMonthlyLimitCents: 200 },
+    });
+    expect(
+      (
+        await app.inject({
+          method: 'PATCH',
+          url: '/api/settings',
+          payload: { aiMonthlyLimitCents: 500 },
+        })
+      ).statusCode,
+    ).toBe(200);
+    expect(getBudget(db, true).limitCents).toBe(500);
+    expect(
+      (
+        await app.inject({
+          method: 'PATCH',
+          url: '/api/settings',
+          payload: { aiMonthlyLimitCents: -1 },
+        })
+      ).statusCode,
+    ).toBe(400);
+    expect(
+      (
+        await app.inject({
+          method: 'PATCH',
+          url: '/api/settings',
+          payload: { aiOnlyOnDirectOrder: false },
+        })
+      ).statusCode,
+    ).toBe(400);
+    expect(
+      (
+        await app.inject({
+          method: 'PATCH',
+          url: '/api/settings',
+          payload: { aiDefaultModel: 'gpt' },
+        })
+      ).statusCode,
+    ).toBe(400);
+    await app.close();
+  });
+});

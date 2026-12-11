@@ -14,6 +14,7 @@ import { Platforms } from './Platforms';
 import { Proxies } from './Proxies';
 import { Reviews } from './Reviews';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
+import { SettingsPanel } from './Settings';
 import { Simulations } from './Simulations';
 import { Speculation } from './Speculation';
 import { Summaries } from './Summaries';
@@ -193,6 +194,7 @@ export function App() {
             <>
               <DataPanel onUpdated={onUpdated} />
               <JobsPanel />
+              <SettingsPanel />
             </>
           )}
           {health && !section.ready && (
