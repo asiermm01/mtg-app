@@ -143,6 +143,7 @@ describe('posible explicación', () => {
     expect(info.name).toBe('Lightning Bolt');
     expect(info.legalities.modern).toBe('legal');
     expect(run('get_price_history', { days: 7 })).toEqual([]);
+    expect(run('get_usage_trend', {})).toMatchObject({ note: expect.any(String) });
     expect(run('nada', {})).toMatchObject({ error: expect.any(String) });
   });
 

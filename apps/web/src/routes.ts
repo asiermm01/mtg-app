@@ -77,8 +77,8 @@ export const SECTIONS: Section[] = [
     mode: 'realidad',
     code: 'R7',
     label: 'Tendencias de uso',
-    description: 'Uso de cartas y arquetipos a lo largo del tiempo.',
-    ready: false,
+    description: 'Popularidad de cartas en Commander y cuota de arquetipos a lo largo del tiempo.',
+    ready: true,
   },
   {
     id: 'resumenes',

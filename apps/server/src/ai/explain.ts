@@ -1,6 +1,7 @@
 import type { Db } from '../db/connection.js';
 import { findMovers } from '../movers/service.js';
 import { dateFromDay, FINISH_CODE } from '../prices/compute.js';
+import { cardUsageSeries } from '../usage/service.js';
 import { runToolLoop, type ToolDef } from './anthropic.js';
 import {
   assertWithinBudget,
@@ -78,6 +79,12 @@ const TOOLS: ToolDef[] = [
     name: 'get_market_context',
     description:
       'Cómo se han movido en la misma ventana otras cartas de la misma edición y el mercado en general (mediana de variación), para distinguir un movimiento propio de uno general.',
+    input_schema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'get_usage_trend',
+    description:
+      'Serie de uso de la carta (APP-12): rango de popularidad en Commander según EDHREC vía Scryfall (más bajo = más popular) y datos de mazos importados a mano, con fecha y fuente.',
     input_schema: { type: 'object', properties: {} },
   },
   {
@@ -186,6 +193,15 @@ export function makeToolExecutor(db: Db, cardId: string, finish: Finish, windowD
           .slice(0, 5)
           .map((m) => ({ name: m.name, changeBasisPoints: m.changeBasisPoints })),
       };
+    }
+    if (name === 'get_usage_trend') {
+      const c = db.prepare('SELECT oracle_id FROM cards WHERE id = ?').get(cardId) as
+        | { oracle_id: string }
+        | undefined;
+      const series = c ? cardUsageSeries(db, c.oracle_id) : [];
+      return series.length
+        ? series.slice(-30)
+        : { note: 'Sin datos de uso guardados para esta carta.' };
     }
     return { error: `Herramienta desconocida: ${name}` };
   };
