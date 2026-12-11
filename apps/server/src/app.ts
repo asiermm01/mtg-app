@@ -3,6 +3,7 @@ import type { AppConfig } from './config.js';
 import type { Db } from './db/connection.js';
 import { aiRoutes } from './routes/ai.js';
 import { cardRoutes } from './routes/cards.js';
+import { chatRoutes } from './routes/chat.js';
 import { collectionRoutes } from './routes/collection.js';
 import { favoriteRoutes } from './routes/favorites.js';
 import { healthRoutes } from './routes/health.js';
@@ -42,6 +43,7 @@ export async function buildApp(deps: {
   await app.register(simulationRoutes, { db: deps.db });
   await app.register(speculationRoutes, { db: deps.db });
   await app.register(jobRoutes, { db: deps.db, config: deps.config });
+  await app.register(chatRoutes, { db: deps.db, config: deps.config, fetchImpl: deps.fetchImpl });
   await app.register(summaryRoutes, {
     db: deps.db,
     config: deps.config,
