@@ -1,6 +1,7 @@
 import { formatMoney } from '@mtg/shared';
 import { useEffect, useState } from 'react';
 import { api, type CardRecord, type FinishPrices, type NameMatch } from './api';
+import { FavoriteStars } from './FavoriteStars';
 import { PriceChart } from './PriceChart';
 
 // Buscador provisional para ver cartas y sus precios. El diseño definitivo llega en APP-05.
@@ -135,6 +136,7 @@ export function CardSearch({ refreshKey }: { refreshKey: number }) {
               </select>
             </label>
 
+            <FavoriteStars cardId={printing.id} finishes={printing.finishes ?? []} />
             {prices === null && <p className="muted">Cargando precios…</p>}
             {prices?.length === 0 && (
               <p className="muted">

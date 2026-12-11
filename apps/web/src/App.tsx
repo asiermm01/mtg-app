@@ -5,6 +5,7 @@ import { fetchHealth } from './api';
 import { CardSearch } from './CardSearch';
 import { Collection } from './Collection';
 import { DataPanel } from './DataPanel';
+import { Favorites } from './Favorites';
 import { ImportCsv } from './ImportCsv';
 import { Movers } from './Movers';
 import { Reviews } from './Reviews';
@@ -32,6 +33,7 @@ export function App() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [alertCount, setAlertCount] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousMode = useRef<Mode>(route.mode);
@@ -79,6 +81,15 @@ export function App() {
     if (window.location.hash) headingRef.current?.focus();
   }, [route.section.id]);
 
+  // Alertas de precio que se cumplen: se consultan al cambiar de sección (sin descargas).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: se recalcula en cada navegación
+  useEffect(() => {
+    fetch('/api/alerts/triggered')
+      .then((r) => (r.ok ? (r.json() as Promise<{ alerts: unknown[] }>) : { alerts: [] }))
+      .then((r) => setAlertCount(r.alerts.length))
+      .catch(() => setAlertCount(0));
+  }, [route.section.id, refreshKey]);
+
   const onUpdated = useCallback(() => setRefreshKey((k) => k + 1), []);
   const { mode, section } = route;
 
@@ -101,6 +112,11 @@ export function App() {
             </a>
           ))}
         </nav>
+        {alertCount > 0 && (
+          <a className="alert-badge" href={hrefFor('realidad', 'favoritos')}>
+            {alertCount} {alertCount === 1 ? 'alerta' : 'alertas'}
+          </a>
+        )}
         <span
           className="server-dot"
           title={health ? 'Servidor conectado' : 'Servidor sin conexión'}
@@ -157,6 +173,7 @@ export function App() {
           {health && section.id === 'importar' && <ImportCsv />}
           {health && section.id === 'revision' && <Reviews />}
           {health && section.id === 'variaciones' && <Movers />}
+          {health && section.id === 'favoritos' && <Favorites />}
           {health && section.id === 'datos' && <DataPanel onUpdated={onUpdated} />}
           {health && !section.ready && (
             <EmptyState title="En construcción">

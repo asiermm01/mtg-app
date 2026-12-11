@@ -62,7 +62,7 @@ export const SECTIONS: Section[] = [
     code: 'R5',
     label: 'Favoritos',
     description: 'Cartas que sigues, con alertas de precio.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'proxies',
