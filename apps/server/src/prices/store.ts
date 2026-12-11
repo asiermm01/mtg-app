@@ -20,7 +20,7 @@ export function loadWeights(db: Db): Record<string, number> {
   return Object.fromEntries(rows.map((r) => [r.id, r.weight]));
 }
 
-function readSetting<T>(db: Db, key: string, fallback: T): T {
+export function readSetting<T>(db: Db, key: string, fallback: T): T {
   const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key) as
     | { value: string }
     | undefined;

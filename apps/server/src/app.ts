@@ -6,6 +6,7 @@ import { collectionRoutes } from './routes/collection.js';
 import { healthRoutes } from './routes/health.js';
 import { importRoutes } from './routes/import.js';
 import { priceRoutes } from './routes/prices.js';
+import { reviewRoutes } from './routes/reviews.js';
 
 export const VERSION = '0.1.0';
 
@@ -20,5 +21,6 @@ export async function buildApp(deps: {
   await app.register(priceRoutes, { db: deps.db, config: deps.config });
   await app.register(collectionRoutes, { db: deps.db });
   await app.register(importRoutes, { db: deps.db });
+  await app.register(reviewRoutes, { db: deps.db });
   return app;
 }
