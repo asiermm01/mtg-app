@@ -110,7 +110,7 @@ export const SECTIONS: Section[] = [
     code: 'F2',
     label: 'Especulación',
     description: 'Probabilidad de subida o bajada, con el acierto histórico.',
-    ready: false,
+    ready: true,
   },
   {
     id: 'comparador',

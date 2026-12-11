@@ -1237,3 +1237,9 @@ table.compare tfoot td {
   border: 1px solid var(--border);
   border-radius: 6px;
 }
+
+.run {
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+}

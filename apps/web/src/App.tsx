@@ -13,6 +13,7 @@ import { Proxies } from './Proxies';
 import { Reviews } from './Reviews';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
 import { Simulations } from './Simulations';
+import { Speculation } from './Speculation';
 import { Summaries } from './Summaries';
 import { Trends } from './Trends';
 import { EmptyState, Skeleton } from './ui';
@@ -184,6 +185,7 @@ export function App() {
           {health && section.id === 'resumenes' && <Summaries />}
           {health && section.id === 'comparador' && <Platforms />}
           {health && section.id === 'simulaciones' && <Simulations />}
+          {health && section.id === 'especulacion' && <Speculation />}
           {health && section.id === 'datos' && <DataPanel onUpdated={onUpdated} />}
           {health && !section.ready && (
             <EmptyState title="En construcción">
