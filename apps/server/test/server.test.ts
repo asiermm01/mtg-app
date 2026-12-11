@@ -42,7 +42,7 @@ describe('migraciones', () => {
   });
 
   it('no vuelve a aplicar migraciones ya aplicadas', () => {
-    expect(runMigrations(db).applied).toHaveLength(6);
+    expect(runMigrations(db).applied).toHaveLength(7);
     expect(runMigrations(db).applied).toHaveLength(0);
   });
 
@@ -84,7 +84,7 @@ describe('GET /api/health', () => {
     const res = await app.inject({ method: 'GET', url: '/api/health' });
     expect(res.statusCode).toBe(200);
     const body = HealthResponse.parse(res.json());
-    expect(body.database).toEqual({ ok: true, migrations: 6 });
+    expect(body.database).toEqual({ ok: true, migrations: 7 });
     expect(body.aiConfigured).toBe(false);
     await app.close();
   });
