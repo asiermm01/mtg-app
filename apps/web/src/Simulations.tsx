@@ -85,6 +85,22 @@ function NewTrade({
   const [reason, setReason] = useState('');
   const [message, setMessage] = useState<string | null>(null);
 
+  // Idea traída desde el chat (APP-17): rellena el motivo.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('mtg-sim-prefill');
+      if (!raw) return;
+      localStorage.removeItem('mtg-sim-prefill');
+      const { reason: r } = JSON.parse(raw) as { reason?: string };
+      if (r) {
+        setReason(r);
+        setMessage('Motivo traído desde el chat: elige la carta y completa los datos.');
+      }
+    } catch {
+      // Sin almacenamiento disponible.
+    }
+  }, []);
+
   useEffect(() => {
     if (query.trim().length < 2 || query === picked) {
       setResults([]);

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { fetchHealth } from './api';
 import { CardSearch } from './CardSearch';
+import { Chat } from './Chat';
 import { Collection } from './Collection';
 import { DataPanel } from './DataPanel';
 import { Favorites } from './Favorites';
@@ -187,6 +188,7 @@ export function App() {
           {health && section.id === 'comparador' && <Platforms />}
           {health && section.id === 'simulaciones' && <Simulations />}
           {health && section.id === 'especulacion' && <Speculation />}
+          {health && section.id === 'chat' && <Chat />}
           {health && section.id === 'datos' && (
             <>
               <DataPanel onUpdated={onUpdated} />
