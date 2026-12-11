@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { AppConfig } from './config.js';
 import type { Db } from './db/connection.js';
+import { aiRoutes } from './routes/ai.js';
 import { cardRoutes } from './routes/cards.js';
 import { collectionRoutes } from './routes/collection.js';
 import { healthRoutes } from './routes/health.js';
@@ -15,6 +16,8 @@ export async function buildApp(deps: {
   db: Db;
   config: AppConfig;
   logger?: boolean;
+  /** Para tests: sustituye a fetch en las llamadas a la API de Claude. */
+  fetchImpl?: typeof fetch;
 }): Promise<FastifyInstance> {
   const app = Fastify({ logger: deps.logger ?? false });
   await app.register(healthRoutes, { db: deps.db, config: deps.config, version: VERSION });
@@ -24,5 +27,6 @@ export async function buildApp(deps: {
   await app.register(importRoutes, { db: deps.db });
   await app.register(reviewRoutes, { db: deps.db });
   await app.register(moverRoutes, { db: deps.db });
+  await app.register(aiRoutes, { db: deps.db, config: deps.config, fetchImpl: deps.fetchImpl });
   return app;
 }
