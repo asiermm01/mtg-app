@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ManaboxFolder } from './ManaboxFolder';
 import { EmptyState, MetricCard } from './ui';
 
 // Realidad › Importar CSV (R2, APP-07). De momento, ManaBox.
@@ -85,10 +86,11 @@ export function ImportCsv() {
 
   return (
     <div className="import">
+      <ManaboxFolder />
       <section className="panel" aria-label="Archivo">
         <p className="muted">
-          En ManaBox: Colección › menú › Exportar › CSV. Primero verás una vista previa; nada se
-          importa hasta que lo confirmes.
+          O sube el archivo a mano. En ManaBox: Colección › menú › Exportar › CSV. Primero verás una
+          vista previa; nada se importa hasta que lo confirmes.
         </p>
         <label className="field">
           Archivo CSV de ManaBox

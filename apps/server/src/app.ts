@@ -35,7 +35,7 @@ export async function buildApp(deps: {
   await app.register(cardRoutes, { db: deps.db, config: deps.config });
   await app.register(priceRoutes, { db: deps.db, config: deps.config });
   await app.register(collectionRoutes, { db: deps.db });
-  await app.register(importRoutes, { db: deps.db });
+  await app.register(importRoutes, { db: deps.db, config: deps.config });
   await app.register(reviewRoutes, { db: deps.db });
   await app.register(moverRoutes, { db: deps.db });
   await app.register(favoriteRoutes, { db: deps.db });
