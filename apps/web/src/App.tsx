@@ -14,6 +14,7 @@ import { Platforms } from './Platforms';
 import { Proxies } from './Proxies';
 import { Reviews } from './Reviews';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
+import { Sellable } from './Sellable';
 import { SettingsPanel } from './Settings';
 import { Simulations } from './Simulations';
 import { Speculation } from './Speculation';
@@ -186,6 +187,7 @@ export function App() {
           {health && section.id === 'proxies' && <Proxies />}
           {health && section.id === 'tendencias' && <Trends />}
           {health && section.id === 'resumenes' && <Summaries />}
+          {health && section.id === 'vendibles' && <Sellable />}
           {health && section.id === 'comparador' && <Platforms />}
           {health && section.id === 'simulaciones' && <Simulations />}
           {health && section.id === 'especulacion' && <Speculation />}

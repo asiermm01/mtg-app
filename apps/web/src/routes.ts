@@ -89,6 +89,14 @@ export const SECTIONS: Section[] = [
     ready: true,
   },
   {
+    id: 'vendibles',
+    mode: 'realidad',
+    code: 'R9',
+    label: 'Cartas vendibles',
+    description: 'Tus repetidas: ventas fuertes para Cardmarket y lotes de bulk.',
+    ready: true,
+  },
+  {
     id: 'datos',
     mode: 'realidad',
     code: null,

@@ -1307,7 +1307,7 @@ table.compare tfoot td {
   gap: var(--space-2);
   margin-block: var(--space-2);
 }
-.claude-handoff details summary {
+.claude-handoff summary {
   cursor: pointer;
   color: var(--muted);
 }
@@ -1342,4 +1342,117 @@ table.compare tfoot td {
   flex: none;
   width: auto;
   margin-block-start: 0.25em;
+}
+
+/* APP-24: cartas vendibles */
+.choice-warning {
+  border-color: var(--accent);
+}
+.choice-list,
+.lot-list {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+.lot-list {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+.choice-card,
+.lot-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  background: var(--surface);
+}
+.choice-card header,
+.lot-card header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+  justify-content: space-between;
+}
+.choice-card h4,
+.lot-card h4 {
+  margin: 0;
+}
+.choice-copies {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.choice-copies li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--space-1) var(--space-3);
+  align-items: start;
+  font-size: 0.85rem;
+}
+.choice-copies img,
+.choice-copies .grid-placeholder {
+  width: 72px;
+  aspect-ratio: 146 / 204;
+  border-radius: 4px;
+  grid-row: span 2;
+  overflow: hidden;
+  font-size: 0.6rem;
+}
+.copy-meta {
+  display: grid;
+  gap: 2px;
+}
+.keep-qty input {
+  width: 5rem;
+}
+.sell-hint {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.sell-hint.sell_soon {
+  color: var(--down);
+}
+.sell-hint.can_wait {
+  color: var(--up);
+}
+.listing .tag,
+table.sellable td .tag {
+  display: block;
+  margin-left: 0;
+}
+.lot-items {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0;
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.85rem;
+  max-height: 18rem;
+  overflow: auto;
+}
+.lot-items li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+.listings {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+.sell-settings {
+  margin-top: var(--space-4);
+}
+.sell-settings summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lot-card select {
+  max-width: 100%;
 }
