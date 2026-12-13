@@ -10,6 +10,11 @@ La especificación completa está en [SPEC.md](SPEC.md) y el esquema de la base 
 - Para las funciones de IA: la app de escritorio de Claude (o Claude Code) con tu plan. No hace falta clave de API: ver «Usar la IA con tu plan de Claude».
 - Opcional (modo avanzado): una clave de la API de Anthropic, de pago aparte.
 
+## Arrancar en Windows con doble clic
+
+- **Primera vez**: descarga [`scripts/windows/Instalar MTG.bat`](scripts/windows/Instalar%20MTG.bat) y ábrelo. Instala la app en `%USERPROFILE%\mtg-app` (con git si lo tienes; si no, como ZIP) y la arranca.
+- **Después**: abre `Probar MTG.bat` en la carpeta de la app. Comprueba Node.js (20 o superior), busca la última versión si la instalaste con git, instala dependencias, crea `.env` si falta y abre la app en el navegador. Para pararla, cierra la ventana.
+
 ## Arrancar
 
 ```bash
