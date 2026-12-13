@@ -8,13 +8,15 @@ import { type ImportStats, importScryfallFile } from './importer.js';
 // los datos al menos 24 horas. Los archivos de *.scryfall.io no tienen ese límite.
 const SOURCE = 'scryfall_default_cards';
 const BULK_INFO_URL = 'https://api.scryfall.com/bulk-data/default-cards';
+const BULK_LIST_URL = 'https://api.scryfall.com/bulk-data';
+const BULK_TYPE = 'default_cards';
 const MIN_HOURS_BETWEEN_SYNCS = 24;
 
 export interface BulkInfo {
   type: string;
   download_uri: string;
   updated_at: string;
-  size: number;
+  size?: number;
 }
 
 export interface SyncResult {
@@ -29,10 +31,55 @@ interface SyncStateRow {
   imported_at: string | null;
 }
 
+type RawBulk = Record<string, unknown>;
+
+/** URL de descarga de un objeto bulk_data: `download_uri`, o `permalink_uri` si Scryfall la ofrece. */
+function downloadUrlOf(o: RawBulk): string | null {
+  for (const key of ['download_uri', 'permalink_uri']) {
+    const v = o[key];
+    if (typeof v === 'string' && /^https?:\/\//.test(v)) return v;
+  }
+  return null;
+}
+
+function toInfo(o: RawBulk, url: string): BulkInfo {
+  return {
+    type: String(o.type ?? BULK_TYPE),
+    download_uri: url,
+    updated_at: typeof o.updated_at === 'string' ? o.updated_at : new Date().toISOString(),
+    size: typeof o.size === 'number' ? o.size : undefined,
+  };
+}
+
+async function getJson(url: string, fetchImpl: typeof fetch): Promise<RawBulk> {
+  const res = await fetchImpl(url, { headers: HTTP_HEADERS });
+  if (!res.ok) throw new Error(`Scryfall respondió ${res.status} al pedir ${url}`);
+  return (await res.json()) as RawBulk;
+}
+
+/**
+ * Índice del bulk data «default_cards». Primero el objeto directo; si no trae una URL de descarga
+ * válida, la lista completa de /bulk-data. Si tampoco, un error que dice qué campos llegaron.
+ */
 export async function fetchBulkInfo(fetchImpl: typeof fetch = fetch): Promise<BulkInfo> {
-  const res = await fetchImpl(BULK_INFO_URL, { headers: HTTP_HEADERS });
-  if (!res.ok) throw new Error(`Scryfall respondió ${res.status} al pedir el índice de bulk data`);
-  return (await res.json()) as BulkInfo;
+  let seen: string[] = [];
+  try {
+    const one = await getJson(BULK_INFO_URL, fetchImpl);
+    const url = one.object !== 'error' ? downloadUrlOf(one) : null;
+    if (url) return toInfo(one, url);
+    seen = Object.keys(one);
+  } catch (err) {
+    seen = [`error: ${(err as Error).message}`];
+  }
+  const list = await getJson(BULK_LIST_URL, fetchImpl);
+  const items = Array.isArray(list.data) ? (list.data as RawBulk[]) : [];
+  const entry = items.find((i) => i.type === BULK_TYPE);
+  const url = entry ? downloadUrlOf(entry) : null;
+  if (entry && url) return toInfo(entry, url);
+  throw new Error(
+    `Scryfall no ha devuelto la URL del archivo de cartas. Campos recibidos: ${seen.join(', ') || 'ninguno'}` +
+      `${entry ? `; en la lista: ${Object.keys(entry).join(', ')}` : `; la lista no tiene «${BULK_TYPE}»`}.`,
+  );
 }
 
 let running = false;

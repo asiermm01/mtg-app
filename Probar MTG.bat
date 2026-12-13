@@ -10,12 +10,26 @@ if errorlevel 1 goto sinnode
 for /f "tokens=1 delims=v." %%v in ('node -v') do set NODEMAJOR=%%v
 if %NODEMAJOR% LSS 20 goto nodeviejo
 
+if not exist ".git" goto actualizarzip
 where git >nul 2>nul
-if errorlevel 1 goto instalar
-if not exist ".git" goto instalar
+if errorlevel 1 goto actualizarzip
 echo Buscando la ultima version en GitHub...
 git pull --ff-only
 if errorlevel 1 echo Aviso: no se pudo actualizar. Sigo con la version que tienes.
+goto instalar
+
+:actualizarzip
+rem Instalada sin git: descarga la ultima version y copia el codigo sin tocar data, .env ni este archivo.
+echo Descargando la ultima version desde GitHub...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $tmp=Join-Path $env:TEMP 'mtg-app-update.zip'; Invoke-WebRequest -Uri 'https://github.com/asiermm01/mtg-app/archive/refs/heads/main.zip' -OutFile $tmp; $x=Join-Path $env:TEMP 'mtg-app-update'; if (Test-Path $x) { Remove-Item $x -Recurse -Force }; Expand-Archive $tmp -DestinationPath $x"
+if errorlevel 1 goto sinupdate
+robocopy "%TEMP%\mtg-app-update\mtg-app-main" "%~dp0." /E /XD data node_modules /XF .env "Probar MTG.bat" /NFL /NDL /NJH /NJS /NP >nul
+if errorlevel 8 goto sinupdate
+echo Codigo actualizado.
+goto instalar
+
+:sinupdate
+echo Aviso: no se pudo actualizar. Sigo con la version que tienes.
 
 :instalar
 echo Instalando o revisando dependencias. La primera vez tarda unos minutos...
