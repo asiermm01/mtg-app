@@ -1,5 +1,5 @@
 @echo off
-rem Arranca la app MTG en este ordenador (Windows). Doble clic para abrirla; cierra esta ventana para pararla.
+rem MODO DESARROLLO: arranca la app con recarga en caliente y ventana de registro. Para el uso diario usa el acceso directo "MTG".
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"

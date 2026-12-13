@@ -1,2 +1,5 @@
-# Los .bat de Windows necesitan finales de línea CRLF: se guardan tal cual.
+# Los .bat, .vbs y .ps1 de Windows necesitan finales de línea CRLF: se guardan tal cual.
 *.bat -text
+*.vbs -text
+*.ps1 -text
+*.ico binary

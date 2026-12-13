@@ -18,6 +18,10 @@ export interface AppConfig {
   anthropicApiKey: string | undefined;
   /** APP-20: carpeta sincronizada donde exporto el CSV de ManaBox (opcional; también editable en ajustes). */
   manaboxDir?: string;
+  /** Web compilada (apps/web/dist): si existe, el servidor la sirve y la app funciona con un solo proceso. */
+  webDistDir?: string;
+  /** Si se indica, el servidor se apaga solo tras estos minutos sin peticiones (modo lanzador de Windows). */
+  idleExitMinutes?: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -32,5 +36,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     dbPath: resolve(dataDir, 'mtg.db'),
     anthropicApiKey: env.ANTHROPIC_API_KEY?.trim() || undefined,
     manaboxDir: env.MANABOX_DIR?.trim() || undefined,
+    webDistDir: resolve(repoRoot, 'apps/web/dist'),
+    idleExitMinutes: env.MTG_IDLE_EXIT_MINUTES
+      ? Number(env.MTG_IDLE_EXIT_MINUTES) || undefined
+      : undefined,
   };
 }
