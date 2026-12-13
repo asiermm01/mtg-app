@@ -377,12 +377,17 @@ export function Platforms() {
   const name = (id: string) => comparison?.platforms.find((p) => p.id === id)?.name ?? id;
 
   return (
-    <div className="platforms">
+    <div className="platforms-view">
       <section className="panel" aria-label="Listas">
         <div className="actions">
           <label className="field">
             Lista
-            <select value={selected ?? ''} onChange={(e) => setSelected(Number(e.target.value))}>
+            <select
+              value={selected ?? ''}
+              onChange={(e) => setSelected(Number(e.target.value))}
+              disabled={!lists?.length}
+            >
+              {!lists?.length && <option value="">Aún no hay listas</option>}
               {(lists ?? []).map((l) => (
                 <option key={l.id} value={l.id}>
                   {l.name} ({l.items} cartas)

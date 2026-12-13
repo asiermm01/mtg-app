@@ -783,8 +783,8 @@ export function Sellable() {
       <SellSettings o={o} reload={reload} />
       <p className="hint">
         Una carta es vendible si tienes más de una unidad, sumando todas sus ediciones, acabados e
-        idiomas. Precios del {o.priceDate ?? '—'}: actualiza los precios antes si quieres datos de
-        hoy. No es asesoramiento financiero.
+        idiomas. Precios del {o.priceDate ? new Date(o.priceDate).toLocaleDateString('es-ES') : '—'}
+        : actualiza los precios antes si quieres datos de hoy. No es asesoramiento financiero.
       </p>
     </div>
   );

@@ -448,10 +448,10 @@ function ReportView({ id, a, onSaved }: { id: number; a: Assumptions; onSaved: (
         </p>
       )}
       <p className="hint">
-        Datos de sobres de MTGJSON{r.dataDate ? ` (${r.dataDate})` : ''}, licencia MIT. Simulación
-        en {s.ms} ms. Supuestos: vendo sueltas desde {eur(r.assumptions.minSaleCents)}, bulk a{' '}
-        {eur(r.assumptions.bulkCardCents)} por carta, {r.assumptions.listDiscountBp / 100} % por
-        debajo de la referencia, tarifas de Cardmarket. No es asesoramiento financiero.
+        Datos de sobres de MTGJSON{r.dataDate ? ` (${day(r.dataDate)})` : ''}, licencia MIT.
+        Simulación en {s.ms} ms. Supuestos: vendo sueltas desde {eur(r.assumptions.minSaleCents)},
+        bulk a {eur(r.assumptions.bulkCardCents)} por carta, {r.assumptions.listDiscountBp / 100} %
+        por debajo de la referencia, tarifas de Cardmarket. No es asesoramiento financiero.
       </p>
     </section>
   );
