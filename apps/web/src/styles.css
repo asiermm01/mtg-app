@@ -17,6 +17,8 @@
   --space-7: 48px;
   --radius: 8px;
   --radius-small: 6px;
+  /* Altura común de campos, desplegables y botones para que se alineen en una fila. */
+  --control-h: 38px;
   --bg: #f6f5f2;
   --surface: #ffffff;
   --surface-2: #efede8;
@@ -447,7 +449,7 @@ summary:focus-visible {
 }
 
 .warnings {
-  margin: 12px 0 0;
+  margin: 12px 0 var(--space-4);
   padding-left: 20px;
   font-size: 0.85rem;
   color: var(--muted);
@@ -707,8 +709,9 @@ th {
   grid-column: 1 / -1;
 }
 
-.field input,
-.filters input {
+.field input:not([type="radio"]):not([type="checkbox"]),
+.filters input:not([type="radio"]):not([type="checkbox"]),
+.field textarea {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -845,14 +848,15 @@ button.ghost {
   background: var(--surface-2);
 }
 
-@media (max-width: 900px) {
-  .vtable {
-    overflow-x: auto;
-  }
+/* Tabla virtual: cabecera y filas se desplazan juntas en horizontal cuando no caben. */
+.vtable {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 
-  .vrow {
-    min-width: 860px;
-  }
+.vtable > .vrow,
+.vtable > .vbody {
+  min-width: 940px;
 }
 
 .actions {
@@ -1467,4 +1471,204 @@ table.sellable td .tag {
   font-size: 0.85rem;
   max-height: 16rem;
   overflow: auto;
+}
+
+/* ---------------------------------------------------------------------------
+ * Controles de formulario coherentes (revisión de UI, 13/12/2026)
+ * Misma altura para campos, desplegables y botones; radios y casillas sin
+ * estilos de campo de texto; filas de formulario alineadas por abajo.
+ * ------------------------------------------------------------------------- */
+button,
+.button-link,
+select,
+.field input:not([type="radio"]):not([type="checkbox"]),
+.filters input:not([type="radio"]):not([type="checkbox"]) {
+  box-sizing: border-box;
+  min-height: var(--control-h);
+}
+
+button,
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  line-height: 1.2;
+}
+
+button.link,
+button.small,
+.row-actions button {
+  min-height: 0;
+}
+
+select {
+  min-width: 10rem;
+  max-width: 100%;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+}
+
+.chip {
+  white-space: nowrap;
+  gap: var(--space-2);
+  padding-block: 2px;
+}
+
+.field.segmented,
+.field.colors {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-1) var(--space-4);
+  min-inline-size: 0;
+}
+
+.field.segmented legend,
+.field.colors legend {
+  padding: 0;
+  float: left;
+  width: 100%;
+}
+
+/* Dentro de filas y rejillas, el margen del campo descuadraba los botones. */
+.actions > .field,
+.form-grid > .field,
+.filters > .field,
+.actions > form > .field,
+.alert-form > .field,
+.chat-form > .field,
+.view-switch > .field {
+  margin-bottom: 0;
+}
+
+.alert-form {
+  align-items: flex-end;
+  margin-top: var(--space-3);
+}
+
+.actions {
+  align-items: flex-end;
+}
+
+.actions .actions,
+.actions > form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: flex-end;
+  margin: 0;
+}
+
+.panel > .actions:first-child,
+.panel > .form-grid:first-child,
+.panel > .filters:first-child {
+  margin-top: 0;
+}
+
+.panel > .actions:last-child {
+  margin-bottom: 0;
+}
+
+.actions > .message {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.form-grid > .actions,
+.filters > .actions {
+  margin: 0;
+}
+
+/* Grupos de casillas o radios: dos columnas para que no se partan. */
+.form-grid > .field.segmented,
+.filters > .field.segmented,
+.filters > .field.colors {
+  grid-column: span 2;
+}
+
+.field.colors {
+  column-gap: var(--space-3);
+}
+
+/* Sin hueco de más arriba en un panel que empieza por texto o un aviso. */
+.panel > :first-child {
+  margin-top: 0;
+}
+
+.claude-handoff .actions {
+  margin: 0;
+}
+
+.claude-handoff p {
+  margin: 0;
+}
+
+/* Botones de acción: nunca en dos líneas. */
+button.small,
+td button,
+.row-actions button,
+.view-switch button {
+  white-space: nowrap;
+}
+
+/* Una celda de tabla con display:flex deja de ser celda (la fila resaltada no la cubría). */
+td.row-actions {
+  display: table-cell;
+  white-space: nowrap;
+  text-align: right;
+}
+
+td.row-actions > * + * {
+  margin-left: var(--space-1);
+}
+
+.view-switch {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.view-switch > .field {
+  margin-bottom: 0;
+}
+
+.panel > .view-switch:first-child {
+  margin-top: 0;
+}
+
+/* Un texto solo para lectores de pantalla (position: absolute) se escapaba del
+ * contenedor con desplazamiento y ensanchaba la página: lo contenemos. */
+.table-scroll,
+.vtable,
+.mover-col {
+  position: relative;
+}
+
+/* Un botón dentro de una rejilla de campos no se estira a toda la columna. */
+.form-grid > button,
+.filters > button,
+.form-grid > .button-link {
+  justify-self: start;
+}
+
+.panel > .message {
+  margin-bottom: var(--space-3);
+}
+
+.grid-card strong {
+  overflow-wrap: anywhere;
+}
+
+.actions > .muted {
+  align-self: center;
 }

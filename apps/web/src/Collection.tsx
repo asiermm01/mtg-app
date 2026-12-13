@@ -400,6 +400,7 @@ function AddCard({ onAdded }: { onAdded: () => void }) {
 
 export function Collection() {
   const [data, setData] = useState<CollectionResponse | null>(null);
+  const [gridLimit, setGridLimit] = useState(60);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<'tabla' | 'cuadricula'>('tabla');
   const [editing, setEditing] = useState<CollectionItem | null>(null);
@@ -604,7 +605,7 @@ export function Collection() {
         )}
         {data && data.items.length > 0 && view === 'cuadricula' && (
           <ul className="card-grid">
-            {data.items.slice(0, 300).map((item) => (
+            {data.items.slice(0, gridLimit).map((item) => (
               <li key={item.id} className="grid-card">
                 {item.imageSmall ? (
                   <img src={item.imageSmall} alt="" width={146} height={204} loading="lazy" />
@@ -620,8 +621,15 @@ export function Collection() {
             ))}
           </ul>
         )}
-        {data && view === 'cuadricula' && data.items.length > 300 && (
-          <p className="muted">Se muestran las 300 primeras; usa los filtros para ver otras.</p>
+        {data && view === 'cuadricula' && data.items.length > gridLimit && (
+          <div className="actions">
+            <button type="button" className="ghost" onClick={() => setGridLimit((n) => n + 60)}>
+              Ver 60 más
+            </button>
+            <span className="muted">
+              {gridLimit} de {data.items.length} cartas
+            </span>
+          </div>
         )}
       </section>
       {editing && <EditItem item={editing} onClose={() => setEditing(null)} onSaved={load} />}
