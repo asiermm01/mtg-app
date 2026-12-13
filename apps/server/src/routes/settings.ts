@@ -8,6 +8,10 @@ const EDITABLE: Record<string, (v: unknown) => boolean> = {
   aiMode: (v) => v === 'claude' || v === 'api',
   aiDefaultModel: (v) => typeof v === 'string' && v in MODEL_PRICING,
   highlightAbsChangeCents: (v) => Number.isInteger(v) && (v as number) >= 0,
+  sellStrongMinCents: (v) => Number.isInteger(v) && (v as number) >= 50 && (v as number) <= 100_000,
+  sellListDiscountBp: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 5000,
+  sellBulkLotPctBp: (v) => Number.isInteger(v) && (v as number) >= 500 && (v as number) <= 10_000,
+  sellBulkLotSize: (v) => Number.isInteger(v) && (v as number) >= 5 && (v as number) <= 500,
   priceMinCents: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100_000,
 };
 

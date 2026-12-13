@@ -13,6 +13,14 @@ export const DEFAULT_SETTINGS = {
   highlightAbsChangeCents: 100,
   /** D8: solo se guardan precios de cartas cuyo precio de Cardmarket llegue a este mínimo (céntimos). */
   priceMinCents: 100,
+  /** APP-24: una copia repetida es «venta fuerte» desde este precio (céntimos); por debajo es bulk. */
+  sellStrongMinCents: 300,
+  /** APP-24: precio sugerido de publicación, este porcentaje por debajo del de referencia (puntos básicos). */
+  sellListDiscountBp: 300,
+  /** APP-24: precio sugerido de un lote de bulk como porcentaje de su valor de referencia (puntos básicos). */
+  sellBulkLotPctBp: 5000,
+  /** APP-24: tamaño objetivo de los lotes de bulk (unidades). */
+  sellBulkLotSize: 25,
   /** D1: precio de referencia y precio orientativo que se muestran siempre juntos. */
   priceViews: ['cardmarket', 'platform_avg'] as const,
 } as const;
