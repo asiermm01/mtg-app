@@ -33,9 +33,12 @@ interface SyncStateRow {
 
 type RawBulk = Record<string, unknown>;
 
-/** URL de descarga de un objeto bulk_data: `download_uri`, o `permalink_uri` si Scryfall la ofrece. */
+/**
+ * URL de descarga de un objeto bulk_data. Scryfall publicaba `download_uri` (array JSON); en 2026
+ * lo cambió por `jsonl_download_uri` (JSON Lines). El importador lee los dos formatos.
+ */
 function downloadUrlOf(o: RawBulk): string | null {
-  for (const key of ['download_uri', 'permalink_uri']) {
+  for (const key of ['download_uri', 'jsonl_download_uri', 'permalink_uri']) {
     const v = o[key];
     if (typeof v === 'string' && /^https?:\/\//.test(v)) return v;
   }

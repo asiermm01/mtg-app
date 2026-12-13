@@ -281,6 +281,48 @@ describe('índice de Scryfall', () => {
     expect(viaList.download_uri).toBe('https://data.scryfall.io/default.json');
   });
 
+  it('acepta jsonl_download_uri (formato de Scryfall desde 2026) e importa JSON Lines, con o sin gzip', async () => {
+    const { readFileSync, mkdtempSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { gzipSync } = await import('node:zlib');
+    // Los campos exactos que devolvió Scryfall el 13/12/2026.
+    const bulk = {
+      object: 'bulk_data',
+      id: 'e2ef41e3-5778-4bc2-af3f-78eca4dd9c23',
+      type: 'default_cards',
+      updated_at: '2026-12-13T10:00:00Z',
+      uri: 'https://api.scryfall.com/bulk-data/e2ef41e3-5778-4bc2-af3f-78eca4dd9c23',
+      name: 'Default Cards',
+      description: '…',
+      jsonl_download_uri: 'https://data.scryfall.io/default-cards/default-cards-20261213.jsonl',
+      compressed_size: 1,
+    };
+    const cards = JSON.parse(readFileSync(FIXTURE, 'utf8')) as unknown[];
+    const jsonl = `${cards.map((c) => JSON.stringify(c)).join('\n')}\n`;
+    for (const body of [Buffer.from(jsonl), gzipSync(Buffer.from(jsonl))]) {
+      const dataDir = mkdtempSync(join(tmpdir(), 'mtg-'));
+      const fakeFetch = (async (url: string | URL) =>
+        String(url).includes('api.scryfall.com')
+          ? Response.json(bulk)
+          : new Response(body)) as typeof fetch;
+      const local = openDatabase(':memory:');
+      runMigrations(local);
+      const r = await syncCatalog({ db: local, dataDir, fetchImpl: fakeFetch });
+      expect(r.status).toBe('imported');
+      expect(getCatalogStatus(local).cards).toBe(25);
+      local.close();
+    }
+    // Una línea rota da un error con su número.
+    const dir = mkdtempSync(join(tmpdir(), 'mtg-'));
+    const bad = join(dir, 'bad.jsonl');
+    writeFileSync(bad, `${JSON.stringify(cards[0])}\n{roto\n`);
+    const local = openDatabase(':memory:');
+    runMigrations(local);
+    await expect(importScryfallFile(local, bad)).rejects.toThrow(/Línea 2/);
+    local.close();
+  });
+
   it('sin URL en ningún sitio, el error dice qué llegó (no «Failed to parse URL from undefined»)', async () => {
     await expect(
       fetchBulkInfo(

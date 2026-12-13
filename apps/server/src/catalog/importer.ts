@@ -1,4 +1,7 @@
-import { createReadStream } from 'node:fs';
+import { closeSync, createReadStream, openSync, readSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+import type { Readable } from 'node:stream';
+import { createGunzip } from 'node:zlib';
 import { streamArray } from 'stream-json/streamers/stream-array.js';
 import type { Db } from '../db/connection.js';
 import { recordEdhrecRanks } from '../usage/service.js';
@@ -55,8 +58,68 @@ interface NameEntry {
   english: boolean;
 }
 
+/** Primeros bytes del archivo, para saber si viene comprimido y en qué formato. */
+function peek(filePath: string, n = 64): Buffer {
+  const fd = openSync(filePath, 'r');
+  try {
+    const buf = Buffer.alloc(n);
+    const read = readSync(fd, buf, 0, n, 0);
+    return buf.subarray(0, read);
+  } finally {
+    closeSync(fd);
+  }
+}
+
 /**
- * Importa un archivo de bulk data de Scryfall (un array JSON) leyéndolo en streaming,
+ * Cartas de un archivo de Scryfall en streaming. Admite los dos formatos que publica:
+ * un array JSON («[{…},{…}]») o JSON Lines (una carta por línea, `jsonl_download_uri`),
+ * con o sin compresión gzip.
+ */
+export async function* readScryfallCards(filePath: string): AsyncGenerator<ScryfallCard> {
+  const head = peek(filePath);
+  const gzip = head[0] === 0x1f && head[1] === 0x8b;
+  const open = (): Readable => {
+    const raw = createReadStream(filePath);
+    return gzip ? raw.pipe(createGunzip()) : raw;
+  };
+  let first = gzip
+    ? ''
+    : (head
+        .toString('utf8')
+        .replace(/^\uFEFF/, '')
+        .trimStart()[0] ?? '');
+  if (gzip) {
+    // Mira el primer carácter del contenido descomprimido.
+    for await (const chunk of open()) {
+      first =
+        (chunk as Buffer)
+          .toString('utf8')
+          .replace(/^\uFEFF/, '')
+          .trimStart()[0] ?? '';
+      if (first) break;
+    }
+  }
+  if (first === '[') {
+    const stream = open().pipe(streamArray.withParserAsStream());
+    for await (const item of stream as AsyncIterable<{ value: ScryfallCard }>) yield item.value;
+    return;
+  }
+  const lines = createInterface({ input: open(), crlfDelay: Number.POSITIVE_INFINITY });
+  let n = 0;
+  for await (const line of lines) {
+    n++;
+    const t = line.trim().replace(/,$/, '');
+    if (!t || t === '[' || t === ']') continue;
+    try {
+      yield JSON.parse(t) as ScryfallCard;
+    } catch {
+      throw new Error(`Línea ${n} del archivo de Scryfall no es JSON válido`);
+    }
+  }
+}
+
+/**
+ * Importa un archivo de bulk data de Scryfall (array JSON o JSON Lines) leyéndolo en streaming,
  * para no cargar en memoria cientos de MB.
  */
 export async function importScryfallFile(
@@ -84,10 +147,8 @@ export async function importScryfallFile(
   let imported = 0;
   let skipped = 0;
 
-  const stream = createReadStream(filePath).pipe(streamArray.withParserAsStream());
-  for await (const item of stream as AsyncIterable<{ value: ScryfallCard }>) {
+  for await (const card of readScryfallCards(filePath)) {
     read++;
-    const card = item.value;
     const row = mapCard(card, now);
     if (!row) {
       skipped++;
