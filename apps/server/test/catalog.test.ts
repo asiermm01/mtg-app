@@ -4,7 +4,7 @@ import { buildApp } from '../src/app.js';
 import { importScryfallFile } from '../src/catalog/importer.js';
 import { normalizeName } from '../src/catalog/normalize.js';
 import { getCardBySetNumber, getPrintings, searchCardNames } from '../src/catalog/search.js';
-import { getCatalogStatus, syncCatalog } from '../src/catalog/sync.js';
+import { fetchBulkInfo, getCatalogStatus, syncCatalog } from '../src/catalog/sync.js';
 import { loadConfig } from '../src/config.js';
 import { type Db, openDatabase } from '../src/db/connection.js';
 import { runMigrations } from '../src/db/migrate.js';
@@ -222,6 +222,74 @@ describe('sincronización con Scryfall', () => {
     expect(forced.status).toBe('imported');
     expect(calls.filter((c) => c.includes('data.scryfall.io'))).toHaveLength(2);
     local.close();
+  });
+});
+
+describe('índice de Scryfall', () => {
+  const respond = (routes: Record<string, unknown>) =>
+    (async (url: string | URL) => {
+      const body = routes[String(url)];
+      return body === undefined ? new Response('no', { status: 404 }) : Response.json(body);
+    }) as typeof fetch;
+
+  it('usa download_uri del objeto directo', async () => {
+    const info = await fetchBulkInfo(
+      respond({
+        'https://api.scryfall.com/bulk-data/default-cards': {
+          object: 'bulk_data',
+          type: 'default_cards',
+          download_uri: 'https://data.scryfall.io/default-cards/a.json',
+          updated_at: '2026-12-13T10:00:00Z',
+        },
+      }),
+    );
+    expect(info.download_uri).toBe('https://data.scryfall.io/default-cards/a.json');
+  });
+
+  it('si falta download_uri, usa permalink_uri o la lista de /bulk-data', async () => {
+    expect(
+      (
+        await fetchBulkInfo(
+          respond({
+            'https://api.scryfall.com/bulk-data/default-cards': {
+              type: 'default_cards',
+              permalink_uri: 'https://api.scryfall.com/bulk-data/default-cards/download',
+            },
+          }),
+        )
+      ).download_uri,
+    ).toBe('https://api.scryfall.com/bulk-data/default-cards/download');
+    const viaList = await fetchBulkInfo(
+      respond({
+        'https://api.scryfall.com/bulk-data/default-cards': {
+          object: 'bulk_data',
+          type: 'default_cards',
+        },
+        'https://api.scryfall.com/bulk-data': {
+          object: 'list',
+          data: [
+            { type: 'oracle_cards', download_uri: 'https://data.scryfall.io/oracle.json' },
+            {
+              type: 'default_cards',
+              download_uri: 'https://data.scryfall.io/default.json',
+              updated_at: 'x',
+            },
+          ],
+        },
+      }),
+    );
+    expect(viaList.download_uri).toBe('https://data.scryfall.io/default.json');
+  });
+
+  it('sin URL en ningún sitio, el error dice qué llegó (no «Failed to parse URL from undefined»)', async () => {
+    await expect(
+      fetchBulkInfo(
+        respond({
+          'https://api.scryfall.com/bulk-data/default-cards': { object: 'bulk_data', uri: 'x' },
+          'https://api.scryfall.com/bulk-data': { object: 'list', data: [] },
+        }),
+      ),
+    ).rejects.toThrow(/Campos recibidos: object, uri; la lista no tiene «default_cards»/);
   });
 });
 
