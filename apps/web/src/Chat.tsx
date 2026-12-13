@@ -1,5 +1,12 @@
 import { formatMoney } from '@mtg/shared';
 import { type FormEvent, useCallback, useEffect, useState } from 'react';
+import {
+  type AiMode,
+  ClaudeHandoff,
+  chatInstruction,
+  scenarioInstruction,
+  useAiMode,
+} from './claude';
 import { postStream } from './sse';
 import { EmptyState } from './ui';
 
@@ -243,9 +250,11 @@ function ChatPanel({
 function ScenarioPanel({
   estimate,
   refreshEstimate,
+  mode,
 }: {
   estimate: Estimate | null;
   refreshEstimate: () => void;
+  mode: AiMode;
 }) {
   const [text, setText] = useState('');
   const [list, setList] = useState<Array<{ id: number; input: string }>>([]);
@@ -289,6 +298,13 @@ function ScenarioPanel({
   const open = async (id: number) =>
     setScenario((await json<{ scenario: Scenario }>(`/api/scenarios/${id}`)).scenario);
 
+  const openLatest = async () => {
+    const r = await json<{ scenarios: Array<{ id: number; input: string }> }>('/api/scenarios');
+    setList(r.scenarios);
+    if (r.scenarios[0]) await open(r.scenarios[0].id);
+    else setMessage('Aún no hay escenarios guardados.');
+  };
+
   const toPredictions = async () => {
     if (!scenario) return;
     const r = await json<{ created: number }>(`/api/scenarios/${scenario.id}/predictions`, {
@@ -314,12 +330,14 @@ function ScenarioPanel({
           />
         </label>
         <div className="actions">
-          <button
-            type="submit"
-            disabled={!text.trim() || progress !== null || !estimate?.configured}
-          >
-            {progress ? 'Analizando…' : 'Analizar escenario'}
-          </button>
+          {mode === 'api' && (
+            <button
+              type="submit"
+              disabled={!text.trim() || progress !== null || !estimate?.configured}
+            >
+              {progress ? 'Analizando…' : 'Analizar escenario'}
+            </button>
+          )}
           {list.length > 0 && (
             <label className="field">
               Escenarios guardados
@@ -338,7 +356,16 @@ function ScenarioPanel({
           )}
         </div>
       </form>
-      <EstimateLine e={estimate} kind="scenario" />
+      {mode === 'claude' ? (
+        <ClaudeHandoff
+          instruction={scenarioInstruction(text)}
+          label="Analizar escenario en Claude"
+          onRefresh={openLatest}
+          refreshLabel="Ya está: ver el último escenario"
+        />
+      ) : (
+        <EstimateLine e={estimate} kind="scenario" />
+      )}
       {progress && <p className="hint">Usando: {progress.length ? progress.join(', ') : '…'}</p>}
       {message && (
         <p className="message" role="status">
@@ -412,14 +439,39 @@ function ScenarioPanel({
   );
 }
 
+function ClaudeChatPanel() {
+  const [text, setText] = useState('');
+  return (
+    <section className="panel" aria-label="Chat en Claude">
+      <p>
+        Conversa directamente en la app de Claude: con el conector mtg-app consulta tu colección,
+        precios, variaciones y simulaciones, y puede guardar escenarios, predicciones o simulaciones
+        cuando se lo pidas.
+      </p>
+      <label className="field">
+        Pregunta (opcional)
+        <textarea
+          rows={3}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="p. ej. ¿Qué cartas de mi colección han subido más este mes y cuáles vendería?"
+        />
+      </label>
+      <ClaudeHandoff instruction={chatInstruction(text)} label="Preguntar en Claude" />
+    </section>
+  );
+}
+
 export function Chat() {
+  const mode = useAiMode();
   const [tab, setTab] = useState<'chat' | 'scenarios'>('chat');
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   const refreshEstimate = useCallback(() => {
+    if (mode !== 'api') return;
     json<Estimate>('/api/chat/estimate')
       .then(setEstimate)
       .catch(() => setEstimate(null));
-  }, []);
+  }, [mode]);
   useEffect(() => {
     refreshEstimate();
   }, [refreshEstimate]);
@@ -438,10 +490,14 @@ export function Chat() {
           Escenarios
         </button>
       </div>
-      {tab === 'chat' ? (
-        <ChatPanel estimate={estimate} refreshEstimate={refreshEstimate} />
+      {mode === null ? null : tab === 'chat' ? (
+        mode === 'claude' ? (
+          <ClaudeChatPanel />
+        ) : (
+          <ChatPanel estimate={estimate} refreshEstimate={refreshEstimate} />
+        )
       ) : (
-        <ScenarioPanel estimate={estimate} refreshEstimate={refreshEstimate} />
+        <ScenarioPanel estimate={estimate} refreshEstimate={refreshEstimate} mode={mode} />
       )}
       <p className="hint">Análisis con incertidumbre, no asesoramiento financiero.</p>
     </div>

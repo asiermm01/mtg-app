@@ -5,6 +5,7 @@ import type { Db } from '../db/connection.js';
 // Ajustes editables desde la app. Solo una lista cerrada de claves con validación.
 const EDITABLE: Record<string, (v: unknown) => boolean> = {
   aiMonthlyLimitCents: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100_000,
+  aiMode: (v) => v === 'claude' || v === 'api',
   aiDefaultModel: (v) => typeof v === 'string' && v in MODEL_PRICING,
   highlightAbsChangeCents: (v) => Number.isInteger(v) && (v as number) >= 0,
   priceMinCents: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100_000,

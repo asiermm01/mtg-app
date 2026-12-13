@@ -1300,3 +1300,46 @@ table.compare tfoot td {
 .scenario {
   margin-top: var(--space-4);
 }
+
+/* APP-19: puente hacia la app de Claude */
+.claude-handoff {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+.claude-handoff details summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.claude-handoff .instruction {
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+  max-height: 16rem;
+  overflow: auto;
+}
+.ai-mode {
+  border: 0;
+  padding: 0;
+  margin-block-end: var(--space-3);
+  display: grid;
+  gap: var(--space-1);
+}
+.ai-mode legend {
+  font-weight: 600;
+  margin-block-end: var(--space-1);
+}
+.ai-mode label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  max-width: 70ch;
+}
+.ai-mode input[type="radio"] {
+  flex: none;
+  width: auto;
+  margin-block-start: 0.25em;
+}
