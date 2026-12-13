@@ -55,6 +55,14 @@ export function App() {
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }, []);
 
+  // Latido: con el lanzador de Windows, el servidor se apaga solo cuando la ventana lleva un rato cerrada.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      fetch('/api/health').catch(() => undefined);
+    }, 60_000);
+    return () => clearInterval(timer);
+  }, []);
+
   useEffect(() => {
     document.documentElement.dataset.mode = route.mode;
     document.title = `${route.section.label} · ${MODE_LABEL[route.mode]} · MTG`;

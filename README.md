@@ -10,10 +10,14 @@ La especificación completa está en [SPEC.md](SPEC.md) y el esquema de la base 
 - Para las funciones de IA: la app de escritorio de Claude (o Claude Code) con tu plan. No hace falta clave de API: ver «Usar la IA con tu plan de Claude».
 - Opcional (modo avanzado): una clave de la API de Anthropic, de pago aparte.
 
-## Arrancar en Windows con doble clic
+## Usar la app en Windows (acceso directo y barra de tareas)
 
-- **Primera vez**: descarga [`scripts/windows/Instalar MTG.bat`](scripts/windows/Instalar%20MTG.bat) y ábrelo. Instala la app en `%USERPROFILE%\mtg-app` (con git si lo tienes; si no, como ZIP) y la arranca.
-- **Después**: abre `Probar MTG.bat` en la carpeta de la app. Comprueba Node.js (20 o superior), busca la última versión si la instalaste con git, instala dependencias, crea `.env` si falta y abre la app en el navegador. Para pararla, cierra la ventana.
+- **Primera vez**: descarga [`scripts/windows/Instalar MTG.bat`](scripts/windows/Instalar%20MTG.bat) y ábrelo. Instala la app en `%USERPROFILE%\mtg-app`, la compila, crea el acceso directo **MTG** en el escritorio y en el menú Inicio, y la abre.
+- **Barra de tareas**: menú Inicio › busca «MTG» › clic derecho › «Anclar a la barra de tareas». Windows no deja que un programa se ancle solo.
+- **Uso diario**: el acceso directo **MTG**. Arranca el servidor oculto (sin ventana negra) si no está en marcha y abre la app en una ventana propia de Edge o Chrome. Al cerrar la ventana, el servidor se apaga solo a los 15 minutos.
+- **Actualizar**: `Actualizar MTG.bat`, en la carpeta de la app. Descarga la última versión, instala dependencias, compila y rehace los accesos directos.
+- **Desarrollo**: `Probar MTG.bat` arranca el modo desarrollo (recarga en caliente y registro visible en la ventana). No hace falta para el uso diario.
+- Si algo falla al abrir, el registro está en `data/servidor.log`.
 
 ## Arrancar
 

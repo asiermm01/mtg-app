@@ -20,7 +20,21 @@ if (cardCount === 0) {
   );
 }
 
-const app = await buildApp({ db, config, logger: true });
+// En modo app (lanzador de Windows) solo se registran avisos y errores, para no llenar data/servidor.log.
+const app = await buildApp({
+  db,
+  config,
+  logger: process.env.NODE_ENV === 'production' ? { level: 'warn' } : true,
+});
+
+// Modo lanzador de Windows: el servidor corre oculto y se apaga solo cuando la ventana lleva un rato
+// cerrada (la web avisa cada minuto mientras está abierta).
+let lastRequest = Date.now();
+if (config.idleExitMinutes) {
+  app.addHook('onRequest', async () => {
+    lastRequest = Date.now();
+  });
+}
 
 // Solo escucha en localhost: la app es de uso local (SPEC.md, sección 1).
 await app.listen({ port: config.port, host: '127.0.0.1' });
@@ -36,3 +50,13 @@ const shutdown = async () => {
 };
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
+
+if (config.idleExitMinutes) {
+  const idleMs = config.idleExitMinutes * 60_000;
+  setInterval(() => {
+    if (Date.now() - lastRequest > idleMs) {
+      app.log.warn(`Sin uso en ${config.idleExitMinutes} min: se apaga el servidor`);
+      void shutdown();
+    }
+  }, 30_000).unref();
+}
