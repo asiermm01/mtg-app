@@ -17,6 +17,54 @@ export interface DownloadResult {
   error?: string;
 }
 
+/**
+ * Explica un fallo de red de fetch. Node solo dice «fetch failed»; la causa real (DNS, conexión
+ * rechazada o cortada, certificado, tiempo agotado) va en `err.cause`.
+ */
+export function describeFetchError(err: unknown, url: string): string {
+  const e = err as {
+    message?: string;
+    cause?: { code?: string; message?: string; cause?: { code?: string } };
+  };
+  const code = e.cause?.code ?? e.cause?.cause?.code;
+  const host = (() => {
+    try {
+      return new URL(url).host;
+    } catch {
+      return url;
+    }
+  })();
+  const hints: Record<string, string> = {
+    ENOTFOUND: 'no se encuentra el servidor (DNS)',
+    EAI_AGAIN: 'fallo temporal de DNS',
+    ECONNREFUSED: 'el servidor rechaza la conexión',
+    ECONNRESET: 'la conexión se cortó',
+    ETIMEDOUT: 'tiempo de conexión agotado',
+    UND_ERR_CONNECT_TIMEOUT: 'tiempo de conexión agotado',
+    UND_ERR_SOCKET: 'la conexión se cortó durante la descarga',
+    UND_ERR_HEADERS_TIMEOUT: 'el servidor tardó demasiado en responder',
+    UND_ERR_BODY_TIMEOUT: 'la descarga se quedó parada',
+    CERT_HAS_EXPIRED: 'certificado caducado',
+    UNABLE_TO_VERIFY_LEAF_SIGNATURE: 'no se puede verificar el certificado (¿antivirus o proxy?)',
+    SELF_SIGNED_CERT_IN_CHAIN: 'certificado no fiable en la cadena (¿antivirus o proxy?)',
+  };
+  const why = (code && hints[code]) || e.cause?.message || e.message || 'error de red';
+  return `no se pudo conectar con ${host}: ${why}${code ? ` [${code}]` : ''}`;
+}
+
+/** fetch con un reintento tras 2 s si falla la red (no si el servidor responde con error). */
+async function fetchWithRetry(url: string, fetchImpl: typeof fetch): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetchImpl(url, { headers: HTTP_HEADERS });
+    } catch (err) {
+      if (attempt >= 2) throw new Error(describeFetchError(err, url), { cause: err });
+      // Espera solo con la red real (en los tests fetch es simulado).
+      if (fetchImpl === globalThis.fetch) await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+}
+
 /** Descarga una URL a un archivo, escribiendo primero en un temporal para no dejar archivos a medias. */
 export async function downloadFile(
   url: string,
@@ -24,7 +72,7 @@ export async function downloadFile(
   fetchImpl: typeof fetch = fetch,
 ): Promise<void> {
   mkdirSync(dirname(target), { recursive: true });
-  const res = await fetchImpl(url, { headers: HTTP_HEADERS });
+  const res = await fetchWithRetry(url, fetchImpl);
   if (!res.ok || !res.body) throw new Error(`Descarga fallida (${res.status}): ${url}`);
   const tmp = `${target}.part`;
   try {
@@ -35,7 +83,7 @@ export async function downloadFile(
     renameSync(tmp, target);
   } catch (err) {
     rmSync(tmp, { force: true });
-    throw err;
+    throw new Error(`descarga interrumpida: ${describeFetchError(err, url)}`, { cause: err });
   }
 }
 
