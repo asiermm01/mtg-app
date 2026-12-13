@@ -1,0 +1,2 @@
+# Los .bat de Windows necesitan finales de línea CRLF: se guardan tal cual.
+*.bat -text
