@@ -2,6 +2,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Db } from '../db/connection.js';
 import { downloadFile, HTTP_HEADERS } from '../net/http.js';
+import { withBlockHint } from '../net/sources.js';
 import { type ImportStats, importScryfallFile } from './importer.js';
 
 // Scryfall pide entre 50 y 100 ms entre peticiones a api.scryfall.com y guardar en caché
@@ -101,7 +102,11 @@ export function lastCatalogSync() {
 export function recordCatalogResult(result: SyncResult | Error): void {
   lastResult =
     result instanceof Error
-      ? { at: new Date().toISOString(), status: 'error', message: result.message }
+      ? {
+          at: new Date().toISOString(),
+          status: 'error',
+          message: withBlockHint([result.message]).join(' '),
+        }
       : { at: new Date().toISOString(), status: result.status };
 }
 
