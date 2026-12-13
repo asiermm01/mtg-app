@@ -137,6 +137,14 @@ export const SECTIONS: Section[] = [
     description: 'Pregunta por nichos y simula escenarios. Solo por orden tuya.',
     ready: true,
   },
+  {
+    id: 'cajas',
+    mode: 'ficcion',
+    code: 'F5',
+    label: 'Cajas de sobres',
+    description: 'Cuánto vale abrir una caja: valor esperado, simulación y ranking.',
+    ready: true,
+  },
 ];
 
 export const DEFAULT_SECTION: Record<Mode, string> = {

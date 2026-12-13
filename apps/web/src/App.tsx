@@ -14,6 +14,7 @@ import { Platforms } from './Platforms';
 import { Proxies } from './Proxies';
 import { Reviews } from './Reviews';
 import { hrefFor, type Mode, parseHash, sectionsOf } from './routes';
+import { Sealed } from './Sealed';
 import { Sellable } from './Sellable';
 import { SettingsPanel } from './Settings';
 import { Simulations } from './Simulations';
@@ -192,6 +193,7 @@ export function App() {
           {health && section.id === 'simulaciones' && <Simulations />}
           {health && section.id === 'especulacion' && <Speculation />}
           {health && section.id === 'chat' && <Chat />}
+          {health && section.id === 'cajas' && <Sealed />}
           {health && section.id === 'datos' && (
             <>
               <DataPanel onUpdated={onUpdated} />
