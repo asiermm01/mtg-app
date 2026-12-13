@@ -212,7 +212,12 @@ Frecuencia: el rango de Scryfall se guarda cada vez que pulso «Actualizar catá
 
 ## 7. IA
 
-- Llamadas solo desde el servidor, con la clave en `.env`. Sin clave, la app funciona entera salvo las funciones de IA.
+- **Modo por defecto: «claude» (APP-19).** La IA la ejecuta la app de Claude del usuario con su plan, sin coste extra, a través del conector MCP local `mtg-app` (stdio, `apps/server/src/mcp`). Los botones de IA copian una instrucción lista para pegar; Claude lee los datos y guarda el resultado con herramientas validadas. El conector abre la misma base de datos (WAL, `busy_timeout` 5 s) y no registra nada en `ai_usage`.
+  - Lectura: `search_cards`, `get_card`, `get_collection`, `get_movers`, `get_trends`, `get_simulations`, `get_platform_fees`, `net_for_sale`, `get_summaries`, `search_scryfall` (marcadas como solo lectura).
+  - Escritura: `save_explanation` (sin evidencia la hipótesis baja a «posible»), `save_scenario` (descarta cartas sin evidencia o fuera del catálogo), `create_simulation` (inmutable), `save_prediction` (origen `chat`, precio de partida guardado; sin precio se rechaza), `save_summary_analysis` (recomendaciones → predicciones; cifras no verificadas marcadas).
+  - Las instrucciones del servidor repiten las reglas: datos frente a opinión con fiabilidad, enfoque en costear el hobby, cartas de 1 € o más, sin asesoramiento financiero, guardar solo si el usuario lo pide.
+  - Instalación: `npm run mcp:config` (README).
+- **Modo avanzado: «api»** (Ajustes › Cómo se usa la IA). Llamadas solo desde el servidor, con la clave en `.env`. Sin clave, la app funciona entera salvo estas funciones.
 - **Solo por orden directa (D3)**: explicaciones (APP-09), análisis de resúmenes (APP-13), escenarios y chat (APP-17). Ningún trabajo programado llama a la IA.
 - Antes de cada llamada se muestra el coste estimado; al superar el límite mensual (2 € por defecto) las llamadas se bloquean hasta que lo suba.
 - Modelo por defecto: el más ligero (Haiku) en todas las funciones. Se puede elegir uno superior en cada petición concreta.
@@ -261,6 +266,7 @@ Planificador propio en el servidor (`apps/server/src/jobs/scheduler.ts`): al arr
 
 - 0.1 (10/12/2026): primera versión (APP-01).
 - 0.2 (10/12/2026): decisiones D1–D7 aprobadas; IA solo por orden directa.
+- 2.2 (13/12/2026): APP-19. Conector MCP local `mtg-app` (sección 7) y ajuste `aiMode` (`claude` por defecto, `api` opcional). En modo Claude, Mayores variaciones, Resúmenes, Chat y Escenarios muestran «… en Claude», que copia la instrucción, y «Ya está: ver resultado». `npm run mcp:config` imprime la configuración de la app de escritorio de Claude y el comando de Claude Code.
 - 2.1 (11/12/2026): Ajustes editables en Realidad › Datos y ajustes (`GET/PATCH /api/settings`, lista cerrada): límite mensual de IA (D3), modelo, umbral de resaltado (D7) y precio mínimo guardado (D8). `aiOnlyOnDirectOrder` no se puede cambiar.
 - 2.0 (11/12/2026): APP-17. Chat y escenarios (F4), solo por orden directa con coste previo y límite D3. Chat en streaming (SSE) con herramientas: colección, precios e historial por nombre, simulaciones y acierto de predicciones, y búsqueda en la API de Scryfall (cabeceras propias, pausa de 120 ms, como mucho 2 páginas). Conversaciones guardadas en `chat_threads` y `chat_messages` con las herramientas usadas y su coste; botón para llevar una idea a una simulación. Escenarios: el modelo traduce el texto a búsquedas de Scryfall, cruza con precios y uso, y entrega cartas con dirección, motivo, fiabilidad y la búsqueda que lo justifica; el servidor descarta las cartas que citan una búsqueda no realizada o que no están en el catálogo. Se guardan en `scenarios` y se pueden convertir en predicciones (origen `scenario`, 6 semanas, ±10 %). Endpoints: `GET /api/chat/estimate`, `GET/DELETE /api/chat/threads[/:id]`, `POST /api/chat/messages`, `GET/POST /api/scenarios`, `POST /api/scenarios/:id/predictions`.
 - 1.9 (11/12/2026): APP-18. Planificador local, copias con rotación, restauración probada y panel de trabajos (sección 8). `GET /api/jobs` y `POST /api/jobs/:id/run`.

@@ -210,7 +210,8 @@ export function App() {
               {health.database.ok
                 ? `lista (${health.database.migrations} migraciones)`
                 : 'con errores'}{' '}
-              · IA {health.aiConfigured ? 'configurada' : 'sin configurar'}
+              · API de IA{' '}
+              {health.aiConfigured ? 'configurada' : 'no configurada (no hace falta con Claude)'}
             </footer>
           )}
         </main>

@@ -127,8 +127,12 @@ describe('ajustes', () => {
     seedSettings(db);
     const app = await buildApp({ db, config: { ...loadConfig({}), anthropicApiKey: undefined } });
     expect((await app.inject({ url: '/api/settings' })).json()).toMatchObject({
-      settings: { aiMonthlyLimitCents: 200 },
+      settings: { aiMonthlyLimitCents: 200, aiMode: 'claude' },
     });
+    const patch = async (payload: Record<string, unknown>) =>
+      (await app.inject({ method: 'PATCH', url: '/api/settings', payload })).statusCode;
+    expect(await patch({ aiMode: 'api' })).toBe(200);
+    expect(await patch({ aiMode: 'gpt' })).toBe(400);
     expect(
       (
         await app.inject({

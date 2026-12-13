@@ -126,7 +126,7 @@ export const SECTIONS: Section[] = [
     mode: 'ficcion',
     code: 'F4',
     label: 'Chat y escenarios',
-    description: 'Pregunta por nichos y simula escenarios. Solo por orden tuya, con coste previo.',
+    description: 'Pregunta por nichos y simula escenarios. Solo por orden tuya.',
     ready: true,
   },
 ];

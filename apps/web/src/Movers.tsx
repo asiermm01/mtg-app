@@ -1,5 +1,6 @@
 import { formatMoney } from '@mtg/shared';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { ClaudeHandoff, explainInstruction, useAiMode } from './claude';
 import { EmptyState, Skeleton } from './ui';
 
 // Realidad › Mayores variaciones (R4, APP-09).
@@ -80,21 +81,28 @@ function ExplainPanel({
   windowDays: number;
   onClose: () => void;
 }) {
+  const mode = useAiMode();
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   const [past, setPast] = useState<Explanation[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    json<Estimate>('/api/explanations/estimate')
-      .then(setEstimate)
-      .catch((e: Error) => setError(e.message));
+  const loadPast = useCallback(() => {
     json<{ explanations: Explanation[] }>(
       `/api/explanations?cardId=${encodeURIComponent(mover.cardId)}&finish=${mover.finish}`,
     )
       .then((r) => setPast(r.explanations))
       .catch(() => setPast([]));
   }, [mover]);
+
+  useEffect(() => {
+    if (mode !== 'api') return;
+    json<Estimate>('/api/explanations/estimate')
+      .then(setEstimate)
+      .catch((e: Error) => setError(e.message));
+  }, [mode]);
+
+  useEffect(loadPast, [loadPast]);
 
   const ask = async () => {
     setBusy(true);
@@ -135,22 +143,33 @@ function ExplainPanel({
           Cerrar
         </button>
       </div>
-      {estimate && (
-        <p className="muted">
-          {estimate.configured
-            ? `Coste estimado: ${eur(estimate.estimatedCents)} con ${estimate.model}. Este mes llevas ${formatMoney(estimate.spentCents)} de ${formatMoney(estimate.limitCents)}.`
-            : 'La IA no está configurada: añade ANTHROPIC_API_KEY al archivo .env del servidor y reinícialo.'}
-        </p>
+      {mode === 'claude' && (
+        <ClaudeHandoff
+          instruction={explainInstruction({ ...mover, windowDays })}
+          label="Pedir explicación en Claude"
+          onRefresh={loadPast}
+        />
       )}
-      <div className="actions">
-        <button type="button" onClick={ask} disabled={busy || blocked}>
-          {busy ? 'Analizando…' : 'Pedir explicación'}
-        </button>
-      </div>
-      {estimate?.configured && blocked && (
-        <p className="message error">
-          Has llegado al límite mensual de IA. Puedes subirlo en los ajustes.
-        </p>
+      {mode === 'api' && (
+        <>
+          {estimate && (
+            <p className="muted">
+              {estimate.configured
+                ? `Coste estimado: ${eur(estimate.estimatedCents)} con ${estimate.model}. Este mes llevas ${formatMoney(estimate.spentCents)} de ${formatMoney(estimate.limitCents)}.`
+                : 'La IA no está configurada: añade ANTHROPIC_API_KEY al archivo .env del servidor y reinícialo.'}
+            </p>
+          )}
+          <div className="actions">
+            <button type="button" onClick={ask} disabled={busy || blocked}>
+              {busy ? 'Analizando…' : 'Pedir explicación'}
+            </button>
+          </div>
+          {estimate?.configured && blocked && (
+            <p className="message error">
+              Has llegado al límite mensual de IA. Puedes subirlo en los ajustes.
+            </p>
+          )}
+        </>
       )}
       {error && (
         <p className="message error" role="alert">
@@ -190,7 +209,9 @@ function ExplainPanel({
         </article>
       ))}
       <p className="hint">
-        Son hipótesis, no hechos. La IA solo ve tus datos de precios y el catálogo; no lee noticias.
+        {mode === 'api'
+          ? 'Son hipótesis, no hechos. En modo API la IA solo ve tus datos de precios y el catálogo; no lee noticias.'
+          : 'Son hipótesis, no hechos. Claude combina tus datos con noticias de la web y cita las fuentes.'}
       </p>
     </section>
   );

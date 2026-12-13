@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 // Ajustes (transversal): límite de gasto de IA (D3), modelo, resaltado (D7) y precio mínimo guardado (D8).
 
 interface Settings {
+  aiMode: 'claude' | 'api';
   aiMonthlyLimitCents: number;
   aiDefaultModel: string;
   highlightAbsChangeCents: number;
@@ -52,6 +53,29 @@ export function SettingsPanel() {
   return (
     <section className="panel" aria-label="Ajustes">
       <h2>Ajustes</h2>
+      <fieldset className="ai-mode">
+        <legend>Cómo se usa la IA</legend>
+        <label>
+          <input
+            type="radio"
+            name="aiMode"
+            checked={s.aiMode === 'claude'}
+            onChange={() => save({ aiMode: 'claude' })}
+          />
+          Con mi plan de Claude (recomendado): los botones copian una instrucción para la app de
+          Claude con el conector mtg-app. Sin coste extra.
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="aiMode"
+            checked={s.aiMode === 'api'}
+            onChange={() => save({ aiMode: 'api' })}
+          />
+          Avanzado: API de pago desde la app (necesita ANTHROPIC_API_KEY en .env y usa el límite
+          mensual).
+        </label>
+      </fieldset>
       <div className="form-grid">
         <label className="field">
           Límite mensual de IA (€)
@@ -106,7 +130,7 @@ export function SettingsPanel() {
       </div>
       <p className="hint">
         {spent !== null ? `Este mes llevas ${formatMoney(spent)} de IA. ` : ''}La IA nunca se
-        ejecuta sola: solo cuando pulsas un botón, y siempre ves antes el coste estimado. El precio
+        ejecuta sola: solo cuando tú lo pides. En modo API ves antes el coste estimado. El precio
         mínimo se aplica a partir de la próxima actualización de precios.
       </p>
       {message && (

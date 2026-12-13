@@ -1,5 +1,6 @@
 import { formatMoney } from '@mtg/shared';
 import { useCallback, useEffect, useState } from 'react';
+import { ClaudeHandoff, summaryInstruction, useAiMode } from './claude';
 import { EmptyState, MetricCard, Skeleton } from './ui';
 
 // Realidad › Resúmenes (R8, APP-13).
@@ -115,10 +116,17 @@ function SummaryView({
   summary: Summary;
   onUpdated: (s: Summary) => void;
 }) {
+  const mode = useAiMode();
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const d = summary.data;
+
+  const reload = () => {
+    json<{ summary: Summary }>(`/api/summaries/${summary.id}`)
+      .then((r) => onUpdated(r.summary))
+      .catch((e: Error) => setError(e.message));
+  };
 
   useEffect(() => {
     json<{ analysisEstimate: Estimate }>(`/api/summaries/${summary.id}`)
@@ -199,7 +207,7 @@ function SummaryView({
       )}
 
       <section className="analysis">
-        <h3>Análisis redactado con IA</h3>
+        <h3>Análisis redactado por Claude</h3>
         <p className="disclaimer">
           No es asesoramiento financiero. Son lecturas de los datos con incertidumbre; decide tú.
         </p>
@@ -239,16 +247,30 @@ function SummaryView({
           </>
         ) : (
           <>
-            {estimate && (
-              <p className="muted">
-                {estimate.configured
-                  ? `Coste estimado: ${estimate.estimatedCents < 1 ? '< 0,01 €' : formatMoney(estimate.estimatedCents)} con ${estimate.model}. Este mes llevas ${formatMoney(estimate.spentCents)} de ${formatMoney(estimate.limitCents)}.`
-                  : 'La IA no está configurada: añade ANTHROPIC_API_KEY al archivo .env del servidor.'}
-              </p>
+            {mode === 'claude' && (
+              <ClaudeHandoff
+                instruction={summaryInstruction({
+                  id: summary.id,
+                  period: `${PERIOD_LABEL[summary.period]} ${summary.periodStart} – ${summary.periodEnd}`,
+                })}
+                label="Redactar análisis en Claude"
+                onRefresh={reload}
+              />
             )}
-            <button type="button" onClick={analyze} disabled={busy || blocked}>
-              {busy ? 'Redactando…' : 'Redactar análisis'}
-            </button>
+            {mode === 'api' && (
+              <>
+                {estimate && (
+                  <p className="muted">
+                    {estimate.configured
+                      ? `Coste estimado: ${estimate.estimatedCents < 1 ? '< 0,01 €' : formatMoney(estimate.estimatedCents)} con ${estimate.model}. Este mes llevas ${formatMoney(estimate.spentCents)} de ${formatMoney(estimate.limitCents)}.`
+                      : 'La IA no está configurada: añade ANTHROPIC_API_KEY al archivo .env del servidor.'}
+                  </p>
+                )}
+                <button type="button" onClick={analyze} disabled={busy || blocked}>
+                  {busy ? 'Redactando…' : 'Redactar análisis'}
+                </button>
+              </>
+            )}
           </>
         )}
         {error && (

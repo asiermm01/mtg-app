@@ -7,7 +7,8 @@ La especificación completa está en [SPEC.md](SPEC.md) y el esquema de la base 
 ## Requisitos
 
 - Node.js 20 o superior (`node -v` para comprobarlo).
-- Opcional: una clave de la API de Anthropic. Solo hace falta para las funciones de IA, que nunca se ejecutan solas.
+- Para las funciones de IA: la app de escritorio de Claude (o Claude Code) con tu plan. No hace falta clave de API: ver «Usar la IA con tu plan de Claude».
+- Opcional (modo avanzado): una clave de la API de Anthropic, de pago aparte.
 
 ## Arrancar
 
@@ -31,6 +32,28 @@ Copias de seguridad: el servidor hace una al día en `data/backups` (7 diarias y
 
 Nada se descarga solo: los datos se actualizan cuando pulsas los botones (decisión D9). Solo se guardan precios de cartas de 1 € o más, salvo las de tu colección, favoritos y proxies (D8). También puedes actualizar desde la terminal con `npm run catalog:sync` y `npm run prices:sync -- --backfill`.
 
+## Usar la IA con tu plan de Claude (conector MCP)
+
+Por defecto la app no llama a ninguna API de pago. Las explicaciones de variaciones, los análisis de resúmenes, los escenarios y el chat los hace la app de Claude con tu plan, a través del conector local **mtg-app**: Claude lee tus datos con él y guarda el resultado en la app.
+
+Instalación (una vez, en el ordenador donde está la app):
+
+1. Ejecuta `npm run mcp:config`. Muestra la configuración exacta con las rutas de tu ordenador.
+2. **App de escritorio de Claude**: menú de Claude (barra de menús en Mac, bandeja del sistema en Windows) › Ajustes › Desarrollador › Editar configuración. Se abre `claude_desktop_config.json` (en Mac: `~/Library/Application Support/Claude/`; en Windows: `%APPDATA%\Claude\`). Copia dentro el bloque `mcpServers` que mostró el comando. Si ya tenías otros servidores, añade solo la entrada `"mtg-app"` dentro de `mcpServers`.
+3. Cierra la app de Claude del todo y ábrela otra vez. El conector aparece en la lista de conectores del chat.
+4. **Claude Code** (opcional): ejecuta el comando `claude mcp add --scope user mtg-app -- …` que muestra el paso 1. Compruébalo con `claude mcp list` o `/mcp`.
+
+Uso: en la app, los botones de IA dicen «… en Claude». Copian una instrucción; pégala en un chat de Claude, deja que trabaje y pulsa «Ya está: ver resultado».
+
+Consejos:
+
+- Crea un proyecto en Claude llamado «MTG» y usa sus chats para esto. En las instrucciones del proyecto puedes poner: «Usa siempre el conector mtg-app para datos de mi colección y precios. Etiqueta cada afirmación como confirmado, probable o posible. El objetivo es costear el hobby, no maximizar ingresos».
+- El conector abre la misma base de datos que la app: no hace falta que la app esté arrancada para usarlo.
+- Las herramientas que guardan (`save_*`, `create_simulation`) piden tu aprobación en Claude la primera vez.
+- Si Claude no lo ve, revisa los registros: en Mac `~/Library/Logs/Claude/mcp-server-mtg-app.log`; en Windows `%APPDATA%\Claude\logs`.
+
+Modo avanzado: en **Ajustes › Cómo se usa la IA** puedes volver a la API de pago (necesita `ANTHROPIC_API_KEY` en `.env`, con el límite mensual de 2 €). No pongas la clave como variable de entorno del sistema: Claude Code la usaría y te cobraría por API.
+
 ## Comandos
 
 | Comando              | Qué hace                                      |
@@ -42,6 +65,7 @@ Nada se descarga solo: los datos se actualizan cuando pulsas los botones (decisi
 | `npm run format`     | Corrige el formato automáticamente            |
 | `npm run build`      | Compila todo para producción                  |
 | `npm run db:migrate` | Aplica las migraciones pendientes             |
+| `npm run mcp:config` | Muestra cómo conectar el conector de Claude   |
 
 ## Estructura
 
@@ -63,7 +87,8 @@ data/            Base de datos y descargas (no se sube a git)
 
 - Dinero siempre en céntimos enteros (`packages/shared/src/money.ts`).
 - La clave de la API solo vive en el servidor; la web nunca la recibe.
-- La IA solo se ejecuta por orden directa, con coste estimado antes y un límite mensual (2 € por defecto).
+- La IA solo se ejecuta por orden directa. Por defecto la hace la app de Claude con tu plan (conector MCP); el modo API muestra el coste estimado antes y tiene un límite mensual (2 € por defecto).
+- El conector MCP no escribe nada en la salida estándar salvo el protocolo (los avisos van a stderr).
 
 ## Avisos conocidos
 
