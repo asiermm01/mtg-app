@@ -23,6 +23,10 @@ export const DEFAULT_SETTINGS = {
   sellBulkLotSize: 25,
   /** APP-20: carpeta con los CSV exportados de ManaBox (vacío: usa MANABOX_DIR del .env). */
   manaboxFolder: '' as string,
+  /** APP-22: en cajas de sobres, las cartas por debajo de este precio no se venden sueltas (céntimos). */
+  sealedMinSaleCents: 100,
+  /** APP-22: valor neto de cada carta de bulk al abrir una caja (céntimos; 0 = no cuenta). */
+  sealedBulkCardCents: 0,
   /** D1: precio de referencia y precio orientativo que se muestran siempre juntos. */
   priceViews: ['cardmarket', 'platform_avg'] as const,
 } as const;

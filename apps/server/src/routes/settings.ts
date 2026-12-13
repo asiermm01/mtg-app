@@ -15,6 +15,8 @@ const EDITABLE: Record<string, (v: unknown) => boolean> = {
   sellBulkLotSize: (v) => Number.isInteger(v) && (v as number) >= 5 && (v as number) <= 500,
   manaboxFolder: (v) =>
     typeof v === 'string' && v.length <= 1000 && (v.trim() === '' || isFolder(v)),
+  sealedMinSaleCents: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100_000,
+  sealedBulkCardCents: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 1000,
   priceMinCents: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100_000,
 };
 
