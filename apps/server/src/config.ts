@@ -16,6 +16,8 @@ export interface AppConfig {
   dbPath: string;
   /** La clave se queda en el servidor; solo se expone si existe o no. */
   anthropicApiKey: string | undefined;
+  /** APP-20: carpeta sincronizada donde exporto el CSV de ManaBox (opcional; también editable en ajustes). */
+  manaboxDir?: string;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -29,5 +31,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     dataDir,
     dbPath: resolve(dataDir, 'mtg.db'),
     anthropicApiKey: env.ANTHROPIC_API_KEY?.trim() || undefined,
+    manaboxDir: env.MANABOX_DIR?.trim() || undefined,
   };
 }

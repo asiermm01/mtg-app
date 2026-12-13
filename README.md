@@ -32,6 +32,14 @@ Copias de seguridad: el servidor hace una al día en `data/backups` (7 diarias y
 
 Nada se descarga solo: los datos se actualizan cuando pulsas los botones (decisión D9). Solo se guardan precios de cartas de 1 € o más, salvo las de tu colección, favoritos y proxies (D8). También puedes actualizar desde la terminal con `npm run catalog:sync` y `npm run prices:sync -- --backfill`.
 
+## Actualizar la colección desde ManaBox con un clic
+
+1. En el móvil, ManaBox: Colección › menú › Exportar › CSV, y guárdalo en una carpeta sincronizada con el ordenador (Google Drive, iCloud Drive u OneDrive).
+2. En la app, **Datos y ajustes › Carpeta de ManaBox**: pon la ruta de esa carpeta en el ordenador (o `MANABOX_DIR` en `.env`).
+3. En **Importar CSV** verás el CSV más reciente, su fecha y las altas, cambios y bajas. «Actualizar desde ManaBox» reemplaza lo importado de ManaBox; lo añadido a mano no cambia.
+
+Avisa si el CSV más reciente es anterior a tu última importación (no se ha exportado o sincronizado de nuevo).
+
 ## Usar la IA con tu plan de Claude (conector MCP)
 
 Por defecto la app no llama a ninguna API de pago. Las explicaciones de variaciones, los análisis de resúmenes, los escenarios y el chat los hace la app de Claude con tu plan, a través del conector local **mtg-app**: Claude lee tus datos con él y guarda el resultado en la app.

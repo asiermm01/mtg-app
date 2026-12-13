@@ -1,5 +1,7 @@
 import type { FastifyInstance } from 'fastify';
+import type { AppConfig } from '../config.js';
 import type { Db } from '../db/connection.js';
+import { FolderError, folderStatus, importLatest } from '../import/folder.js';
 import { commitManabox, previewManabox } from '../import/manabox.js';
 
 interface ImportBody {
@@ -8,8 +10,37 @@ interface ImportBody {
   mode?: 'add' | 'replace';
 }
 
-export async function importRoutes(app: FastifyInstance, opts: { db: Db }): Promise<void> {
+export async function importRoutes(
+  app: FastifyInstance,
+  opts: { db: Db; config?: AppConfig },
+): Promise<void> {
   const { db } = opts;
+  const envDir = opts.config?.manaboxDir;
+
+  // APP-20: estado de la carpeta sincronizada y diferencias con el CSV más reciente (sin importar nada).
+  app.get('/api/import/manabox/folder', async (_req, reply) => {
+    try {
+      return folderStatus(db, envDir);
+    } catch (err) {
+      if (err instanceof FolderError) return reply.code(400).send({ error: err.message });
+      return reply.code(400).send({ error: (err as Error).message });
+    }
+  });
+
+  app.post<{ Body: { fileName?: string; confirm?: boolean } }>(
+    '/api/import/manabox/folder/import',
+    async (req, reply) => {
+      try {
+        return importLatest(db, {
+          envDir,
+          expectedName: req.body?.fileName ?? '',
+          confirm: req.body?.confirm === true,
+        });
+      } catch (err) {
+        return reply.code(400).send({ error: (err as Error).message });
+      }
+    },
+  );
   // Un CSV de varias miles de cartas ocupa unos pocos MB.
   const bodyLimit = 20 * 1024 * 1024;
 

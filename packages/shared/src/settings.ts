@@ -21,6 +21,8 @@ export const DEFAULT_SETTINGS = {
   sellBulkLotPctBp: 5000,
   /** APP-24: tamaño objetivo de los lotes de bulk (unidades). */
   sellBulkLotSize: 25,
+  /** APP-20: carpeta con los CSV exportados de ManaBox (vacío: usa MANABOX_DIR del .env). */
+  manaboxFolder: '' as string,
   /** D1: precio de referencia y precio orientativo que se muestran siempre juntos. */
   priceViews: ['cardmarket', 'platform_avg'] as const,
 } as const;

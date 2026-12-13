@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 // Ajustes (transversal): límite de gasto de IA (D3), modelo, resaltado (D7) y precio mínimo guardado (D8).
 
 interface Settings {
+  manaboxFolder: string;
   aiMode: 'claude' | 'api';
   aiMonthlyLimitCents: number;
   aiDefaultModel: string;
@@ -128,6 +129,16 @@ export function SettingsPanel() {
           />
         </label>
       </div>
+      <label className="field wide">
+        Carpeta de ManaBox (donde exportas el CSV desde el móvil)
+        <input
+          defaultValue={s.manaboxFolder}
+          placeholder="p. ej. C:\Users\yo\Google Drive\ManaBox o ~/Library/Mobile Documents/…"
+          onBlur={(e) => {
+            if (e.target.value !== s.manaboxFolder) save({ manaboxFolder: e.target.value.trim() });
+          }}
+        />
+      </label>
       <p className="hint">
         {spent !== null ? `Este mes llevas ${formatMoney(spent)} de IA. ` : ''}La IA nunca se
         ejecuta sola: solo cuando tú lo pides. En modo API ves antes el coste estimado. El precio
