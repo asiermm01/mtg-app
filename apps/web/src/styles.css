@@ -1672,3 +1672,25 @@ td.row-actions > * + * {
 .actions > .muted {
   align-self: center;
 }
+
+/* Comprobación de conexión con las fuentes (bloqueos de LaLiga) */
+.source-check {
+  margin-top: var(--space-4);
+}
+
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0;
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+}
+
+.source-list .ok span {
+  color: var(--up);
+}
+
+.source-list .fail span {
+  color: var(--down);
+}

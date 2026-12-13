@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Db } from '../db/connection.js';
 import { downloadOrUseCache, fileAgeHours } from '../net/http.js';
+import { withBlockHint } from '../net/sources.js';
 import { CARDMARKET_GUIDE_URL } from './cardmarket.js';
 import { ECB_90D_URL, parseEcbXml, saveFxRates } from './fx.js';
 import {
@@ -183,6 +184,7 @@ export async function syncPrices(opts: {
     }
 
     report.ms = Date.now() - started;
+    report.warnings = withBlockHint(report.warnings);
     db.prepare(
       `INSERT INTO sync_state (source, remote_updated_at, local_file, imported_at, detail)
        VALUES (?, ?, ?, ?, ?)

@@ -18,6 +18,7 @@ import { sealedRoutes } from './routes/sealed.js';
 import { sellableRoutes } from './routes/sellable.js';
 import { settingsRoutes } from './routes/settings.js';
 import { simulationRoutes } from './routes/simulations.js';
+import { sourcesRoutes } from './routes/sources.js';
 import { speculationRoutes } from './routes/speculation.js';
 import { summaryRoutes } from './routes/summaries.js';
 import { usageRoutes } from './routes/usage.js';
@@ -45,6 +46,7 @@ export async function buildApp(deps: {
   await app.register(platformRoutes, { db: deps.db });
   await app.register(simulationRoutes, { db: deps.db });
   await app.register(sellableRoutes, { db: deps.db });
+  await app.register(sourcesRoutes, { fetchImpl: deps.fetchImpl });
   await app.register(sealedRoutes, { db: deps.db, config: deps.config, fetchImpl: deps.fetchImpl });
   await app.register(speculationRoutes, { db: deps.db });
   await app.register(jobRoutes, { db: deps.db, config: deps.config });

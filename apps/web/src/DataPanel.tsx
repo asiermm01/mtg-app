@@ -20,6 +20,77 @@ const CATALOG_MESSAGES: Record<string, string> = {
     'El catálogo se actualizó hace menos de 24 horas. Scryfall pide no descargarlo más a menudo.',
 };
 
+/** Convierte las URL de un aviso en enlaces (p. ej. la de hayahora.futbol). */
+function Linkified({ text }: { text: string }) {
+  const parts = text.split(/(https?:\/\/[^\s)]+)/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        /^https?:\/\//.test(p) ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: trozos fijos de un texto
+          <a key={i} href={p} target="_blank" rel="noreferrer">
+            {p.replace(/^https?:\/\//, '')}
+          </a>
+        ) : (
+          p
+        ),
+      )}
+    </>
+  );
+}
+
+interface SourceCheck {
+  id: string;
+  name: string;
+  ok: boolean;
+  ms: number;
+  detail: string;
+}
+
+/** Comprueba en unos segundos si cada fuente responde (sin descargar nada pesado). */
+function ConnectionCheck() {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ checks: SourceCheck[]; hint: string | null } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const run = () => {
+    setBusy(true);
+    setError(null);
+    fetch('/api/sources/check')
+      .then((r) => r.json() as Promise<{ checks: SourceCheck[]; hint: string | null }>)
+      .then(setResult)
+      .catch((e: Error) => setError(e.message))
+      .finally(() => setBusy(false));
+  };
+  return (
+    <div className="source-check">
+      <div className="actions">
+        <button type="button" className="ghost" onClick={run} disabled={busy}>
+          {busy ? 'Comprobando…' : 'Comprobar conexión con las fuentes'}
+        </button>
+        <span className="muted">
+          Útil en días de partido: tarda unos segundos y no descarga nada.
+        </span>
+      </div>
+      {result && (
+        <ul className="source-list">
+          {result.checks.map((c) => (
+            <li key={c.id} className={c.ok ? 'ok' : 'fail'}>
+              <span aria-hidden="true">{c.ok ? '●' : '○'}</span> <strong>{c.name}</strong>:{' '}
+              {c.ok ? `responde (${c.ms} ms)` : c.detail}
+            </li>
+          ))}
+        </ul>
+      )}
+      {result?.hint && (
+        <p className="message error" role="alert">
+          <Linkified text={result.hint} />
+        </p>
+      )}
+      {error && <p className="message error">{error}</p>}
+    </div>
+  );
+}
+
 export function DataPanel({ onUpdated }: { onUpdated: () => void }) {
   const [catalog, setCatalog] = useState<CatalogStatus | null>(null);
   const [prices, setPrices] = useState<PriceStatus | null>(null);
@@ -87,9 +158,13 @@ export function DataPanel({ onUpdated }: { onUpdated: () => void }) {
           </button>
           {catalog?.last && !catalog.running && (
             <p className={catalog.last.status === 'error' ? 'message error' : 'message'}>
-              {catalog.last.status === 'error'
-                ? `Error: ${catalog.last.message}`
-                : CATALOG_MESSAGES[catalog.last.status]}
+              {catalog.last.status === 'error' ? (
+                <>
+                  Error: <Linkified text={catalog.last.message ?? ''} />
+                </>
+              ) : (
+                CATALOG_MESSAGES[catalog.last.status]
+              )}
             </p>
           )}
         </article>
@@ -132,17 +207,22 @@ export function DataPanel({ onUpdated }: { onUpdated: () => void }) {
           </button>
           {!catalog?.cards && <p className="message">Primero actualiza el catálogo.</p>}
           {prices?.lastError && !prices.running && (
-            <p className="message error">Error: {prices.lastError.message}</p>
+            <p className="message error">
+              Error: <Linkified text={prices.lastError.message} />
+            </p>
           )}
           {warnings.length > 0 && !prices?.running && (
             <ul className="warnings">
               {warnings.map((w) => (
-                <li key={w}>{w}</li>
+                <li key={w}>
+                  <Linkified text={w} />
+                </li>
               ))}
             </ul>
           )}
         </article>
       </div>
+      <ConnectionCheck />
       {error && <p className="message error">No se pudo consultar el servidor: {error}</p>}
     </section>
   );
