@@ -1,6 +1,7 @@
 import { formatMoney } from '@mtg/shared';
-import { useCallback, useEffect, useState } from 'react';
-import { ClaudeHandoff, explainInstruction, useAiMode } from './claude';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ClaudeExplain } from './ClaudeExplain';
+import { useAiMode } from './claude';
 import { EmptyState, Skeleton } from './ui';
 
 // Realidad › Mayores variaciones (R4, APP-09).
@@ -18,6 +19,8 @@ interface Mover {
   basis: 'cardmarket' | 'average';
   fromDate: string;
   inCollection: number;
+  /** Solo en subidas: el precio parece distorsionado (APP-25). */
+  anomaly?: { reasons: string[]; lowCents: number } | null;
 }
 
 interface MoversResult {
@@ -43,6 +46,7 @@ interface Explanation {
   hypotheses: Hypothesis[];
   costCents: number | null;
   model: string | null;
+  toolsUsed: Array<string | { sources?: string[] }>;
 }
 
 interface Estimate {
@@ -72,6 +76,14 @@ function eur(cents: number): string {
   return cents < 1 ? '< 0,01 €' : formatMoney(cents);
 }
 
+/** Fuentes web guardadas con la explicación. Solo enlaces http(s): el texto lo escribe la IA. */
+function sourcesOf(e: Explanation): URL[] {
+  return e.toolsUsed
+    .flatMap((t) => (typeof t === 'string' ? [] : (t.sources ?? [])))
+    .flatMap((s) => (URL.canParse(s) ? [new URL(s)] : []))
+    .filter((u) => u.protocol === 'https:' || u.protocol === 'http:');
+}
+
 function ExplainPanel({
   mover,
   windowDays,
@@ -83,7 +95,7 @@ function ExplainPanel({
 }) {
   const mode = useAiMode();
   const [estimate, setEstimate] = useState<Estimate | null>(null);
-  const [past, setPast] = useState<Explanation[]>([]);
+  const [past, setPast] = useState<Explanation[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -104,6 +116,12 @@ function ExplainPanel({
 
   useEffect(loadPast, [loadPast]);
 
+  // El panel se abre encima de la tabla: si se pulsa desde una fila de abajo, hay que llevar la vista.
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    panel.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
+
   const ask = async () => {
     setBusy(true);
     setError(null);
@@ -119,7 +137,7 @@ function ExplainPanel({
           confirm: true,
         }),
       });
-      setPast((p) => [r.explanation, ...p]);
+      setPast((p) => [r.explanation, ...(p ?? [])]);
       const e = await json<Estimate>('/api/explanations/estimate');
       setEstimate(e);
     } catch (err) {
@@ -134,7 +152,11 @@ function ExplainPanel({
     : true;
 
   return (
-    <section className="panel explain" aria-label={`Posible explicación de ${mover.name}`}>
+    <section
+      ref={panel}
+      className="panel explain"
+      aria-label={`Posible explicación de ${mover.name}`}
+    >
       <div className="explain-head">
         <h2>
           {mover.name} <span className="muted">{pct(mover.changeBasisPoints)}</span>
@@ -144,10 +166,11 @@ function ExplainPanel({
         </button>
       </div>
       {mode === 'claude' && (
-        <ClaudeHandoff
-          instruction={explainInstruction({ ...mover, windowDays })}
-          label="Pedir explicación en Claude"
-          onRefresh={loadPast}
+        <ClaudeExplain
+          target={{ ...mover, anomaly: mover.anomaly ?? null }}
+          windowDays={windowDays}
+          hasPast={past === null ? null : past.length > 0}
+          onSaved={loadPast}
         />
       )}
       {mode === 'api' && (
@@ -176,7 +199,7 @@ function ExplainPanel({
           {error}
         </p>
       )}
-      {past.map((e) => (
+      {past?.map((e) => (
         <article key={e.id} className="explanation">
           <p className="muted">
             {new Date(e.createdAt).toLocaleString('es-ES', {
@@ -206,6 +229,16 @@ function ExplainPanel({
               </li>
             ))}
           </ul>
+          {sourcesOf(e).length > 0 && (
+            <p className="muted explain-sources">
+              Fuentes:{' '}
+              {sourcesOf(e).map((u) => (
+                <a key={u.href} href={u.href} target="_blank" rel="noreferrer" title={u.href}>
+                  {u.hostname.replace(/^www\./, '')}
+                </a>
+              ))}
+            </p>
+          )}
         </article>
       ))}
       <p className="hint">
@@ -261,6 +294,11 @@ function MoverTable({
                     {m.inCollection > 0 ? ` · tienes ${m.inCollection}` : ''}
                     {m.basis === 'average' ? ' · media' : ''}
                   </span>
+                  {m.anomaly && (
+                    <span className="anomaly-badge" title={m.anomaly.reasons.join(' ')}>
+                      Posible precio anómalo
+                    </span>
+                  )}
                 </td>
                 <td className="num">{formatMoney(m.fromCents)}</td>
                 <td className="num">{formatMoney(m.toCents)}</td>
@@ -269,7 +307,7 @@ function MoverTable({
                 </td>
                 <td>
                   <button type="button" className="ghost" onClick={() => onExplain(m)}>
-                    Posible explicación<span className="visually-hidden"> de {m.name}</span>
+                    Explicar<span className="visually-hidden"> de {m.name}</span>
                   </button>
                 </td>
               </tr>
@@ -368,6 +406,7 @@ export function Movers() {
       )}
       {explaining && (
         <ExplainPanel
+          key={`${explaining.cardId}-${explaining.finish}-${windowDays}`}
           mover={explaining}
           windowDays={windowDays}
           onClose={() => setExplaining(null)}

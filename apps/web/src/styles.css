@@ -1694,3 +1694,85 @@ td.row-actions > * + * {
 .source-list .fail span {
   color: var(--down);
 }
+
+/* Botón «Explicar» y aviso de precio anómalo (APP-25) */
+.claude-explain {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+}
+
+.claude-explain .actions,
+.claude-explain .message {
+  margin: 0;
+}
+
+.claude-explain summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.anomaly-note {
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-small);
+  padding: var(--space-3);
+}
+
+.anomaly-note ul {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-5);
+}
+
+.anomaly-note p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.anomaly-badge {
+  display: block;
+  width: fit-content;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.explain-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.explain-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: 0.85rem;
+}
+
+/* La cabecera es fija: deja hueco para que no tape el título del panel. */
+.panel.explain {
+  scroll-margin-top: 88px;
+}

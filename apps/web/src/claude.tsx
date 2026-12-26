@@ -70,26 +70,6 @@ export function ClaudeHandoff({
   );
 }
 
-const PCT = (bp: number) => `${bp > 0 ? '+' : ''}${(bp / 100).toFixed(1).replace('.', ',')} %`;
-
-export function explainInstruction(m: {
-  cardId: string;
-  name: string;
-  setCode?: string;
-  finish: string;
-  changeBasisPoints: number;
-  windowDays: number;
-}): string {
-  return [
-    'Usa el conector mtg-app.',
-    `Explica por qué ${m.name}${m.setCode ? ` (${m.setCode.toUpperCase()})` : ''}, acabado ${m.finish}, ha variado ${PCT(m.changeBasisPoints)} en ${m.windowDays} días.`,
-    `1) Consulta get_card con cardId "${m.cardId}" (precios, historial, uso en Commander, reimpresiones) y get_trends si ayuda.`,
-    '2) Busca en la web noticias recientes: prohibiciones, reimpresiones, spoilers, resultados de torneos o nuevos comandantes que la usen. Cita las fuentes.',
-    '3) Dame hipótesis separando datos de interpretación, cada una con su evidencia y fiabilidad (confirmado, probable o posible). Si nada lo explica, dilo.',
-    `4) Guarda el resultado con save_explanation (cardId "${m.cardId}", finish "${m.finish}", windowDays ${m.windowDays}, changePct ${(m.changeBasisPoints / 100).toFixed(1)}).`,
-  ].join('\n');
-}
-
 export function summaryInstruction(s: { id: number; period: string }): string {
   return [
     'Usa el conector mtg-app.',

@@ -2,12 +2,14 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
+import type { ExplainRunner } from './ai/claudeRunner.js';
 import type { AppConfig } from './config.js';
 import type { Db } from './db/connection.js';
 import { aiRoutes } from './routes/ai.js';
 import { cardRoutes } from './routes/cards.js';
 import { chatRoutes } from './routes/chat.js';
 import { collectionRoutes } from './routes/collection.js';
+import { explainRunRoutes } from './routes/explainRuns.js';
 import { favoriteRoutes } from './routes/favorites.js';
 import { healthRoutes } from './routes/health.js';
 import { importRoutes } from './routes/import.js';
@@ -34,6 +36,8 @@ export async function buildApp(deps: {
   logger?: boolean | { level: string };
   /** Para tests: sustituye a fetch en las llamadas a la API de Claude. */
   fetchImpl?: typeof fetch;
+  /** Para tests: sustituye a la ejecución de Claude Code. */
+  explainRunner?: ExplainRunner;
 }): Promise<FastifyInstance> {
   const app = Fastify({ logger: deps.logger ?? false });
   await app.register(healthRoutes, { db: deps.db, config: deps.config, version: VERSION });
@@ -61,6 +65,11 @@ export async function buildApp(deps: {
     fetchImpl: deps.fetchImpl,
   });
   await app.register(aiRoutes, { db: deps.db, config: deps.config, fetchImpl: deps.fetchImpl });
+  await app.register(explainRunRoutes, {
+    db: deps.db,
+    config: deps.config,
+    runner: deps.explainRunner,
+  });
   // Modo app (sin Vite): si la web está compilada, el propio servidor la sirve en el mismo puerto.
   const webDist = deps.config.webDistDir;
   if (webDist && existsSync(resolve(webDist, 'index.html'))) {
