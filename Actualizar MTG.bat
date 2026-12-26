@@ -39,11 +39,13 @@ if not exist ".env" copy ".env.example" ".env" >nul
 echo Compilando la app (menos de un minuto)...
 call npm run build
 if errorlevel 1 goto fallo
+rem El servidor antiguo sigue en memoria un rato y no conoce los archivos nuevos: hay que apagarlo.
+powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\parar-servidor.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\crear-accesos.ps1"
 echo.
 echo Listo. Abre la app con el acceso directo "MTG".
 echo Para anclarla: menu Inicio, busca MTG, clic derecho y "Anclar a la barra de tareas".
-echo Si la app ya estaba abierta, cierrala y espera 15 minutos o reinicia el ordenador para cargar la version nueva.
+echo Si la ventana de MTG estaba abierta, cierrala y vuelve a abrirla para ver la version nueva.
 pause
 exit /b 0
 
