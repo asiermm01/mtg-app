@@ -60,7 +60,9 @@ Instalación (una vez, en el ordenador donde está la app):
 3. Cierra la app de Claude del todo y ábrela otra vez. El conector aparece en la lista de conectores del chat.
 4. **Claude Code** (opcional): ejecuta el comando `claude mcp add --scope user mtg-app -- …` que muestra el paso 1. Compruébalo con `claude mcp list` o `/mcp`.
 
-Uso: en la app, los botones de IA dicen «… en Claude». Copian una instrucción; pégala en un chat de Claude, deja que trabaje y pulsa «Ya está: ver resultado».
+**Mayores variaciones no necesita nada de lo anterior**: el botón «Explicar» ejecuta Claude Code en este ordenador, muestra el progreso y deja la explicación en la misma pantalla. Solo hace falta tener Claude Code instalado y con la sesión iniciada (`claude`). Usa tu plan, no la API de pago. Si no lo encuentra, indica su ruta en `CLAUDE_PATH` dentro de `.env`.
+
+Uso del resto: en la app, los botones de IA dicen «… en Claude». Copian una instrucción; pégala en un chat de Claude, deja que trabaje y pulsa «Ya está: ver resultado».
 
 Consejos:
 

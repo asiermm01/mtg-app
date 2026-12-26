@@ -63,8 +63,8 @@ export function SettingsPanel() {
             checked={s.aiMode === 'claude'}
             onChange={() => save({ aiMode: 'claude' })}
           />
-          Con mi plan de Claude (recomendado): los botones copian una instrucción para la app de
-          Claude con el conector mtg-app. Sin coste extra.
+          Con mi plan de Claude (recomendado): «Explicar» lo hace aquí mismo con Claude Code; los
+          demás botones copian una instrucción para la app de Claude. Sin coste extra.
         </label>
         <label>
           <input
